@@ -29,6 +29,13 @@ try{
   await page.click('#scan')
   await page.waitForSelector('#copy:enabled')
   assert.doesNotMatch(await page.textContent('#preview'),/akhtar/)
+  await page.click('#preview mark[role=button]')
+  await page.click('dialog.review button:text-is("Company")')
+  await page.waitForSelector('#copy:enabled')
+  assert.match(await page.textContent('#preview'),/Company_/)
+  await page.click('#copy')
+  await page.fill('#reply',await page.evaluate(()=>window.copied))
+  assert.equal(await page.textContent('#result'),'my name is zara akhtar')
   assert.ok(traffic.every(u=>u.startsWith(url) && !u.includes('akhtar')))
   console.log('No-login website passed with local inference',traffic.length,'same-site requests')
   for(const width of [1440,375]){
@@ -40,3 +47,4 @@ try{
     }
   }
 } finally {await browser.close()}
+

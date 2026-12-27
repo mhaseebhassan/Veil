@@ -1,3 +1,4 @@
+import {reviewMark} from './review.mjs'
 import {createSession} from './session.mjs'
 import {scan} from './engine/client.mjs'
 const $=id=>document.getElementById(id)
@@ -38,6 +39,7 @@ function change(force=false){
       for(const s of draft.marks){
         const mark=document.createElement('mark')
         mark.textContent=draft.output.slice(s.start,s.end)
+        reviewMark(mark,draft,s.kind,()=>change(true))
         $('preview').append(draft.output.slice(at,s.start),mark)
         at=s.end
       }
@@ -125,4 +127,5 @@ $('masked').onclick=()=>showExample(true)
 $('open').addEventListener('veil-remember',()=>{
   if(draft&&!draft.secrets){draft.remember();restore()}
 })
+
 

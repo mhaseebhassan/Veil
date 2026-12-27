@@ -1,0 +1,8 @@
+#preview mark[role=button] { cursor:pointer; border-bottom:1px dotted currentColor; font-family:inherit; font-size:.95em; font-weight:550; padding:1px 3px; border-radius:3px }
+#preview mark[role=button]:hover { background:var(--accent); color:var(--paper) }
+dialog.review { width:min(330px,90vw); padding:20px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink) }
+dialog.review::backdrop { background:#18132666 }
+.review p { margin:8px 0 14px; color:var(--sub) }
+.review button { display:block; text-align:left; width:100%; padding:9px 12px; background:transparent; color:var(--ink); border:0; border-radius:5px }
+.review button[aria-pressed=true],.review button:hover { background:var(--wash); color:var(--accent) }
+.review button:last-child { margin-top:12px; border-top:1px solid var(--line); color:var(--sub) }

@@ -1,3 +1,4 @@
+import {reviewMark} from './review.mjs'
 import {scan} from './engine/client.mjs'
 import {createSession} from './session.mjs'
 
@@ -80,6 +81,7 @@ async function render() {
   for (const {start, end, kind} of draft.marks) {
     const mark = document.createElement('mark')
     mark.textContent = draft.output.slice(start, end)
+    reviewMark(mark,draft,kind,render)
     preview.append(draft.output.slice(cursor, start), mark)
     cursor = end
     counts.set(kind, (counts.get(kind) || 0) + 1)
@@ -295,6 +297,7 @@ el('mask').onclick = () => {
   render()
   status('Added to private terms for this chat.')
 }
+
 
 
 
