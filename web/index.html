@@ -46,7 +46,7 @@
       </nav>
       <div class="controls">
         <label class="auto"><input type="checkbox" id="mode" role="switch" checked><span></span>Auto-scan</label>
-        <select id="level" aria-label="Protection level" aria-describedby="hint"><option value="basic">Basic</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select>
+        <span class="select-control level-control"><select id="level" aria-label="Protection level" aria-describedby="hint"><option value="basic">Basic</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select></span>
         <button id="clear" aria-label="Clear session" title="Clear session"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
       </div>
     </div>
@@ -66,7 +66,7 @@
         <div class="row tools">
           <button id="copy" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9zM15 5V3H4v13h2"/></svg>Copy preview</button>
           <div class="destination">
-            <select id="provider" aria-label="AI provider"><option>ChatGPT</option><option>Gemini</option><option>Claude</option></select>
+            <span class="select-control"><select id="provider" aria-label="AI provider"><option>ChatGPT</option><option>Gemini</option><option>Claude</option></select></span>
             <button id="open" disabled>Copy &amp; open ↗</button>
           </div>
         </div>

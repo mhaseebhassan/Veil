@@ -2,7 +2,7 @@
 
 # Veil
 
-**0.4.2 · [Open the website](https://veil-by-haseeb.vercel.app/) · Chrome extension · [Apache 2.0](LICENSE)**
+**0.4.3 · [Open the website](https://veil-by-haseeb.vercel.app/) · Chrome extension · [Apache 2.0](LICENSE)**
 
 Compose a prompt in a local side panel, review what leaves your device,
 and restore aliases in replies from ChatGPT, Google Gemini or Claude.
