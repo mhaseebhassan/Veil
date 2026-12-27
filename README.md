@@ -46,4 +46,9 @@ reviewable. Update docs and tests with behavior changes. Never commit real
 prompts, keys or browser profiles.
 
 Future work includes local name recognition, an optional encrypted vault
-and additional providers. License selection is pending.
+and additional providers.
+
+## License
+
+Veil is licensed under the [Apache License, Version 2.0](LICENSE).
+
