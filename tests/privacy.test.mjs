@@ -31,3 +31,14 @@ test('private terms and secret redaction apply at every level', () => {
     assert.equal(d.secrets, 1)
   }
 })
+
+test('learned identities remain protected after changing levels', () => {
+  const session = createSession()
+  const draft = session.preview('Ask Muhammad Haseeb at VentureFit', '', 'balanced')
+  draft.remember()
+  const next = session.preview('Ask Muhammad Haseeb at VentureFit', '', 'basic')
+  assert.equal(next.output, draft.output)
+  assert.doesNotMatch(next.output, /Muhammad|VentureFit/)
+  assert.doesNotMatch(session.preview('venturefit', '', 'basic').output, /venturefit/)
+  assert.equal(createSession().preview('venturefit').output, 'venturefit')
+})

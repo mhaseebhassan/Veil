@@ -4,10 +4,12 @@ export function createSession() {
   const id = crypto.randomUUID().slice(0, 8).toUpperCase()
   const aliases = new Map()
   const originals = new Map()
+  const identities = new Set()
 
   function preview(text, terms, level = 'basic') {
     const pending = new Map()
-    const spans = detect(text, terms, level)
+    const dictionary = [terms, ...identities].join('\n')
+    const spans = detect(text, dictionary, level)
     let output = '', cursor = 0, secrets = 0
     for (const {start, end, kind} of spans) {
       output += text.slice(cursor, start)
@@ -28,6 +30,7 @@ export function createSession() {
       for (const [value, alias] of pending) {
         aliases.set(value, alias)
         originals.set(alias, value)
+        if (/^(PERSON|ORG|PLACE)_/.test(alias)) identities.add(value)
       }
     }}
   }
@@ -39,4 +42,5 @@ export function createSession() {
 
   return {preview, restore}
 }
+
 
