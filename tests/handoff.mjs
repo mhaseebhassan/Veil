@@ -28,13 +28,14 @@ try{
   const chat=await next
   await chat.bringToFront()
   await chat.goto('https://chatgpt.com/')
-  await chat.waitForFunction(()=>document.querySelector('#prompt-textarea')?.innerText.includes('PERSON_'))
+  await chat.waitForFunction(()=>document.querySelector('#prompt-textarea')?.innerText.includes('Person_'))
   assert.equal(await chat.innerText('#prompt-textarea'),masked)
   assert.equal(chat.url(),'https://chatgpt.com/')
   await page.fill('#reply',masked)
   assert.equal(await page.textContent('#result'),prompt)
   console.log('Handoff passed without clipboard, URL text or auto-submit')
 }catch(e){ console.log(await context.pages()[0].innerText('#feedback'),context.pages().map(p=>p.url()));throw e }finally{await context.close()}
+
 
 
 

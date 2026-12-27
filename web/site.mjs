@@ -116,8 +116,8 @@ change()
 function showExample(masked){
   $('original').setAttribute('aria-pressed',String(!masked))
   $('masked').setAttribute('aria-pressed',String(masked))
-  $('person').textContent=masked?'PERSON_01':'Zara Khan'
-  $('company').textContent=masked?'ORG_02':'Northwind'
+  $('person').textContent=masked?'Person_JQM':'Zara Khan'
+  $('company').textContent=masked?'Company_RTX':'Northwind'
   document.querySelector('.demo').classList.toggle('masked',masked)
 }
 $('original').onclick=()=>showExample(false)
@@ -125,3 +125,4 @@ $('masked').onclick=()=>showExample(true)
 $('open').addEventListener('veil-remember',()=>{
   if(draft&&!draft.secrets){draft.remember();restore()}
 })
+

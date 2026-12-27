@@ -29,7 +29,7 @@ try {
   await panel.fill('#prompt', prompt)
   const preview = await panel.textContent('#preview')
   assert.doesNotMatch(preview, /Ada|\$500\b/)
-  assert.match(preview, /TERM_.+AMOUNT_/)
+  assert.match(preview, /Term_.+Amount_/)
   assert.ok(await panel.evaluate(() => document.body.scrollWidth <= innerWidth))
   if (process.env.VEIL_SCREENSHOT) await panel.screenshot({path:process.env.VEIL_SCREENSHOT, fullPage:true})
   const click = id => panel.evaluate(id => document.getElementById(id).click(), id)
@@ -74,6 +74,7 @@ try {
 } finally {
   await context.close()
 }
+
 
 
 

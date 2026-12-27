@@ -197,7 +197,7 @@ el('read').onclick = async () => {
     if (!response.text) throw new Error()
     el('reply').value = response.text
     restore()
-    if(response.inlineKey && /_[A-F0-9]{8}_/i.test(response.text)){
+    if(response.inlineKey && /_[A-Z]{3,}\b/i.test(response.text)){
       const local=await chrome.runtime.sendMessage({to:'inline',action:'restore',key:response.inlineKey,text:response.text})
       if(session!==active||el('reply').value!==response.text)return
       if(local?.text)el('result').textContent=session.restore(local.text)
@@ -295,6 +295,7 @@ el('mask').onclick = () => {
   render()
   status('Added to private terms for this chat.')
 }
+
 
 
 

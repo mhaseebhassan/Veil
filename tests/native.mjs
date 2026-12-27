@@ -34,7 +34,7 @@ try{
   const text='my name is zara akhtar'
   await field.fill(text)
   await press(32)
-  await chat.waitForFunction(()=>document.querySelector('#prompt-textarea').innerText.includes('PERSON_'))
+  await chat.waitForFunction(()=>document.querySelector('#prompt-textarea').innerText.includes('Person_'))
   assert.equal(await chat.evaluate(()=>window.sent.length),0)
   await chat.locator('button').click()
   await panel.waitForFunction(()=>document.querySelector('#provider').textContent==='ChatGPT')
@@ -59,4 +59,5 @@ try{
   await context.pages().at(-1).screenshot({path:'dist/inline-error.png'})
   throw e
 }finally{await context.close()}
+
 
