@@ -197,6 +197,11 @@ el('read').onclick = async () => {
     if (!response.text) throw new Error()
     el('reply').value = response.text
     restore()
+    if(response.inlineKey && /_[A-F0-9]{8}_/i.test(response.text)){
+      const local=await chrome.runtime.sendMessage({to:'inline',action:'restore',key:response.inlineKey,text:response.text})
+      if(session!==active||el('reply').value!==response.text)return
+      if(local?.text)el('result').textContent=session.restore(local.text)
+    }
     el('result').focus()
     status('Latest reply imported.')
   } catch {
@@ -263,6 +268,7 @@ confirmClear.onclose = () => {
   el('prompt').focus()
   revision++
   sessions.clear()
+  chrome.runtime.sendMessage({to:'inline',action:'clear'}).catch(()=>{})
   cached=undefined
   pending = undefined
   stop()
@@ -289,6 +295,7 @@ el('mask').onclick = () => {
   render()
   status('Added to private terms for this chat.')
 }
+
 
 
 

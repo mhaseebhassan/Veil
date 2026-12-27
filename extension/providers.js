@@ -99,9 +99,10 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
         return respond({text:''})
       }
     }
-    respond(current)
+    respond({...current,inlineKey:nativeKey()})
   }
   if (message.action === 'insert') respond(insert(message.text))
 })
+
 
 

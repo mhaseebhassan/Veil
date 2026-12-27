@@ -4,7 +4,8 @@
   "version": "0.3.0",
   "description": "Mask prompts locally and restore replies for ChatGPT, Gemini and Claude.",
   "permissions": [
-    "sidePanel"
+    "sidePanel",
+    "offscreen"
   ],
   "action": {
     "default_title": "Open Veil",
@@ -32,7 +33,8 @@
         "https://claude.ai/*"
       ],
       "js": [
-        "providers.js"
+        "providers.js",
+        "native.js"
       ]
     }
   ],
@@ -41,5 +43,6 @@
     "32": "icon-32.png",
     "48": "icon-48.png",
     "128": "icon-128.png"
-  }
+  },
+  "minimum_chrome_version": "120"
 }
