@@ -1,7 +1,8 @@
-# Veil identity
+# Veil mark
 
-The [SVG master](../extension/veil.svg) uses a folded violet ribbon and
-a four-point glint in the open space of the V. Keep the dark backing tile
-at toolbar sizes. Use the SVG in the interface, with PNG exports for Chrome.
-The interface palette uses violet on warm white with ink text.
-After the [browser test setup](testing.md), run `node scripts/icons.mjs` from the repository root to regenerate all four sizes.
+The [SVG](../extension/veil.svg) uses one horizontal cut through a white V.
+Its two upper bars and joined base are aligned to remain distinct at toolbar
+size. The mark is monochrome. Violet is reserved for interactions and aliases.
+
+Use the SVG for the site and panel. Run `node scripts/icons.mjs` after the
+[browser setup](testing.md) to regenerate the four manifest PNGs.
