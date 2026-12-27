@@ -13,6 +13,7 @@ subdirectory. In either case select the folder containing manifest.json.
    See [workflow details](workflows.md) for stop controls and session behavior.
 
 For an offline round trip, add Northwind as a private term and type
-“Email Northwind about $500”. Copy preview, expand View or paste masked
+“Email Northwind about $500”. Click Copy, expand View or paste masked
 reply and paste it. The original should reappear under Restored reply.
 Clipboard history may retain the preview.
+

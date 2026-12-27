@@ -20,9 +20,9 @@ function updateActions() {
   el('copy').disabled = busy || blocked
   el('read').hidden = !connected || !!watch
   el('verb').textContent = auto() ? 'Send to ' + target?.name : 'Insert preview'
-  el('preview').dataset.empty = ready ? 'Review your masked prompt here.' : 'Your outgoing text will appear here.'
+  el('preview').dataset.empty = ready ? 'Check what the site will receive here.' : 'Your outgoing text will appear here.'
   el('result').dataset.empty = watch ? 'Waiting for the next reply…' :
-    connected ? 'Read the latest reply or paste one below.' : 'Paste a masked reply below to restore it.'
+    connected ? 'Original names and details will reappear here.' : 'Paste a masked reply below to restore it.'
 }
 
 function connection(next) {
@@ -41,7 +41,7 @@ function render() {
   status('')
   const level = el('level').value
   const terms = el('terms').value
-  el('policy').textContent = policy[level] + (auto() ? ' One click sends.' : ' Send manually on the site.')
+  el('policy').textContent = policy[level] + (auto() ? ' Send immediately from Veil.' : ' Review and send on the site.')
   el('termCount').textContent = terms.split('\n').filter(t => t.trim()).length || ''
 
   draft = null
@@ -177,9 +177,12 @@ el('read').onclick = async () => {
     if (!response.text) throw new Error()
     el('reply').value = response.text
     restore()
+    el('result').focus()
     status('Latest reply imported.')
   } catch {
-    status('No reply found. Paste the reply below.')
+    el('raw').open = true
+    el('reply').focus()
+    status('No reply found. Paste a reply to restore it.')
   }
 }
 
@@ -256,7 +259,7 @@ el('mask').onclick = () => {
   const field = el('prompt')
   const term = field.value.slice(field.selectionStart, field.selectionEnd).trim()
   if (!term || term.includes('\n')) {
-    status('Select a word or phrase on one line in your prompt first.')
+    status('Select a word or phrase in your prompt first.')
     field.focus()
     return
   }
@@ -265,6 +268,7 @@ el('mask').onclick = () => {
   render()
   status('Added to private terms for this chat.')
 }
+
 
 
 

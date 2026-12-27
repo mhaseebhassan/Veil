@@ -10,3 +10,4 @@ inline line icons and violet accents. Keyboard focus remains visible. Long
 previews and replies scroll independently. The editor can be resized vertically.
 Clear all opens a confirmation with Cancel focused. Escape keeps your drafts. Confirmation erases all panel sessions and focuses the empty composer.
 When no supported editor is visible, Copy becomes the only transfer action. On supported sites Auto names the recipient on the send button. Switching to an unsupported tab stops live reading.
+Read latest focuses the restored result. If no reply is available, Veil expands the paste field and focuses it for recovery.

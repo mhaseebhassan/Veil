@@ -2,13 +2,13 @@
 
 # Veil
 
-**0.2.0 · Chrome extension · [Apache 2.0](LICENSE)**
+**0.3.0 · Chrome extension · [Apache 2.0](LICENSE)**
 
 Compose a prompt in a local side panel, review what leaves your device,
 and restore aliases in replies from ChatGPT, Google Gemini or Claude.
 No backend, model downloads, API keys or build step.
 
-<img src="docs/panel.png" width="340" alt="Auto mode with Gemini, a protected preview and a locally restored reply">
+<img src="docs/panel.png" width="320" alt="Auto mode with Gemini and highlighted replacements"> <img src="docs/dark.png" width="267" alt="Veil in a narrow dark panel">
 
 ## Try it
 
@@ -21,9 +21,9 @@ No backend, model downloads, API keys or build step.
 
 | Workflow | What happens |
 | --- | --- |
-| Manual (default) | Insert preview puts the masked text in the site editor. Send there, then click Read latest reply. |
-| Auto | Send preview inserts and clicks Send once. The panel reads and restores reply snapshots for up to three minutes. Verify delivery on the site. |
-| Clipboard fallback | Copy preview remembers aliases. Paste a response under View or paste masked reply. |
+| Manual (default) | Insert preview puts the masked text in the site editor. Send there, then click Read latest. |
+| Auto | The Send to button names the active provider, inserts the preview and clicks Send once. The panel reads and restores reply snapshots for up to three minutes. Verify delivery on the site. |
+| Clipboard fallback | Copy remembers aliases. Paste a response under View or paste masked reply. |
 
 ## Protection levels
 
@@ -45,7 +45,7 @@ they are removed. Masking numbers can affect calculations. Check the preview.
   in-memory sessions, with a heuristic for new-chat URL changes. Closing or
   reloading can lose mappings. **Clear all** forgets panel sessions. It
   cannot clear the OS clipboard or content already shared with a site.
-- Automatic reading polls the active supported page. Click Stop live reading
+- Automatic reading polls the active supported page. Click Stop reading
   to end it. Responses that rewrite aliases may not restore correctly.
 - Tested against simulated provider pages in Chromium. Signed-in production
   editors and toolbar launch remain unverified. If selectors break, inspect
@@ -53,7 +53,7 @@ they are removed. Masking numbers can affect calculations. Check the preview.
 
 ## Developer guide
 
-[Install](docs/install.md) · [Workflows](docs/workflows.md) ·
+[Panel design](docs/interface.md) · [Install](docs/install.md) · [Workflows](docs/workflows.md) ·
 [Provider adapters](docs/chatgpt.md) · [Privacy levels](docs/privacy.md) ·
 [Detection](docs/detection.md) · [Sessions](docs/session.md) ·
 [Testing and packaging](docs/testing.md) · [Brand](docs/brand.md)
@@ -78,3 +78,4 @@ tests and docs with behavior changes, and never commit personal prompts.
 Veil is licensed under the [Apache License, Version 2.0](LICENSE).
 The [bundled language library and its dependencies](docs/nlp.md)
 retain their MIT license notices in [extension/vendor](extension/vendor).
+
