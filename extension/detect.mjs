@@ -1,5 +1,7 @@
 import {entities} from './entities.mjs'
 const rules = [
+  ['SECRET', /-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----[\s\S]*?(?:-----END (?:[A-Z0-9 ]+ )?PRIVATE KEY-----|$)/gi],
+  ['SECRET', /\b(?:access_token|client_secret|password|api[_-]?key|token)["']?\s*[:=]\s*[^\n]+|\b(?:https?|postgres(?:ql)?|mongodb|mysql):\/\/[^\s/]+:[^\s/]+@\S+/gi],
   ['SECRET', /\b(?:password|passwd|api[_ -]?key|secret|token)\s*[:=]\s*[^\n]+|\bBearer\s+\S+|\b(?:sk-|ghp_|github_pat_|AKIA)[\w-]{8,}|\beyJ[\w-]+\.[\w-]+\.[\w-]+/gi],
   ['URL', /https?:\/\/[^\s<>"']+/gi],
   ['EMAIL', /[\w.%+-]+@[\w.-]+\.[a-z]{2,}/gi],
@@ -33,5 +35,6 @@ export function detect(text, dictionary = '', level = 'basic') {
   }
   return spans
 }
+
 
 

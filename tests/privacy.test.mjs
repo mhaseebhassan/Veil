@@ -42,3 +42,16 @@ test('learned identities remain protected after changing levels', () => {
   assert.doesNotMatch(session.preview('venturefit', '', 'basic').output, /venturefit/)
   assert.equal(createSession().preview('venturefit').output, 'venturefit')
 })
+
+test('strict blocks pasted credential formats including partial key blocks', () => {
+  for (const text of [
+    '{"password":"dummy"}',
+    'postgres://demo:dummy@db.example/demo',
+    '-----BEGIN PRIVATE KEY-----\ndummy\n-----END PRIVATE KEY-----',
+    '-----BEGIN RSA PRIVATE KEY-----\ndummy',
+  ]) {
+    const draft = createSession().preview(text, '', 'strict')
+    assert.equal(draft.blocked, true)
+    assert.doesNotMatch(draft.output, /dummy/)
+  }
+})
