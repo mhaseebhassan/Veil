@@ -1,11 +1,18 @@
-# Load the draft
+# Install or update
 
-1. Open chrome://extensions in desktop Chrome and enable Developer mode.
-2. Choose Load unpacked and select the extension folder containing manifest.json.
-3. Pin Veil and click its toolbar icon. After updates, reload the extension and reopen the panel.
-4. Add Northwind as a private term. Type "Email Northwind about $500" in the prompt.
-5. Check both replacements and click Copy preview to remember the aliases.
-6. Paste into the AI reply box to simulate a response. Check the originals appear below.
+For a packaged ZIP, extract it first. For the repository use the extension
+subdirectory. In either case select the folder containing manifest.json.
 
-Clipboard history and sync may retain copied previews. Clear session resets the
-panel only. Avoid real data while evaluating this draft.
+1. Open chrome://extensions in desktop Chrome, enable Developer mode and
+   choose Load unpacked. For an existing checkout, reload Veil after pulling.
+2. Pin the V icon, close any old panel and reload existing ChatGPT,
+   Gemini and Claude tabs. Review Chrome's requested site access.
+3. Click the icon. Wait for the provider badge. Use a new, empty text chat
+   with no uploads. Type fictional text in Veil and review the preview.
+4. Start with Manual. Switch to Auto only when ready for one-click sending.
+   See [workflow details](workflows.md) for stop controls and session behavior.
+
+For an offline round trip, add Northwind as a private term and type
+“Email Northwind about $500”. Copy preview, expand View or paste masked
+reply and paste it. The original should reappear under Restored reply.
+Clipboard history may retain the preview.

@@ -2,54 +2,79 @@
 
 # Veil
 
-A Chrome side panel for masking private details before sharing text with ChatGPT.
-Version 0.1.0 is an experimental draft. No build, account with Veil, or API key required.
+**0.2.0 · Chrome extension · [Apache 2.0](LICENSE)**
+
+Compose a prompt in a local side panel, review what leaves your device,
+and restore aliases in replies from ChatGPT, Google Gemini or Claude.
+No backend, model downloads, API keys or build step.
+
+<img src="docs/panel.png" width="340" alt="Auto mode with Gemini, a protected preview and a locally restored reply">
 
 ## Try it
 
-1. Clone this repository or download and extract the source ZIP.
-2. Enable Developer mode at `chrome://extensions`. Click **Load unpacked** and select
-   the **extension** folder. Pin Veil. Reload any open ChatGPT tabs.
-3. Click Veil. Add **Ada** to Private terms and type **Send Ada a quote for $500**
-   in the panel. Names and companies require explicit terms, one per line.
-4. Review the preview. Click **Insert preview** on an empty ChatGPT tab.
-   Verify the draft on the site before pressing Send yourself.
-5. Once the answer finishes, click **Read latest reply** in Veil.
-   Original values appear only in the panel. Clear your session before changing chats.
+1. Clone the repo or extract its source ZIP. Open `chrome://extensions`,
+   enable Developer mode and load the **extension** directory unpacked.
+2. Pin Veil, reload your AI tabs and click the V icon. Check the provider badge.
+3. In Veil, try “Write a proposal for Muhammad Haseeb at VentureFit for $500.”
+   Check every replacement. Select any missed phrase and click **Mask selection**.
+4. Choose a workflow. Use fictional data while testing this release.
 
-To try it offline, click **Copy preview** and paste it into **AI reply**.
-This also works as a fallback when the website changes.
+| Workflow | What happens |
+| --- | --- |
+| Manual (default) | Insert preview puts the masked text in the site editor. Send there, then click Read latest reply. |
+| Auto | Send preview inserts and clicks Send once. The panel reads and restores reply snapshots for up to three minutes. Verify delivery on the site. |
+| Clipboard fallback | Copy preview remembers aliases. Paste a response under View or paste masked reply. |
 
-<img src="docs/panel.png" width="340" alt="Veil replacing Ada and a budget with two aliases">
+## Protection levels
 
-## Privacy and limitations
+| Level | What Veil looks for |
+| --- | --- |
+| Basic | Private terms, common credentials, emails, phones, IPv4 addresses, URLs and amounts |
+| Balanced (default) | Basic plus offline English name and company recognition |
+| Strict | Balanced plus locations, numeric dates, IDs and capitalized words. More false positives are likely. |
 
-- Use fictional data for evaluation. Detection can miss sensitive details.
-  Review every preview. Context, account information and anything typed directly
-  into the site remain visible to the provider. Attachments are outside Veil.
-- Common structured values get session aliases. Some credentials are redacted.
-  Masking numbers can change calculations. Keep secrets out of prompts.
-- The panel holds mappings in memory across tabs until cleared or unloaded.
-  Clipboard history may retain previews. There is no encrypted vault or automatic
-  per-chat isolation. Replies must preserve aliases for restoration.
-- Tested in Chromium against a simulated chat page. Live ChatGPT compatibility
-  has not been verified. The extension never clicks Send.
+Recognized credentials are redacted. Auto and Strict block transfer until
+they are removed. Masking numbers can affect calculations. Check the preview.
+
+## Privacy limits
+
+- Only text typed in Veil goes through its scanner. The site sees inserted
+  previews immediately. Context, missed details, attachments, other tools
+  and account metadata can expose information. Avoid sensitive test data.
+- Restored text stays in the panel. Chat documents and paths get separate
+  in-memory sessions, with a heuristic for new-chat URL changes. Closing or
+  reloading can lose mappings. **Clear all** forgets panel sessions. It
+  cannot clear the OS clipboard or content already shared with a site.
+- Automatic reading polls the active supported page. Click Stop live reading
+  to end it. Responses that rewrite aliases may not restore correctly.
+- Tested against simulated provider pages in Chromium. Signed-in production
+  editors and toolbar launch remain unverified. If selectors break, inspect
+  any pending draft before retrying and use the clipboard fallback.
 
 ## Developer guide
 
-[Installation](docs/install.md) · [ChatGPT adapter](docs/chatgpt.md) ·
-[Detection](docs/detection.md) · [Session lifecycle](docs/session.md) ·
-[Tests](docs/testing.md) · [Logo and icons](docs/brand.md)
+[Install](docs/install.md) · [Workflows](docs/workflows.md) ·
+[Provider adapters](docs/chatgpt.md) · [Privacy levels](docs/privacy.md) ·
+[Detection](docs/detection.md) · [Sessions](docs/session.md) ·
+[Testing and packaging](docs/testing.md) · [Brand](docs/brand.md)
 
-Run `node --test` for the core suite. Keep changes small and independently
-reviewable. Update docs and tests with behavior changes. Never commit real
-prompts, keys or browser profiles.
+Run `node --test` with Node 22+ for core tests. The optional browser tests
+use disposable profiles and simulated sites. Keep changes small, update
+tests and docs with behavior changes, and never commit personal prompts.
 
-Future work includes local name recognition, an optional encrypted vault
-and additional providers.
+## Suggested next features
+
+1. **Provider health checks** showing exactly which editor, reply or Send
+   capability is unavailable before a transfer.
+2. **Local multilingual detection** with an evaluation set for Urdu,
+   Roman Urdu and English, including missed names and false positives.
+3. **Project dictionaries** with optional encrypted persistence, automatic
+   locking and an explicit delete action. Keep session-only use available.
+4. **Calculation mode** to selectively retain non-sensitive numbers after
+   warning that amount masking can change results.
 
 ## License
 
 Veil is licensed under the [Apache License, Version 2.0](LICENSE).
-
-Bundled [language processing code](docs/nlp.md) retains its MIT notices.
+The [bundled language library and its dependencies](docs/nlp.md)
+retain their MIT license notices in [extension/vendor](extension/vendor).
