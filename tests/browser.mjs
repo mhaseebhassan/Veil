@@ -1,0 +1,47 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+import {resolve} from 'node:path'
+
+const folder = resolve('extension')
+const context = await chromium.launchPersistentContext('', {
+  channel: 'chromium', headless: true, viewport: {width: 360, height: 860},
+  args: ['--disable-extensions-except=' + folder, '--load-extension=' + folder]
+})
+context.setDefaultTimeout(5000)
+try {
+  const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker')
+  const panel = context.pages()[0]
+  await panel.goto(new URL('panel.html', worker.url()).href)
+  const chat = await context.newPage()
+  await chat.route('**/*', route => route.fulfill({contentType:'text/html', body:
+    '<div contenteditable="true" id="prompt-textarea" style="min-height:40px"></div><div data-message-author-role="assistant"></div>'}))
+  await chat.goto('https://chatgpt.com/')
+  const prompt = 'Send Ada a quote for $500'
+  await panel.fill('#terms', 'Ada')
+  await panel.fill('#prompt', prompt)
+  const preview = await panel.textContent('#preview')
+  assert.doesNotMatch(preview, /Ada|\$500\b/)
+  assert.match(preview, /TERM_.+AMOUNT_/)
+  assert.ok(await panel.evaluate(() => document.body.scrollWidth <= innerWidth))
+  if (process.env.VEIL_SCREENSHOT) await panel.screenshot({path:process.env.VEIL_SCREENSHOT, fullPage:true})
+  const click = id => panel.evaluate(id => document.getElementById(id).click(), id)
+  await chat.bringToFront()
+  await click('insert')
+  await panel.waitForFunction(() => document.querySelector('#status').textContent)
+  assert.equal(await chat.innerText('#prompt-textarea'), preview, await panel.innerText('#status'))
+  await click('insert')
+  await panel.waitForFunction(() => document.querySelector('#status').textContent.includes('empty'))
+  assert.equal(await chat.innerText('#prompt-textarea'), preview)
+  await chat.locator('[data-message-author-role]').evaluate((node, text) => node.textContent = text, preview)
+  await click('read')
+  await panel.waitForFunction(() => document.querySelector('#result').textContent)
+  assert.equal(await panel.innerText('#result'), prompt)
+  assert.equal(await chat.innerText('[data-message-author-role]'), preview)
+  await click('clear')
+  await panel.fill('#reply', preview)
+  assert.equal(await panel.innerText('#result'), preview)
+  console.log('Chromium extension round trip passed')
+} finally {
+  await context.close()
+}
+

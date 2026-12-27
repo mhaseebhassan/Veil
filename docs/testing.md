@@ -1,0 +1,20 @@
+# Verification
+
+Run `node --test` from the repository root with Node 22+ for core tests.
+For the optional browser check, use a development checkout and run:
+
+```sh
+npm install --no-save --package-lock=false playwright-core@1.61.1
+npx playwright-core install chromium
+node tests/browser.mjs
+```
+
+The test loads the unpacked extension in a disposable Chromium profile.
+It opens the panel document as a tab and routes the chat tab to a synthetic
+HTML fixture. It checks masked insertion, draft preservation, reply restoration,
+clearing aliases and horizontal overflow at 360 px. It does not exercise the
+toolbar launch, OS clipboard, a signed-in account or the real ChatGPT editor.
+
+For a manual check, follow [installation](install.md), then [ChatGPT](chatgpt.md)
+using fictional data. Confirm a multiline draft, repeated names, a follow-up
+and a fresh session. Review the preview and site draft before sending.
