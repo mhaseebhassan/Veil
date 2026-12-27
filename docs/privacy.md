@@ -1,0 +1,11 @@
+# Privacy levels
+
+Basic masks structured data and private terms. Balanced also applies local
+English person and organization recognition and brand patterns. Strict adds
+places, capitalized words, numeric dates and long IDs. Expect overmasking
+in Strict. It also blocks transfer of recognized secrets until removed.
+
+All levels redact known credential patterns. Auto mode refuses credential
+matches even outside Strict. Never use real credentials to test coverage.
+Names, identifiers and context can escape detection. Check the preview.
+The selected level applies to the current draft, not earlier messages.

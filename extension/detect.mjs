@@ -1,3 +1,4 @@
+import {entities} from './entities.mjs'
 const rules = [
   ['SECRET', /\b(?:password|passwd|api[_ -]?key|secret|token)\s*[:=]\s*[^\n]+|\bBearer\s+\S+|\b(?:sk-|ghp_|github_pat_|AKIA)[\w-]{8,}|\beyJ[\w-]+\.[\w-]+\.[\w-]+/gi],
   ['URL', /https?:\/\/[^\s<>"']+/gi],
@@ -7,7 +8,7 @@ const rules = [
   ['PHONE', /\+?\d(?:[ ()-]*\d){8,14}\b/g],
 ]
 
-export function detect(text, dictionary = '') {
+export function detect(text, dictionary = '', level = 'basic') {
   const hits = []
   function add(start, value, kind) {
     hits.push({start, end: start + value.length, kind})
@@ -19,6 +20,7 @@ export function detect(text, dictionary = '') {
     const literal = new RegExp(term.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&'), 'giu')
     for (const match of text.matchAll(literal)) add(match.index, match[0], 'TERM')
   }
+  if (level !== 'basic' && text.trim()) entities(text, level, add)
   // Cover the entire union so overlapping rules cannot expose a suffix.
   const spans = []
   for (const hit of hits.sort((a,b) => a.start - b.start || b.end - a.end)) {
@@ -31,4 +33,5 @@ export function detect(text, dictionary = '') {
   }
   return spans
 }
+
 

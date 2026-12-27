@@ -1,0 +1,33 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createSession} from '../extension/session.mjs'
+
+test('balanced detects a full name and compound brand offline', () => {
+  const s = createSession()
+  const prompt = 'Write a proposal for Muhammad Haseeb at VentureFit for $500.'
+  const d = s.preview(prompt, '', 'balanced')
+  assert.doesNotMatch(d.output, /Muhammad|Haseeb|VentureFit|500\./)
+  assert.match(d.output, /PERSON_/)
+  assert.match(d.output, /ORG_/)
+  d.remember()
+  assert.equal(s.restore(d.output), prompt)
+})
+
+test('strict broadens coverage and blocks credential transfer', () => {
+  const s = createSession()
+  const prompt = 'visit London on 2026-03-18 ref AB-5721\npassword=example'
+  const basic = s.preview(prompt, '', 'basic')
+  assert.match(basic.output, /London/)
+  assert.equal(basic.blocked, false)
+  const strict = s.preview(prompt, '', 'strict')
+  assert.doesNotMatch(strict.output, /London|2026-03|AB-5721|example/)
+  assert.equal(strict.blocked, true)
+})
+
+test('private terms and secret redaction apply at every level', () => {
+  for (const level of ['basic','balanced','strict']) {
+    const d = createSession().preview('orchid\napi_key=sample', 'orchid', level)
+    assert.doesNotMatch(d.output, /orchid|sample/)
+    assert.equal(d.secrets, 1)
+  }
+})

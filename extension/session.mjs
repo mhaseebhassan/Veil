@@ -5,9 +5,9 @@ export function createSession() {
   const aliases = new Map()
   const originals = new Map()
 
-  function preview(text, terms) {
+  function preview(text, terms, level = 'basic') {
     const pending = new Map()
-    const spans = detect(text, terms)
+    const spans = detect(text, terms, level)
     let output = '', cursor = 0, secrets = 0
     for (const {start, end, kind} of spans) {
       output += text.slice(cursor, start)
@@ -24,7 +24,7 @@ export function createSession() {
       output += aliases.get(value) ?? pending.get(value)
     }
     output += text.slice(cursor)
-    return {output, count: spans.length, secrets, remember() {
+    return {output, count: spans.length, secrets, blocked: level === 'strict' && secrets > 0, kinds: spans.map(s => s.kind), remember() {
       for (const [value, alias] of pending) {
         aliases.set(value, alias)
         originals.set(alias, value)
@@ -39,3 +39,4 @@ export function createSession() {
 
   return {preview, restore}
 }
+
