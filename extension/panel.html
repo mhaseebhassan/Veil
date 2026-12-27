@@ -7,30 +7,38 @@
 <script type="module" src="panel.mjs"></script>
 <header>
   <img src="veil.svg" width="36" height="36" alt="">
-  <strong>Veil</strong><small>Local session</small>
+  <strong>Veil</strong><small id="provider">Local session</small>
   <button id="clear">Clear session</button>
 </header>
 <main>
-  <h1>Private composer</h1>
-  <p>Add names and companies below. Insert into ChatGPT or copy. Always check the preview for missed details.</p>
-  <label for="terms">Private terms</label>
-  <textarea id="terms" rows="2" placeholder="One per line, e.g. Northwind" autocomplete="off" spellcheck="false"></textarea>
-  <label for="prompt">Your prompt</label>
-  <textarea id="prompt" rows="5" placeholder="Write a proposal for Northwind…" autocomplete="off" spellcheck="false"></textarea>
+  <div class="settings">
+    <label>Workflow<select disabled id="mode"><option value="manual">Manual</option></select></label>
+    <label>Protection<select id="level"><option value="basic">Basic</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select></label>
+  </div>
+  <p id="policy"></p>
+  <label for="prompt">Private composer</label>
+  <textarea id="prompt" rows="4" placeholder="Write a proposal for Ada Chen at MoonLake…" autocomplete="off" spellcheck="false"></textarea>
+  <details id="dictionary">
+    <summary>Private terms <span id="termCount"></span></summary>
+    <label for="terms">Always mask these terms</label>
+    <textarea id="terms" rows="2" placeholder="One name or project per line" autocomplete="off" spellcheck="false"></textarea>
+  </details>
   <section>
     <h2>What you’ll share <span id="count"></span></h2>
     <div id="preview"></div>
+    <div id="findings"></div>
     <p id="warning"></p>
     <div class="actions"><button id="insert">Insert preview</button><button id="copy">Copy preview</button></div>
   </section>
   <p role="status" id="status"></p>
-  <label for="reply">AI reply</label>
+  <h2>Restored reply <span id="live"></span></h2>
+  <div id="result" tabindex="0"></div>
   <button id="read">Read latest reply</button>
-  <textarea id="reply" rows="3" placeholder="Paste the reply here…" autocomplete="off" spellcheck="false"></textarea>
-  <h2>Restored locally</h2>
-  <div id="result"></div>
-  <p>Clear your session before switching chats. Closing Veil can erase your aliases.</p>
+  <details id="raw">
+    <summary>View or paste masked reply</summary>
+    <textarea id="reply" aria-label="Masked reply" rows="3" placeholder="Paste the reply here…" autocomplete="off" spellcheck="false"></textarea>
+  </details>
+  <p>Only text composed here is covered. Check for missed details and remove attachments before sending.</p>
 </main>
 </html>
-
 

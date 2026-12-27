@@ -17,6 +17,9 @@ try {
     '<div contenteditable="true" id="prompt-textarea" style="min-height:40px"></div><div data-message-author-role="assistant"></div>'}))
   await chat.goto('https://chatgpt.com/')
   const prompt = 'Send Ada a quote for $500'
+  await panel.click('#dictionary summary')
+  await panel.click('#raw summary')
+  await panel.selectOption('#level','basic')
   await panel.fill('#terms', 'Ada')
   await panel.fill('#prompt', prompt)
   const preview = await panel.textContent('#preview')
@@ -55,5 +58,6 @@ try {
 } finally {
   await context.close()
 }
+
 
 

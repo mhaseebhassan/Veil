@@ -9,3 +9,4 @@ All levels redact known credential patterns. Auto mode refuses credential
 matches even outside Strict. Never use real credentials to test coverage.
 Names, identifiers and context can escape detection. Check the preview.
 The selected level applies to the current draft, not earlier messages.
+The preview groups matches by category. Expand Private terms to override missed terms. Balanced is the default.

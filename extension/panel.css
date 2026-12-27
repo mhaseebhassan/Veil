@@ -29,3 +29,15 @@ button:disabled { opacity: .55; cursor: default }
 #copy { background: white; color: #5830bd }
 #copy:hover { background: #faf7ff }
 
+.settings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.settings label { margin: 0; font-size: 12px; color: #645d75 }
+select { display: block; width: 100%; padding: 9px; margin-top: 4px; border: 1px solid #d2cbe2; background:white; color:#221c35; border-radius:9px; font:600 14px system-ui }
+summary { cursor:pointer; font-weight:600; color:#5830bd; padding:9px 0 }
+summary:hover { color:#402095 }
+#findings { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px }
+#findings span { border-radius:6px; background:white; padding:3px 7px; text-transform:capitalize }
+#result { max-height:45vh; overflow:auto; margin-bottom:12px }
+#live { margin-left:6px }
+#warning:empty, #status:empty, #findings:empty { display:none }
+#status { font-weight:600; color:#5830bd }
+#provider { background:#f0eaff; padding:3px 7px; border-radius:20px }
