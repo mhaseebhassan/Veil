@@ -2,7 +2,7 @@ import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
 
-const folder = resolve('extension')
+const folder = resolve(process.env.VEIL_EXTENSION || 'extension')
 const context = await chromium.launchPersistentContext('', {
   channel: 'chromium', headless: true, viewport: {width: 360, height: 860},
   args: ['--disable-extensions-except=' + folder, '--load-extension=' + folder]
@@ -64,6 +64,7 @@ try {
 } finally {
   await context.close()
 }
+
 
 
 

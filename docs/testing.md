@@ -24,3 +24,10 @@ Run `node tests/auto.mjs` for three simulated provider pages. The tests
 exercise one-click submission, credential blocking, partial and complete
 replies, first-turn path changes, isolation when navigating away and back,
 and a missing Send button. No actual AI service receives a message.
+
+## Local packaging
+
+On Windows with bsdtar, run `node scripts/package.mjs` from a clean checkout.
+It prints a staging path and creates a versioned ZIP under dist with the
+Apache license and dependency notices. Set VEIL_EXTENSION to the staging
+path or extracted ZIP directory to run both browser checks against that copy.
