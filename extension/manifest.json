@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Veil — Private Composer",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Mask prompts locally and restore replies for ChatGPT, Gemini and Claude.",
   "permissions": [
     "sidePanel",
@@ -36,6 +36,14 @@
         "providers.js",
         "native.js"
       ]
+    },
+    {
+      "js": [
+        "bridge.js"
+      ],
+      "matches": [
+        "https://veil-by-haseeb.vercel.app/*"
+      ]
     }
   ],
   "icons": {
@@ -46,3 +54,4 @@
   },
   "minimum_chrome_version": "120"
 }
+

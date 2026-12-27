@@ -16,7 +16,7 @@ try {
   assert.ok(await panel.isHidden('#insert'))
   assert.ok(await panel.isHidden('#read'))
   await panel.fill('#prompt','Example')
-  assert.ok(await panel.isEnabled('#copy'))
+  await panel.waitForSelector('#copy:enabled')
   const chat = await context.newPage()
   await chat.route('**/*', route => route.fulfill({contentType:'text/html', body:
     '<div contenteditable="true" id="prompt-textarea" style="min-height:40px"></div><div data-message-author-role="assistant"></div>'}))
@@ -74,6 +74,7 @@ try {
 } finally {
   await context.close()
 }
+
 
 
 

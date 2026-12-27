@@ -122,3 +122,6 @@ function showExample(masked){
 }
 $('original').onclick=()=>showExample(false)
 $('masked').onclick=()=>showExample(true)
+$('open').addEventListener('veil-remember',()=>{
+  if(draft&&!draft.secrets){draft.remember();restore()}
+})

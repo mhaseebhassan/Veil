@@ -1,0 +1,15 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/site.mjs",
+  "outputDirectory": "dist/site",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {"key": "X-Frame-Options", "value": "DENY"},
+        {"key": "Referrer-Policy", "value": "no-referrer"},
+        {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()"}
+      ]
+    }
+  ]
+}

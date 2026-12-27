@@ -18,3 +18,27 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
   inline(message).then(respond,()=>respond({error:true}))
   return true
 })
+
+const destinations={ChatGPT:'https://chatgpt.com/',Claude:'https://claude.ai/new',Gemini:'https://gemini.google.com/app'}
+async function openDraft(provider,preview){
+  if(!Object.hasOwn(destinations,provider)||typeof preview!=='string'||!preview.trim())return {ok:false}
+  const tab=await chrome.tabs.create({url:destinations[provider],active:true})
+  for(let i=0;i<50;i++){
+    await new Promise(resolve=>setTimeout(resolve,300))
+    let state
+    try{state=await chrome.tabs.sendMessage(tab.id,{action:'status'},{frameId:0})}
+    catch{continue}
+    if(state?.name!==provider)return {ok:false}
+    if(!state.ready)continue
+    if(!(await chrome.tabs.get(tab.id)).active)return {ok:false}
+    return chrome.tabs.sendMessage(tab.id,{action:'insert',route:state.route,text:preview},{frameId:0})
+  }
+  return {ok:false}
+}
+chrome.runtime.onMessage.addListener((msg,sender,respond)=>{
+  if(sender.id!==chrome.runtime.id||sender.frameId!==0||msg.to!=='draft'||
+      !sender.url?.startsWith('https://veil-by-haseeb.vercel.app/'))return
+  openDraft(msg.provider,msg.preview).then(respond,()=>respond({ok:false}))
+  return true
+})
+
