@@ -31,3 +31,4 @@ On Windows with bsdtar, run `node scripts/package.mjs` from a clean checkout.
 It prints a staging path and creates a versioned ZIP under dist with the
 Apache license and dependency notices. Set VEIL_EXTENSION to the staging
 path or extracted ZIP directory to run both browser checks against that copy.
+Run `node tests/layout.mjs` for responsive checks. Set VEIL_SHOTS to an output directory for light and dark screenshots. The fixture routes Gemini to a local page.
