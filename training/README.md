@@ -31,3 +31,20 @@ The baseline is a research comparison only. Run node training/baseline/evaluate.
 after training it. The extension does not ship its features or weights.
 The training split now includes short street forms, additional context patterns
 and unlabeled everyday prompts. Dev and test keep source excerpts only.
+
+## Transformer training
+
+After preparing the splits, use Python 3.14 with numpy 2.4.2, torch 2.12.0 CPU,
+onnxruntime 1.27.0, tokenizers 0.22.2 and onnx 1.24.0. Run from the repo root.
+
+```powershell
+New-Item -ItemType Directory -Force dist/base
+$url='https://huggingface.co/gravitee-io/bert-small-pii-detection/resolve/f8c27a85c51c0168f07b9dcf00265bf0a4097939'
+foreach($file in 'model.quant.onnx','vocab.txt','tokenizer.json','config.json'){curl.exe -fsSL "$url/$file" -o "dist/base/$file"}
+python training/fit.py
+```
+
+The frozen encoder feeds a 512 → 128 → 3 neural head for other, person and
+address. Select the best of six epochs by development token micro-F1 excluding
+other. The exported graph in dist/veil.onnx preserves the original head.
+Copy it to extension/engine only after checking the results. See [model notes](../docs/model.md).
