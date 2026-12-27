@@ -42,10 +42,8 @@ article h1{font-size:48px}
 article h2{font-size:21px;margin-top:34px}
 article p,article li{font-size:17px;line-height:1.7}
 article a{font-size:inherit}
-@media(prefers-color-scheme:dark){
- :root{--ink:#f7f6fb;--bg:#16151a;--paper:#201e25;--tint:#27252e;--sub:#c1bdcc;--line:#423f4e;--accent:#c3a7ff}
- .brand img{filter:invert(1)}
-}
+:root[data-theme=dark]{--ink:#f7f6fb;--bg:#16151a;--paper:#201e25;--tint:#27252e;--sub:#c1bdcc;--line:#423f4e;--accent:#c3a7ff}
+:root[data-theme=dark] .brand img{filter:invert(1)}
 @media(max-width:950px){
  .hero{grid-template-columns:minmax(0,1fr) 30%;gap:3%}
  nav{gap:18px}.intro p{margin-bottom:12px}
@@ -76,4 +74,5 @@ article a{font-size:inherit}
  #hint{font-size:13px}
 }
 @media(max-width:360px){.controls{flex-wrap:wrap}.controls select{font-size:12px;padding:7px 4px}.hero h1{font-size:25px}.row.tools{justify-content:flex-start}header .privacy{display:none}}
+
 

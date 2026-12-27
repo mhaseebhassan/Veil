@@ -14,6 +14,13 @@ try{
   page.on('request',req=>traffic.push(req.url()))
   page.on('pageerror',e=>console.log(e.message.slice(0,200)))
   await page.goto(url)
+  await page.selectOption('#theme','dark')
+  await page.reload()
+  assert.equal(await page.inputValue('#theme'),'dark')
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark')
+  await page.selectOption('#theme','light')
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'light')
+  await page.selectOption('#theme','system')
   await page.evaluate(()=>{navigator.clipboard.writeText=async text=>{window.copied=text}})
   await page.click('#example')
   await page.waitForSelector('#copy:enabled')
@@ -47,4 +54,5 @@ try{
     }
   }
 } finally {await browser.close()}
+
 

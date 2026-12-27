@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{--ink:#211d30;--sub:#666074;--line:#dedbe6;--accent:#5930bd;--bg:#f7f6fa;--paper:#fff;--tint:#faf9fe;--wash:#ece6ff;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--ink:#f8f5ff;--sub:#bdb6ca;--line:#423e50;--accent:#c2a7ff;--bg:#16141c;--paper:#201e27;--tint:#24212e;--wash:#402e65}}
+
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
 .wrap{width:min(1120px,92%);margin:auto}
 header{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -47,3 +47,4 @@ dialog::backdrop{background:#18112566}
 [hidden]{display:none}
 @media(max-width:850px){.sheet{grid-template-columns:1fr}.out{border:0;border-top:1px solid var(--line)}textarea,#preview{min-height:120px}.controls{gap:10px}.local{display:none}}
 @media(max-width:520px){.bar,nav{gap:8px}.bar button,nav a,select,.controls label{font-size:12px}.bar button,select{padding:8px}.bar img{width:28px;height:28px}strong{font-size:20px}.controls label{gap:5px}#provider{margin-left:0}.row label,h2{font-size:16px}.tools button{font-size:13px;padding-inline:8px}}
+

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="theme.css">
 <title>Veil — Private writing workspace</title>
 <link rel="icon" href="veil.svg">
 <link rel="stylesheet" href="site.css">
@@ -16,7 +18,14 @@
 <header><div class="wrap bar">
   <a class="brand" href="./"><img src="veil.svg" width="36" height="36" alt=""><strong>Veil</strong></a>
   <nav aria-label="Main"><a class="jump" href="./#workspace">Editor</a><a class="privacy" href="privacy.html" target="_blank" rel="noopener">Privacy</a>
-  <a class="install" href="https://github.com/mhaseebhassan/Veil#try-it" target="_blank" rel="noopener">Get extension ↗</a></nav>
+  <label class="appearance" title="Change appearance">
+  <svg class="system" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>
+  <svg class="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
+  <svg class="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+  <select id="theme" aria-label="Theme">
+    <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+  </select>
+</label><a class="install" href="https://github.com/mhaseebhassan/Veil#try-it" target="_blank" rel="noopener">Get extension ↗</a></nav>
 </div></header>
 <main class="wrap">
   <section class="hero" aria-label="Prompt masking example">
@@ -79,6 +88,7 @@
 <dialog id="confirm"><form method="dialog"><h2>Clear this session?</h2><p>All text, private terms and saved aliases in this tab will be lost.</p><div class="row"><button autofocus value="cancel">Cancel</button><button class="primary" value="clear">Clear session</button></div></form></dialog>
 </body>
 </html>
+
 
 
 

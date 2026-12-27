@@ -5,12 +5,10 @@
   --wash:#efe9ff; --token:#5124af; --danger:#a02a45;
   color-scheme:light dark;
 }
-@media (prefers-color-scheme:dark) {
-  :root {
+:root[data-theme=dark] {
     --paper:#19171e; --ink:#f6f3fa; --sub:#bcb5c9; --line:#35323e;
     --rule:#554f61; --quiet:#211e29; --accent:#c2a8ff; --press:#dfceff;
     --wash:#37295a; --token:#d8c5ff; --danger:#ffa7b6;
-  }
 }
 body { margin:0 auto; max-width:600px; color:var(--ink); background:var(--paper);
   font:14px/1.5 "Segoe UI",system-ui,sans-serif; --pad:clamp(14px,5vw,26px) }
@@ -92,3 +90,4 @@ dialog .actions { justify-content:flex-end }
 #insert[hidden] + #copy { flex:1 }
 #insert[hidden] + #copy:enabled { color:var(--paper); background:var(--accent) }
 #insert[hidden] + #copy:enabled:hover { background:var(--press) }
+
