@@ -33,8 +33,20 @@ export function detect(text, dictionary = '', level = 'basic', learned = []) {
       if (hit.kind === 'SECRET') last.kind = 'SECRET'
     }
   }
+  // Company evidence can resolve ambiguous person tags, but never secrets.
+  if(level !== 'basic') {
+    for (const span of spans) {
+      if (!['PERSON','NAME','TERM'].includes(span.kind)) continue
+      const prefix=text.slice(Math.max(0,span.start-60),span.start)
+      if (/\b(?:work(?:s|ed|ing)?\s+at|employed\s+by|employer\s+is|company\s+is)\s+$/i.test(prefix) &&
+          !/^(home|night|noon|least|the|a|an|our|my|your)\b/i.test(text.slice(span.start,span.end))) {
+        span.kind='ORG'
+      }
+    }
+  }
   return spans
 }
+
 
 
 
