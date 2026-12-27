@@ -6,10 +6,10 @@ export function createSession() {
   const originals = new Map()
   const identities = new Set()
 
-  function preview(text, terms, level = 'basic') {
+  function preview(text, terms, level = 'basic', learned = []) {
     const pending = new Map()
     const dictionary = [terms, ...identities].join('\n')
-    const spans = detect(text, dictionary, level)
+    const spans = detect(text, dictionary, level, learned)
     const marks = []
     let output = '', cursor = 0, secrets = 0
     for (const {start, end, kind} of spans) {
@@ -47,6 +47,7 @@ export function createSession() {
 
   return {preview, restore}
 }
+
 
 
 

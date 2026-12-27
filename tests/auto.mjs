@@ -7,7 +7,7 @@ const context = await chromium.launchPersistentContext('', {
   channel:'chromium', headless:true, viewport:{width:360,height:860},
   args:['--disable-extensions-except=' + folder, '--load-extension=' + folder]
 })
-context.setDefaultTimeout(6000)
+context.setDefaultTimeout(15000)
 try {
   const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker')
   const panel = context.pages()[0]
@@ -45,6 +45,7 @@ try {
     assert.ok(await panel.isDisabled('#copy'))
     const prompt = 'Write a proposal for Muhammad Haseeb at VentureFit for $500.'
     await panel.fill('#prompt',prompt)
+    await panel.waitForFunction(() => !document.querySelector('#insert').disabled)
     const masked = await panel.textContent('#preview')
     assert.doesNotMatch(masked,/Muhammad|VentureFit|\$500/)
     await click('insert')
@@ -59,6 +60,7 @@ try {
     assert.ok(await panel.evaluate(() => document.body.scrollWidth <= innerWidth))
     if (name === 'Gemini' && process.env.VEIL_SCREENSHOT) {
       await panel.fill('#prompt','Email Muhammad Haseeb at VentureFit.')
+      await panel.waitForFunction(() => !document.querySelector('#insert').disabled)
       await panel.screenshot({path:process.env.VEIL_SCREENSHOT, fullPage:true})
     }
     await chat.evaluate(() => history.pushState({},'',location.pathname + '2'))
@@ -68,6 +70,7 @@ try {
     await waitText('result',prompt)
     await chat.locator('button').evaluate(b => b.remove())
     await panel.fill('#prompt','Follow up with VentureFit.')
+    await panel.waitForFunction(() => !document.querySelector('#insert').disabled)
     await click('insert')
     await waitText('status','Auto-send stopped')
     assert.equal(await chat.evaluate(() => window.sends),1)
@@ -76,4 +79,5 @@ try {
 } finally {
   await context.close()
 }
+
 

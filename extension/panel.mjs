@@ -1,3 +1,4 @@
+import {scan} from './engine/client.mjs'
 import {createSession} from './session.mjs'
 
 const el = id => document.getElementById(id)
@@ -37,7 +38,10 @@ function connection(next) {
   updateActions()
 }
 
-function render() {
+let generation=0
+let cached
+async function render() {
+  const version=++generation
   status('')
   const level = el('level').value
   const terms = el('terms').value
@@ -48,9 +52,25 @@ function render() {
   el('insert').disabled = el('copy').disabled = true
   el('preview').textContent = el('findings').textContent = el('count').textContent = ''
   try {
-    draft = session.preview(el('prompt').value, terms, level)
+    const text = el('prompt').value
+    let learned=[]
+    el('warning').textContent = ''
+    if (level !== 'basic' && text.trim()) {
+      if (cached?.text !== text) {
+        el('count').textContent = 'Scanning locally…'
+        await new Promise(resolve=>setTimeout(resolve,160))
+        if (version !== generation) return
+        const spans=await scan(text,level)
+        if (version !== generation) return
+        cached={text,spans}
+      }
+      learned=cached.spans
+    }
+    draft = session.preview(text, terms, level, learned)
   } catch {
-    el('warning').textContent = 'Scan failed. Shorten the draft and try again.'
+    if (version !== generation) return
+    el('count').textContent = ''
+    el('warning').textContent = 'Local scan failed. Reload Veil or choose Basic for rules only.'
     return
   }
   const names = {ORG:'Company', PERSON:'Person', TERM:'Private term', ID:'ID', IP:'IP', URL:'Link', SECRET:'Redaction'}
@@ -243,6 +263,7 @@ confirmClear.onclose = () => {
   el('prompt').focus()
   revision++
   sessions.clear()
+  cached=undefined
   pending = undefined
   stop()
   session = createSession()
@@ -268,6 +289,7 @@ el('mask').onclick = () => {
   render()
   status('Added to private terms for this chat.')
 }
+
 
 
 

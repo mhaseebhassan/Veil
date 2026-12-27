@@ -7,7 +7,7 @@ const context = await chromium.launchPersistentContext('', {
   channel:'chromium', headless:true,
   args:['--disable-extensions-except=' + folder, '--load-extension=' + folder]
 })
-context.setDefaultTimeout(6000)
+context.setDefaultTimeout(15000)
 try {
   const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker')
   const panel = context.pages()[0]
@@ -24,6 +24,7 @@ try {
     await panel.setViewportSize({width,height:760})
     await panel.emulateMedia({colorScheme})
     await panel.fill('#prompt',prompt)
+    await panel.waitForFunction(() => !document.querySelector('#insert').disabled)
     assert.ok(await panel.locator('mark').count() >= 3)
     await panel.locator('#prompt').evaluate(e => e.blur())
     if (process.env.VEIL_SHOTS) await panel.screenshot({
@@ -39,3 +40,4 @@ try {
 } finally {
   await context.close()
 }
+

@@ -10,8 +10,8 @@ const rules = [
   ['PHONE', /\+?\d(?:[ ()-]*\d){8,14}\b/g],
 ]
 
-export function detect(text, dictionary = '', level = 'basic') {
-  const hits = []
+export function detect(text, dictionary = '', level = 'basic', learned = []) {
+  const hits = learned.map(s => ({...s}))
   function add(start, value, kind) {
     hits.push({start, end: start + value.length, kind})
   }
@@ -35,6 +35,7 @@ export function detect(text, dictionary = '', level = 'basic') {
   }
   return spans
 }
+
 
 
 

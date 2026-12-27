@@ -10,3 +10,27 @@ The packaged WebAssembly runtime uses the three ort files from the dist folder
 of npm onnxruntime-web 1.22.0. The MIT license and third-party notices are from
 [microsoft/onnxruntime v1.22.0](https://github.com/microsoft/onnxruntime/tree/v1.22.0).
 The package uses one local WASM thread. No CDN or remote model service.
+
+## Held-out check
+
+Run `node training/score.mjs test` after the [browser setup](testing.md).
+On 720 held-out synthetic windows the Balanced detector produced the following
+results. Covered means one output span fully contains a gold span, even if
+its category or boundaries differ. Exact requires both correct category
+and boundaries. Returned counts include predictions absent from the labels.
+
+| Target | Gold | Rules covered | Hybrid covered | Hybrid exact | Hybrid returned |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Student names | 490 | 183 | 483 | 398 | 559 |
+| Street addresses | 170 | 0 | 167 | 151 | 175 |
+
+This is a narrow synthetic benchmark, not an accuracy guarantee. Seven names
+and three addresses lacked full coverage. The model can overmask, especially
+with ambiguous titles and unfamiliar languages. The browser tokenizer uses
+an approximate uncased WordPiece implementation. Input is windowed with
+overlap and token hits expand to whole words. Development head token F1
+was 0.977. This separate metric does not measure complete redactions.
+
+Basic skips BERT. Balanced and Strict wait for the worker and refuse transfer
+on scan errors. Local resources require self-only fetch and WASM compilation
+in the extension CSP. No external inference or dynamic remote code.
