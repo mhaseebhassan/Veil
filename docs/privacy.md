@@ -12,3 +12,4 @@ The selected level applies to the current draft, not earlier messages.
 The preview groups matches by category. Expand Private terms to override missed terms. Balanced is the default.
 After transfer, detected person, company and place names remain masked in that chat even if you switch to Basic. Clear all to forget learned identities.
 Select a single-line phrase inside the composer and click Mask selection. Edit or remove it under Private terms. All literal occurrences are masked regardless of capitalization.
+The preview records character ranges only for replacements the scanner actually made. Typed alias-like strings remain ordinary text.

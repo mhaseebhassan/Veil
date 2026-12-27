@@ -10,23 +10,28 @@ export function createSession() {
     const pending = new Map()
     const dictionary = [terms, ...identities].join('\n')
     const spans = detect(text, dictionary, level)
+    const marks = []
     let output = '', cursor = 0, secrets = 0
     for (const {start, end, kind} of spans) {
       output += text.slice(cursor, start)
       cursor = end
+      const offset = output.length
       if (kind === 'SECRET') {
         secrets++
         output += '[REDACTED]'
+        marks.push({start:offset, end:output.length, kind})
         continue
       }
       const value = text.slice(start, end)
       if (!aliases.has(value) && !pending.has(value)) {
         pending.set(value, kind + '_' + id + '_' + (aliases.size + pending.size + 1))
       }
-      output += aliases.get(value) ?? pending.get(value)
+      const alias = aliases.get(value) ?? pending.get(value)
+      output += alias
+      marks.push({start:offset, end:output.length, kind:alias.split('_')[0]})
     }
     output += text.slice(cursor)
-    return {output, count: spans.length, secrets, blocked: level === 'strict' && secrets > 0, kinds: spans.map(s => s.kind), remember() {
+    return {output, marks, kinds: marks.map(m => m.kind), count: spans.length, secrets, blocked: level === 'strict' && secrets > 0, remember() {
       for (const [value, alias] of pending) {
         aliases.set(value, alias)
         originals.set(alias, value)
@@ -42,5 +47,6 @@ export function createSession() {
 
   return {preview, restore}
 }
+
 
 
