@@ -1,30 +1,31 @@
 * { box-sizing: border-box }
-body { margin: 0; background: #fafbf8; color: #162e29; font: 14px/1.5 system-ui, sans-serif }
+body { margin: 0; background: #fcfbff; color: #221c35; font: 14px/1.5 system-ui, sans-serif }
 main, header { max-width: 650px; padding: 18px; margin: auto }
 header, .actions, h2 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
-header { border-bottom: 1px solid #dce4dd; padding-block: 12px }
+header { border-bottom: 1px solid #e6e1ef; padding-block: 12px }
 strong { font-size: 21px; letter-spacing: -.8px }
-small, span { color: #216451; font-size: 12px }
-h1 { margin: 0; font: 500 27px Georgia, serif; letter-spacing: -.6px }
-p { margin: 6px 0 12px; color: #52645e; font-size: 13px }
+small, span { color: #5937aa; font-size: 12px }
+h1 { margin: 0; font: 650 24px system-ui; letter-spacing: -.6px }
+p { margin: 6px 0 12px; color: #645d75; font-size: 13px }
 label, h2 { display: block; font-weight: 650; font-size: 14px; margin: 15px 0 6px }
-textarea { display: block; width: 100%; resize: vertical; font: inherit; background: white; border: 1px solid #bccdc4; padding: 11px; border-radius: 10px; color: inherit }
-:focus-visible { outline: 3px solid #488c77; outline-offset: 2px }
-section { background: #e5f2eb; margin-top: 16px; padding: 14px; border-radius: 13px }
+textarea { display: block; width: 100%; resize: vertical; font: inherit; background: white; border: 1px solid #d2cbe2; padding: 11px; border-radius: 10px; color: inherit }
+:focus-visible { outline: 3px solid #8d67ed; outline-offset: 2px }
+section { background: #f0eaff; margin-top: 16px; padding: 14px; border-radius: 13px }
 section h2 { margin-top: 0; display: flex; justify-content: space-between }
 #preview, #result { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 42px }
-#preview:empty::before, #result:empty::before { content: 'Waiting for text…'; color: #546860 }
-#warning { color: #853c11 }
-button { cursor: pointer; font: 600 13px system-ui; background: #134c41; color: white; padding: 11px 14px; border: 0; border-radius: 8px }
-button:hover { background: #0a362e }
+#preview:empty::before, #result:empty::before { content: 'Waiting for text…'; color: #665a79 }
+#warning { color: #962e4c }
+button { cursor: pointer; font: 600 13px system-ui; background: #5830bd; color: white; padding: 11px 14px; border: 0; border-radius: 8px }
+button:hover { background: #402095 }
 button:disabled { opacity: .55; cursor: default }
-#clear { margin-left: auto; background: transparent; color: #31564e; padding: 8px }
-#clear:hover { background: #e5f2eb }
+#clear { margin-left: auto; background: transparent; color: #594d72; padding: 8px }
+#clear:hover { background: #f0eaff }
 .actions { margin-top: 12px }
 .actions button { flex: 1 }
-#result { border-left: 3px solid #86bba7; padding-left: 12px }
+#result { border-left: 3px solid #aa86ff; padding-left: 12px }
 
-#read { margin-bottom: 8px; background: #e5f2eb; color: #134c41 }
-#read:hover { background: #cee7da }
-#copy { background: white; color: #134c41 }
-#copy:hover { background: #f3faf5 }
+#read { margin-bottom: 8px; background: #f0eaff; color: #5830bd }
+#read:hover { background: #ded0ff }
+#copy { background: white; color: #5830bd }
+#copy:hover { background: #faf7ff }
+
