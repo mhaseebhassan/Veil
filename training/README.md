@@ -26,3 +26,8 @@ AdaGrad on the local CPU. Six seeded passes over the training tokens use
 shape, context, line position and a fixed cue list. Features seen fewer
 than five times are dropped. Integer weights in hundredths are written
 to dist/weights.mjs. No external ML runtime or user data is required.
+
+The baseline is a research comparison only. Run node training/baseline/evaluate.mjs
+after training it. The extension does not ship its features or weights.
+The training split now includes short street forms, additional context patterns
+and unlabeled everyday prompts. Dev and test keep source excerpts only.

@@ -1,5 +1,5 @@
 // Deliberately limited vocabulary. Never learn a list of training identities.
-const cues = new Set(('to at for in is from by with dear mr mrs ms dr prof professor name address contact customer client manager owner patient employee colleague recipient student thanks regards sincerely hi hello hey email call ask send introduce ship deliver delivery live lives near meet met wrote said works and or on of as about the a an my i we our me us you this it your please write explain summarize how what can could would draft proposal letter help resume project company team street st lane ln road rd drive dr ave avenue way apartment apt suite unit box floor blvd boulevard court ct highway parkway plaza place terrace circle creek hill hills north south east west po zip city state postal pin id number username phone url').split(' '))
+const cues = new Set(('to at for in is from by with dear mr mrs ms dr prof professor name address contact customer client manager owner patient employee colleague recipient student thanks regards sincerely hi hello hey email call ask send introduce ship deliver delivery live lives near meet met wrote said works and or on of as about the a an my i we our me us you this it your please write explain summarize how what can could would draft proposal letter help resume project company team street st lane ln road rd drive dr ave avenue way apartment apt suite unit box floor blvd boulevard court ct highway parkway plaza place terrace circle creek hill hills north south east west po zip city state postal pin id number username phone url world new york google chrome hello code learning thinking management design language source software html python markdown react native science studio explain artificial intelligence america united states help create tell summarize make give compare show home moved directions location').split(' '))
 
 export function tokenize(text) {
   const tokens = []
@@ -30,3 +30,4 @@ export function features(tokens,i,text) {
   }
   return f
 }
+

@@ -41,7 +41,7 @@ for (const {tokens, labels, full_text, trailing_whitespace} of sources) {
   if (split !== 'train') continue
   const person = text.slice(first.start,first.end)
   const address = spans.find(s => s.kind === 'ADDRESS')
-  const index = splits.train.length
+  const index = parseInt(hash(text).slice(0,8),16)
   function augment(pattern, value, kind) {
     const [left,right] = pattern.split('@')
     const phrase = left + value + right
@@ -54,12 +54,23 @@ for (const {tokens, labels, full_text, trailing_whitespace} of sources) {
     'Client @ wants a refund.', 'Dear @, thank you.', 'Please introduce @ to the team.', 'Manager: @',
     'Draft a message to @', 'Reply to @ today.', 'The customer is @ from our office.']
   augment(tasks[index % tasks.length],person,'PERSON')
+  const contexts = ['Contact @ at our office.', 'Schedule a call with @ at CloudBank.', 'Write to @ and copy her team.', 'Please ask @ for an update.', 'Could you introduce @?', 'The applicant @ has a question.', 'My colleague @ joined yesterday.', 'Summarize this for @ in two lines.', 'Message @ about our project.', 'Hi @, please review this.', 'CC @ and the others.', 'My client is @.', 'Talk to @ regarding this.', 'Send a proposal to @ at the company.']
+  augment(contexts[index % contexts.length], person, 'PERSON')
+  const roads = ['St','Road','Lane','Avenue','Drive','Street','Blvd','Way','Rd','Court']
+  const road = (index % 9801 + 1) + ' ' + ['Silver','King','Ash','River Bend','Green','West Oak','Stone','Maple'][index%8] + ' ' + roads[Math.floor(index/13)%roads.length]
+  const streets = ['Send it to @', 'my home is @.', 'Ship to @ today.', 'Where is @?', 'Directions to @ please.', 'I moved to @ last year.', 'New address: @', 'Deliver to @.']
+  augment(streets[Math.floor(index/7)%streets.length], road + (index%3 ? '' : ', Denver, CO 80202'), 'ADDRESS')
   if (address) {
     const lines = ['Ship it to @.', 'My address is @', 'Please deliver to @ tomorrow.', 'Address: @', 'I live at @.']
     augment(lines[index % lines.length],text.slice(address.start,address.end).replace(/\s+/g,' '),'ADDRESS')
   }
 }
+const subjects = ['Hello World','New York','Google Chrome','Visual Studio Code','Machine Learning','Design Thinking','Python','JavaScript','SQL','World War Two','Open Source','Artificial Intelligence','Data Science','Windows','Project Management','Natural Language Processing','GitHub','Google Docs','React Native','Markdown','Los Angeles','April','Paris','HTML','North America','United States','the team','the office','our manager','the client','this topic','the following','my account','my budget','request headers','Python lists']
+for (const task of ['Explain @', 'Tell me about @.', 'Can you summarize @?', 'What is @?', 'Write code for @.', 'Make a guide to @', 'Reply to @', 'Email @.', 'Help with @ please.', 'Review @ for me.', 'I work with @.', 'Draft a report on @.', 'Give me tips for @.', 'Write to @ today.', 'Show me @', 'Compare @ with this.','How can I use @?', 'Is @ safe?', '@']) {
+  for (const topic of subjects) splits.train.push({text:task.replace('@',topic),gold:[]})
+}
 for (const [name,rows] of Object.entries(splits)) {
   writeFileSync('dist/' + name + '.json',JSON.stringify(rows))
   console.log(name, rows.length, 'windows and prompts,', rows.flatMap(r => r.gold).length, 'labels')
 }
+
