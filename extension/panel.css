@@ -41,3 +41,8 @@ summary:hover { color:#402095 }
 #warning:empty, #status:empty, #findings:empty { display:none }
 #status { font-weight:600; color:#5830bd }
 #provider { background:#f0eaff; padding:3px 7px; border-radius:20px }
+.composer { display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap; margin:12px 0 6px }
+.composer label { margin:0 }
+#mask, #stop { background:#f0eaff; color:#492899; padding:7px 9px; font-size:12px }
+#mask:hover, #stop:hover { background:#ded0ff }
+#stop { margin-bottom:8px }

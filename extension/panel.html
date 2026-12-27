@@ -16,7 +16,7 @@
     <label>Protection<select id="level"><option value="basic">Basic</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select></label>
   </div>
   <p id="policy"></p>
-  <label for="prompt">Private composer</label>
+  <div class="composer"><label for="prompt">Private composer</label><button id="mask" title="Select text in your prompt to mask every occurrence">Mask selection</button></div>
   <textarea id="prompt" rows="4" placeholder="Write a proposal for Ada Chen at MoonLake…" autocomplete="off" spellcheck="false"></textarea>
   <details id="dictionary">
     <summary>Private terms <span id="termCount"></span></summary>
@@ -41,5 +41,6 @@
   <p>Only text composed here is covered. Check for missed details and remove attachments before sending.</p>
 </main>
 </html>
+
 
 

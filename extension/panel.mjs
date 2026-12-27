@@ -204,3 +204,17 @@ el('clear').onclick = () => {
 render()
 refresh()
 setInterval(refresh, 500)
+
+el('mask').onclick = () => {
+  const field = el('prompt')
+  const term = field.value.slice(field.selectionStart, field.selectionEnd).trim()
+  if (!term || term.includes('\n')) {
+    status('Select a word or phrase on one line in your prompt first.')
+    field.focus()
+    return
+  }
+  const terms = el('terms')
+  terms.value = [...new Set([...terms.value.split('\n'), term].filter(Boolean))].join('\n')
+  render()
+  status('Added to private terms for this chat.')
+}

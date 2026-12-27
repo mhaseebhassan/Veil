@@ -29,6 +29,7 @@ try {
   if (process.env.VEIL_SCREENSHOT) await panel.screenshot({path:process.env.VEIL_SCREENSHOT, fullPage:true})
   const click = id => panel.evaluate(id => document.getElementById(id).click(), id)
   await chat.bringToFront()
+  await panel.waitForFunction(() => document.querySelector('#provider').textContent === 'ChatGPT')
   await click('insert')
   await panel.waitForFunction(() => document.querySelector('#status').textContent)
   assert.equal(await chat.innerText('#prompt-textarea'), preview, await panel.innerText('#status'))
@@ -54,10 +55,17 @@ try {
   assert.doesNotMatch(copied, /Ada|fake-value/)
   await panel.fill('#reply', copied)
   assert.equal(await panel.textContent('#result'), 'Ada' + String.fromCharCode(10) + '[REDACTED]')
+  await panel.fill('#prompt','use orchid and ORCHID')
+  await panel.locator('#prompt').evaluate(field => field.setSelectionRange(4,10))
+  await click('mask')
+  assert.doesNotMatch(await panel.textContent('#preview'), /orchid/i)
+  assert.match(await panel.inputValue('#terms'), /orchid/)
   console.log('Chromium extension round trip passed')
 } finally {
   await context.close()
 }
+
+
 
 
 
