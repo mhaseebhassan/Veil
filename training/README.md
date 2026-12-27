@@ -20,3 +20,9 @@ end. Only training gets templated chat examples. Exact repeated excerpts are
 removed. Secondary identities or similar templates can recur across groups.
 The source labels student names and mailing addresses, not every public name
 or company. This benchmark does not represent real customer traffic.
+
+Run `node training/train.mjs` to fit a three-way softmax classifier with
+AdaGrad on the local CPU. Six seeded passes over the training tokens use
+shape, context, line position and a fixed cue list. Features seen fewer
+than five times are dropped. Integer weights in hundredths are written
+to dist/weights.mjs. No external ML runtime or user data is required.
