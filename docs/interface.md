@@ -9,3 +9,4 @@ The interface follows the system light or dark preference. It uses local fonts,
 inline line icons and violet accents. Keyboard focus remains visible. Long
 previews and replies scroll independently. The editor can be resized vertically.
 Clear all opens a confirmation with Cancel focused. Escape keeps your drafts. Confirmation erases all panel sessions and focuses the empty composer.
+When no supported editor is visible, Copy becomes the only transfer action. On supported sites Auto names the recipient on the send button. Switching to an unsupported tab stops live reading.

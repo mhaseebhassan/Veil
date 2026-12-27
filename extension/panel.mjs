@@ -10,6 +10,32 @@ const policy = {
 }
 let session = createSession()
 let draft
+let connected = false
+let ready = false
+
+function updateActions() {
+  const blocked = !draft?.output.trim() || draft.blocked || (auto() && draft.secrets > 0)
+  el('insert').hidden = !ready
+  el('insert').disabled = busy || blocked || !ready
+  el('copy').disabled = busy || blocked
+  el('read').hidden = !connected || !!watch
+  el('verb').textContent = auto() ? 'Send to ' + target?.name : 'Insert preview'
+  el('preview').dataset.empty = ready ? 'Review your masked prompt here.' : 'Your outgoing text will appear here.'
+  el('result').dataset.empty = watch ? 'Waiting for the next reply…' :
+    connected ? 'Read the latest reply or paste one below.' : 'Paste a masked reply below to restore it.'
+}
+
+function connection(next) {
+  const label = next?.name || 'Copy only'
+  if (el('provider').textContent === label && connected === !!next && ready === !!next?.ready) return
+  connected = !!next
+  ready = !!next?.ready
+  el('provider').textContent = label
+  el('connection').textContent = ready ? '' : connected ?
+    'No editor found. Open a chat or copy the preview.' :
+    'Open ChatGPT, Claude or Gemini to insert a prompt. You can still copy the preview.'
+  updateActions()
+}
 
 function render() {
   status('')
@@ -17,7 +43,7 @@ function render() {
   const terms = el('terms').value
   el('policy').textContent = policy[level] + (auto() ? ' One click sends.' : ' Send manually on the site.')
   el('termCount').textContent = terms.split('\n').filter(t => t.trim()).length || ''
-  el('verb').textContent = auto() ? 'Send preview' : 'Insert preview'
+
   draft = null
   el('insert').disabled = el('copy').disabled = true
   el('preview').textContent = el('findings').textContent = el('count').textContent = ''
@@ -39,13 +65,13 @@ function render() {
     counts.set(kind, (counts.get(kind) || 0) + 1)
   }
   if (cursor < draft.output.length) preview.append(draft.output.slice(cursor))
-  el('count').textContent = draft.output.trim() ? draft.count + ' masked' : ''
+  el('count').textContent = !draft.output.trim() ? '' : draft.count ? draft.count + ' masked' : 'No matches'
   el('findings').textContent = [...counts].map(([kind, n]) =>
     (names[kind] || kind[0] + kind.slice(1).toLowerCase()) + ' × ' + n).join('  ·  ')
   const blocked = draft.blocked || (auto() && draft.secrets > 0)
   el('warning').textContent = blocked ? 'Remove possible credentials to continue.' :
     draft.secrets ? 'Possible credential redacted. Check the remaining text.' : ''
-  el('insert').disabled = el('copy').disabled = blocked || !draft.output.trim()
+  updateActions()
 }
 
 function restore() {
@@ -70,7 +96,7 @@ function stop() {
   watch = undefined
   el('live').textContent = ''
   el('stop').hidden = true
-  el('read').hidden = false
+  updateActions()
 }
 el('stop').onclick = stop
 el('mode').onchange = () => { stop(); render() }
@@ -108,7 +134,7 @@ async function refresh() {
     const next = await activeChat()
     if (busy || version !== revision) return
     switchChat(next)
-    el('provider').textContent = next.name + (next.ready ? '' : ' · no editor')
+    connection(next)
     if (!watch) return
     if (Date.now() > watch.until) {
       stop()
@@ -125,7 +151,9 @@ async function refresh() {
       el('live').textContent = 'Live'
     }
   } catch {
-    el('provider').textContent = 'Offline · copy only'
+    if (busy || version !== revision) return
+    if (watch) stop()
+    connection()
   } finally {
     polling = false
   }
@@ -164,6 +192,7 @@ for (const action of ['copy', 'insert']) el(action).onclick = async () => {
   const controls = document.querySelectorAll('button, textarea, select')
   let message
   try {
+    status(action === 'copy' ? 'Copying…' : submit ? 'Sending preview…' : 'Inserting preview…')
     for (const control of controls) control.disabled = true
     if (action === 'copy') {
       await navigator.clipboard.writeText(current.output)
@@ -182,7 +211,7 @@ for (const action of ['copy', 'insert']) el(action).onclick = async () => {
         watch = {id:response.watch, until:Date.now() + 180000}
         el('stop').hidden = false
         el('read').hidden = true
-        el('live').textContent = 'Waiting…'
+        el('live').textContent = 'Reading'
         el('reply').value = ''
         el('prompt').value = ''
         message = 'Send clicked. Check the site for delivery.'
@@ -197,6 +226,7 @@ for (const action of ['copy', 'insert']) el(action).onclick = async () => {
     render()
     restore()
     status(message)
+    if (watch && submit) el('prompt').focus()
   }
 }
 
@@ -235,6 +265,7 @@ el('mask').onclick = () => {
   render()
   status('Added to private terms for this chat.')
 }
+
 
 
 

@@ -12,6 +12,11 @@ try {
   const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker')
   const panel = context.pages()[0]
   await panel.goto(new URL('panel.html', worker.url()).href)
+  await panel.waitForFunction(() => document.querySelector('#provider').textContent === 'Copy only')
+  assert.ok(await panel.isHidden('#insert'))
+  assert.ok(await panel.isHidden('#read'))
+  await panel.fill('#prompt','Example')
+  assert.ok(await panel.isEnabled('#copy'))
   const chat = await context.newPage()
   await chat.route('**/*', route => route.fulfill({contentType:'text/html', body:
     '<div contenteditable="true" id="prompt-textarea" style="min-height:40px"></div><div data-message-author-role="assistant"></div>'}))
@@ -69,6 +74,7 @@ try {
 } finally {
   await context.close()
 }
+
 
 
 

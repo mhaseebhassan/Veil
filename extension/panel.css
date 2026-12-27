@@ -87,3 +87,8 @@ dialog h2 { font-size:18px }
 dialog .actions { justify-content:flex-end }
 #erase { color:var(--paper); background:var(--danger) }
 #erase:hover { filter:brightness(.9) }
+#connection:empty { display:none }
+#preview:empty::before, #result:empty::before { content:attr(data-empty) }
+#insert[hidden] + #copy { flex:1 }
+#insert[hidden] + #copy:enabled { color:var(--paper); background:var(--accent) }
+#insert[hidden] + #copy:enabled:hover { background:var(--press) }
