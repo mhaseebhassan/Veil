@@ -1,0 +1,4 @@
+extension/engine/*.wasm binary
+extension/engine/*.onnx binary
+extension/engine/vocab.txt -text
+extension/engine/ort* -text
