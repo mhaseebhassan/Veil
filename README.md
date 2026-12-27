@@ -2,12 +2,12 @@
 
 # Veil
 
-**0.4.1 · [Open the website](https://veil-by-haseeb.vercel.app/) · Chrome extension · [Apache 2.0](LICENSE)**
+**0.4.2 · [Open the website](https://veil-by-haseeb.vercel.app/) · Chrome extension · [Apache 2.0](LICENSE)**
 
 Compose a prompt in a local side panel, review what leaves your device,
 and restore aliases in replies from ChatGPT, Google Gemini or Claude.
 No Veil account or API key. A quantized BERT model runs on your device.
-The extension bundles it. The website loads the files on the first model scan.
+The extension bundles it. The website loads the files from Veil on the first model scan.
 
 ## Choose where to write
 
@@ -32,6 +32,10 @@ The extension bundles it. The website loads the files on the first model scan.
 | Manual (default) | Insert preview puts the masked text in the site editor. Send there, then click Read latest. |
 | Auto | The Send to button names the active provider, inserts the preview and clicks Send once. The panel reads and restores reply snapshots for up to three minutes. Verify delivery on the site. |
 | Clipboard fallback | Copy remembers aliases. Paste a response under View or paste masked reply. |
+
+## Appearance
+
+Choose System, Light or Dark from the header. The site and extension remember the choice on this device.
 
 ## Protection levels
 
@@ -86,5 +90,6 @@ tests and docs with behavior changes, and never commit personal prompts.
 Veil is licensed under the [Apache License, Version 2.0](LICENSE).
 The [bundled language library and its dependencies](docs/nlp.md)
 retain their MIT license notices in [extension/vendor](extension/vendor).
+
 
 

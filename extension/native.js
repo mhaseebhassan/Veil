@@ -5,14 +5,20 @@ const shadow=bar.attachShadow({mode:'closed'})
 const style=document.createElement('style')
 style.textContent=`
   :host{all:initial;position:fixed;z-index:2147483646;max-width:calc(100vw - 20px)}
-  aside{color:#29223b;font:13px/1.4 system-ui;background:white;border:1px solid #d8d0eb;border-radius:10px;box-shadow:0 3px 14px #24123c18;padding:4px;max-width:320px}
+  aside{color:#231d27;font:13px/1.4 system-ui;background:#fffdf8;border:1px solid #dcd4cf;border-radius:10px;box-shadow:0 3px 14px #24123c18;padding:4px;max-width:320px}
   div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-  button,select{border:0;font:600 12px system-ui;padding:7px;border-radius:6px;cursor:pointer;background:#f4f0ff;color:#45228d}
+  button,select{border:0;font:600 12px system-ui;padding:7px;border-radius:6px;cursor:pointer;background:#f4e8fc;color:#601590}
   button:hover{background:#e3d9ff}
-  button[aria-pressed=true]{background:#5329b2;color:white}
+  button[aria-pressed=true]{background:#7424a6;color:white}
   button:focus-visible{outline:2px solid #5225b2}
   p{margin:4px 6px 6px;max-width:275px}
   p:empty{display:none}
+  @media(prefers-color-scheme:dark){
+    aside{background:#1b191e;border-color:#514958;color:#f6efe2}
+    button,select{background:#32253c;color:#e0baff}
+    button:hover{background:#432959}
+    button[aria-pressed=true]{background:#c18af3;color:#200b2d}
+  }
 `
 const box=document.createElement('aside')
 const row=document.createElement('div')
@@ -126,4 +132,5 @@ function intercept(event){
 }
 window.addEventListener('keydown',intercept,true)
 window.addEventListener('click',intercept,true)
+
 

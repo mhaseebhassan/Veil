@@ -102,3 +102,12 @@ footer.wrap{margin-top:34px}
  #workspace .tools #scan{width:100%}
 }
 
+.localNote svg, #workspace .out .row h2 svg { color:var(--accent) }
+#workspace .auto input:checked+span { background:var(--dye) }
+:root[data-theme=dark] #workspace .auto input:checked+span:before { background:var(--button-ink) }
+#workspace button:not(:disabled):active { transform:translateY(1px) }
+#workspace .notes { background:var(--paper) }
+#workspace #input { flex:0 0 auto }
+#workspace #protect section:first-child .tools { margin-top:auto }
+#workspace #termsToggle[aria-expanded=true] { color:var(--token) }
+@media(min-width:851px){ #workspace .sheet section { padding:18px 24px 20px } }

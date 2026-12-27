@@ -5,7 +5,7 @@ selection to add a term. The dictionary opens inside the editor. Highlighted
 tokens reflect actual replacement ranges and never change the sent string.
 The reply area offers either Read latest or Stop reading, depending on state.
 
-The interface follows the system light or dark preference. It uses local fonts,
+The interface follows the system light or dark preference by default. Choose System, Light or Dark in the header. It uses local fonts,
 inline line icons and violet accents. Keyboard focus remains visible. Long
 previews and replies scroll independently. The editor can be resized vertically.
 Clear all opens a confirmation with Cancel focused. Escape keeps your drafts. Confirmation erases all panel sessions and focuses the empty composer.
@@ -13,3 +13,4 @@ When no supported editor is visible, Copy becomes the only transfer action. On s
 Read latest focuses the restored result. If no reply is available, Veil expands the paste field and focuses it for recovery.
 Click or focus a highlighted identity and press Enter to select Person, Company, Place, Address or Private term. Corrections apply to repeated values in the session. Recognized secrets cannot be relabeled.
 Use the theme control in the header to choose System, Light or Dark. Only the appearance setting is stored, independently for the site and extension.
+

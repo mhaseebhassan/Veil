@@ -1,0 +1,22 @@
+/* Light paper, engraved ink and the saturated folds of the veil. */
+:root[data-theme=light] {
+  --ink:#211c24; --bg:#f8f5ef; --paper:#fffdf8; --sub:#625b65;
+  --line:#dad4ca; --rule:#c6bfb8; --quiet:#f5f1eb; --tint:#f8f5f9;
+  --accent:#7223ad; --press:#501380; --wash:#eddafc; --token:#621391;
+  --danger:#9f2642; --dye:#7620b2; --button-ink:#fffcf5;
+}
+:root[data-theme=dark] {
+  --ink:#f6efe2; --bg:#131115; --paper:#1b191e; --sub:#bfb6c0;
+  --line:#39343e; --rule:#514958; --quiet:#232027; --tint:#211d27;
+  --accent:#d8a7ff; --press:#eacfff; --wash:#45235d; --token:#ebc6ff;
+  --danger:#ffa6b5; --dye:#c18af3; --button-ink:#200b2d;
+}
+::selection { background:var(--wash); color:var(--token) }
+textarea { caret-color:var(--accent) }
+:root[data-theme=dark] :is(.brand img,header>img) { filter:invert(1) sepia(.12) }
+:root[data-theme=light] :is(.brand img,header>img) { filter:sepia(.12) }
+#workspace .primary:enabled, #insert:enabled { background:var(--dye); color:var(--button-ink) }
+#workspace .primary:hover:enabled, #insert:hover:enabled { background:var(--press) }
+#preview mark { color:var(--token) }
+#preview mark[role=button] { border-color:var(--accent) }
+#preview mark[role=button]:hover { background:var(--accent); color:var(--paper) }
