@@ -17,8 +17,12 @@ function change(force=false){
   clearTimeout(timer)
   const current=++version
   const text=$('input').value,level=$('level').value,terms=$('terms').value
-  const auto=$('mode').value==='auto'
-  $('hint').textContent=policy[level]+(auto?' Scans as you type.':' Choose Scan now after each edit.')
+  const auto=$('mode').checked
+  $('length').textContent=text?text.length+' characters':''
+  $('input').style.flex='0 0 auto'
+  $('input').style.height='auto'
+  $('input').style.height=Math.min(370,$('input').scrollHeight)+'px'
+  $('hint').textContent=policy[level]
   $('scan').hidden=auto
   $('scan').disabled=!text.trim()
   $('example').hidden=!!text
@@ -48,6 +52,9 @@ function change(force=false){
       if(draft.secrets){
         $('feedback').textContent='Remove possible credentials before sharing.'
         return
+      }
+      if(draft.marks.some(s=>draft.canRelabel(draft.output.slice(s.start,s.end)))) {
+        $('feedback').textContent='Click a highlighted label to change it.'
       }
       $('copy').disabled=$('open').disabled=false
     }catch{
@@ -84,7 +91,7 @@ async function transfer(open){
     if(key!==version)return
     item.remember()
     restore()
-    $('feedback').textContent=open?'Preview copied. Paste it into '+provider+' and review before sending.':'Preview copied. Paste the reply below to restore it.'
+    $('feedback').textContent=open?'Preview copied. Paste it into '+provider+' and review before sending.':'Preview copied. Choose Restore reply to put the original details back.'
     if(open)window.open(providers[provider],'_blank','noopener,noreferrer')
   }catch{
     $('feedback').textContent='Clipboard unavailable. Select the preview and copy manually.'
@@ -110,22 +117,36 @@ $('confirm').onclose=()=>{
   for(const field of document.querySelectorAll('textarea'))field.value=''
   change()
   restore()
-  $('input').focus()
+  view(false)
 }
 change()
 
 
-function showExample(masked){
-  $('original').setAttribute('aria-pressed',String(!masked))
-  $('masked').setAttribute('aria-pressed',String(masked))
-  $('person').textContent=masked?'Person_JQM':'Zara Khan'
-  $('company').textContent=masked?'Company_RTX':'Northwind'
-  document.querySelector('.demo').classList.toggle('masked',masked)
-}
-$('original').onclick=()=>showExample(false)
-$('masked').onclick=()=>showExample(true)
 $('open').addEventListener('veil-remember',()=>{
   if(draft&&!draft.secrets){draft.remember();restore()}
 })
+
+
+
+function view(reply){
+  $('protectTab').setAttribute('aria-pressed',String(!reply))
+  $('restoreTab').setAttribute('aria-pressed',String(reply))
+  $('workspace').classList.toggle('reply-mode',reply)
+  $('protect').hidden=reply
+  $('restore').hidden=!reply
+  $('termsBox').hidden=reply||$('termsToggle').getAttribute('aria-expanded')!=='true'
+  $('hint').textContent=reply?'Paste a reply from this session. Clearing or reloading removes your saved aliases.':policy[$('level').value]
+  $('feedback').textContent=reply?'':draft?.secrets?'Remove possible credentials before sharing.':'Check the preview for missed details before sharing.'
+  $(reply?'reply':'input').focus({preventScroll:true})
+}
+$('protectTab').onclick=()=>view(false)
+$('restoreTab').onclick=()=>view(true)
+$('termsToggle').onclick=()=>{
+  const open=$('termsBox').hidden
+  $('termsBox').hidden=!open
+  $('termsToggle').setAttribute('aria-expanded',String(open))
+  if(open)$('terms').focus()
+}
+
 
 

@@ -1,0 +1,104 @@
+header .appearance{width:auto;padding:0 10px;gap:6px;margin:0;font-size:13px;font-weight:500}
+header nav{gap:20px}
+
+#workspace{--muted:var(--sub);margin:0;padding:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--paper);box-shadow:0 3px 9px #251d3e06;scroll-margin-top:28px}
+#workspace svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.workbar,.workbar nav,#workspace button,.row label,#workspace h2,.destination,.auto,.notes{display:flex;align-items:center;gap:7px}
+#workspace button, #workspace select{font-size:13px;min-height:34px;border-radius:6px;padding:7px 10px;line-height:1.35}
+#workspace button[hidden],#workspace [hidden]{display:none}
+.workbar{padding:0 18px;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line)}
+.workbar nav{margin:0;gap:22px}
+#workspace .workbar button{background:none;border:0;color:var(--sub);font-weight:540}
+#workspace .workbar nav button{border-radius:0;min-height:58px;padding:0 2px;border-bottom:2px solid transparent;font-size:14px}
+#workspace .workbar button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#workspace .workbar button:hover{color:var(--ink)}
+#workspace .controls{display:flex;align-items:center;gap:15px;flex-wrap:nowrap}
+#workspace .auto{position:relative;flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:13px;cursor:pointer;white-space:nowrap}
+.auto input{position:absolute;left:0;margin:0;width:30px;height:20px;opacity:0;cursor:pointer}
+.auto span{width:30px;height:18px;background:var(--sub);border-radius:10px;padding:3px;pointer-events:none}
+.auto input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+.auto span:before{content:"";display:block;width:12px;height:12px;background:#fff;border-radius:50%}
+.auto input:checked+span{background:#663ac6}
+.auto input:checked+span:before{margin-left:auto}
+#workspace #clear{padding:6px}
+#workspace #clear:hover{color:#d64565;background:var(--tint)}
+#workspace .sheet{border:none;border-radius:0;overflow:visible;margin:0}
+#workspace .sheet section{padding:18px 23px 16px;display:flex;flex-direction:column;position:relative}
+#workspace .out{background:var(--tint)}
+#workspace .row{min-height:31px}
+#workspace .row label,#workspace h2{font-size:15px;font-weight:590;letter-spacing:-.026em}
+.row label svg,.row h2 svg{color:var(--sub)}
+#workspace #length,#workspace #count{font-size:12px;font-weight:500}
+#length:empty{display:none}
+#workspace textarea,#preview,#result{min-height:104px;max-height:46vh;resize:none;font-size:17px;line-height:1.65;letter-spacing:-.012em;flex:1;margin:10px 0 18px;padding:4px 0}
+#workspace textarea:focus-visible{outline:none}
+#workspace section:has(textarea:focus-visible){box-shadow:inset 3px 0 var(--accent)}
+#preview:empty:before{content:"Your masked text will appear here."}
+#result:empty:before{content:"The original details will reappear here."}
+#workspace .tools{gap:6px;align-items:center;margin-top:auto;min-height:36px}
+#workspace #example,#workspace #mask,#workspace #termsToggle{border:none;background:transparent;color:var(--sub);padding:6px}
+#workspace #mask{margin-left:-6px}
+#workspace #example{color:var(--accent);margin-left:auto}
+#workspace :is(#example,#mask,#termsToggle):hover,#workspace #termsToggle[aria-expanded=true]{background:var(--wash);color:var(--accent);text-decoration:none}
+#workspace #copyReply{background:var(--accent);color:var(--paper)}
+.destination{gap:0;margin-left:auto}
+#workspace #provider{border-radius:6px 0 0 6px;font-size:13px;min-width:100px}
+#workspace #open{border-radius:0 6px 6px 0;margin-left:-1px}
+#workspace .destination :focus-visible{position:relative;z-index:1}
+#workspace .primary:disabled{color:var(--sub);background:var(--line);border-color:transparent;opacity:1}
+#termsBox{padding:16px 22px;border-top:1px solid var(--line);font-size:14px;font-weight:540}
+#termsBox #terms{border:1px solid var(--line);padding:9px 12px;font-size:15px;min-height:74px;margin-bottom:0;resize:vertical}
+#termsBox #terms:focus-visible{border-color:var(--accent)}
+.notes{gap:20px;justify-content:space-between;border-top:1px solid var(--line);padding:12px 22px}
+#workspace .notes p{margin:0;padding:0;font-size:13px;border:0;line-height:1.45;max-width:48%}
+#feedback{text-align:right}
+#workspace.reply-mode :is(.auto,#level){display:none}
+#workspace.reply-mode #feedback:empty{display:none}
+#workspace.reply-mode .notes #hint{max-width:100%}
+footer.wrap{margin-top:34px}
+@media(max-width:950px){
+ #workspace .sheet section{padding-inline:17px}
+ #workspace #provider{min-width:auto}
+ #workspace .tools button{padding:7px}
+}
+@media(max-width:850px){
+ #workspace .out{border:0;border-top:1px solid var(--line)}
+ #workspace textarea,#preview,#result{min-height:88px;font-size:16px}
+ .workbar{flex-wrap:wrap;gap:6px;justify-content:space-between}
+ .workbar nav{gap:12px}
+}
+@media(max-width:740px){
+ .workbar{padding:0 14px 10px}
+ #workspace .workbar nav{width:100%;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:4px}
+ #workspace .workbar nav button{min-height:46px;font-size:13px}
+ #workspace .controls{justify-content:flex-start;gap:12px}
+ #workspace #clear{margin-left:auto}
+ #workspace #hint,#workspace #feedback{max-width:100%;text-align:left}
+ #workspace .notes{display:grid;gap:7px;padding:12px 16px}
+ #workspace .sheet section{padding:12px 15px}
+ #workspace .tools{gap:4px}
+ #workspace .row{gap:6px}
+ header nav{gap:10px}
+ header .appearance span{display:none}
+ header .appearance{padding:0;width:32px;height:32px}
+}
+@media(max-width:480px){
+ #workspace button,#workspace select,#workspace #provider{font-size:12px}
+ #workspace .tools{justify-content:flex-start}
+ #workspace .destination{margin-left:0}
+ #workspace .out .tools{gap:9px}
+ #workspace .tools button.primary{justify-content:center}
+ #workspace #copy{flex:1}
+ #workspace #copy svg{display:none}
+ #workspace #scan{margin-left:0}
+ #workspace #mask,#workspace #termsToggle{padding:5px}
+ #workspace .row.tools svg{width:14px}
+ #workspace .workbar nav button{gap:5px}
+}
+@media(max-width:406px){
+ #workspace #copy{flex:1 0 100%}
+ .destination{width:100%}
+ #workspace #provider,#workspace #open{flex:1;justify-content:center}
+ #workspace .tools #scan{width:100%}
+}
+

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="review.css">
 <script type="module" src="site.mjs"></script>
 <link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="editor.css">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -22,63 +23,71 @@
   <svg class="system" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>
   <svg class="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
   <svg class="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
-  <select id="theme" aria-label="Theme">
+  <span>Theme</span><select id="theme" aria-label="Theme">
     <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
   </select>
 </label><a class="install" href="https://github.com/mhaseebhassan/Veil#try-it" target="_blank" rel="noopener">Get extension ↗</a></nav>
 </div></header>
 <main class="wrap">
-  <section class="hero" aria-label="Prompt masking example">
-    <div class="demo">
-      <div class="switch" role="group" aria-label="Example view">
-        <button id="original" aria-pressed="true">Your text</button>
-        <button id="masked" aria-pressed="false">What AI sees</button>
-      </div>
-      <h1 aria-live="polite">Ask <span id="person">Zara Khan</span> to review<br>the <span id="company">Northwind</span> contract.</h1>
+  <section class="hero">
+    <div>
+      <h1>Private prompt editor</h1>
+      <p>Replace names and sensitive details before sharing a prompt with AI. Restore them when you get a reply.</p>
+      <div class="localNote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg> Runs in your browser · No login required</div>
     </div>
-    <div class="intro">
-      <p>Veil masks private details in your browser. Paste the reply here to restore them. No login required.</p>
-      <a href="#workspace" class="start">Use the editor <span aria-hidden="true">↓</span></a>
-    </div>
+    <img src="veil-portrait.png" width="1880" height="840" fetchpriority="high" alt="An engraved portrait with a flowing violet veil across its eyes">
   </section>
-  <div class="line" id="workspace"><h2>Prompt editor</h2>
-    <div class="controls">
-      <label>Scan<select id="mode"><option value="auto">Automatic</option><option value="manual">Manual</option></select></label>
-      <label>Protection<select id="level"><option value="basic">Basic</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select></label>
-      <button id="clear">Clear session</button>
-    </div>
-  </div>
-  <p id="hint"></p>
-  <div class="sheet">
-    <section>
-      <div class="row"><label for="input">Your prompt</label><button id="example">Try an example</button></div>
-      <textarea id="input" spellcheck="false" autocomplete="off" placeholder="Write or paste a prompt here…"></textarea>
-      <div class="row tools"><button id="mask">Mask selection</button><button id="scan" class="primary">Scan now</button></div>
-      <details id="termsBox"><summary>Private terms <span id="termsCount"></span></summary>
-        <textarea id="terms" aria-label="Private terms" placeholder="One phrase per line" spellcheck="false" autocomplete="off"></textarea>
-      </details>
-    </section>
-    <section class="out">
-      <div class="row"><h2>Outgoing preview</h2><small id="count" role="status"></small></div>
-      <div id="preview" tabindex="0"></div>
-      <div class="row tools"><button id="copy" class="primary" disabled>Copy preview</button>
-        <select id="provider" aria-label="AI provider"><option>ChatGPT</option><option>Gemini</option><option>Claude</option></select>
-        <button id="open" disabled>Copy &amp; open ↗</button>
+  <div id="workspace">
+    <div class="workbar">
+      <nav aria-label="Editor mode">
+        <button id="protectTab" aria-pressed="true" aria-controls="protect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 6 5 9 8 11 3-2 8-5 8-11V5zM9 12l2 2 4-5"/></svg>Mask prompt</button>
+        <button id="restoreTab" aria-pressed="false" aria-controls="restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6m-6-6h12q6 0 6 8"/></svg>Restore reply</button>
+      </nav>
+      <div class="controls">
+        <label class="auto"><input type="checkbox" id="mode" role="switch" checked><span></span>Auto-scan</label>
+        <select id="level" aria-label="Protection level" aria-describedby="hint"><option value="basic">Basic</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select>
+        <button id="clear" aria-label="Clear session" title="Clear session"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
       </div>
-      <p id="feedback" role="status">Check the preview for missed details before sharing.</p>
-    </section>
+    </div>
+    <div class="sheet" id="protect">
+      <section>
+        <div class="row"><label for="input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4l4 4-12 12H4zM13 7l4 4"/></svg>Your text</label><button id="example">Try an example</button><small id="length"></small></div>
+        <textarea id="input" rows="3" spellcheck="false" autocomplete="off" placeholder="Write or paste your prompt…"></textarea>
+        <div class="row tools">
+          <button id="mask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5M8 12h8"/></svg>Mask selection</button>
+          <button id="termsToggle" aria-expanded="false" aria-controls="termsBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM9 5v15m4-10h4m-4 4h3"/></svg>Private terms <span id="termsCount"></span></button>
+          <button id="scan" class="primary">Scan now</button>
+        </div>
+      </section>
+      <section class="out">
+        <div class="row"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 6 5 9 8 11 3-2 8-5 8-11V5zM9 12l2 2 4-5"/></svg>What you’ll share</h2><small id="count" role="status"></small></div>
+        <div id="preview" tabindex="0"></div>
+        <div class="row tools">
+          <button id="copy" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h11v13H9zM15 5V3H4v13h2"/></svg>Copy preview</button>
+          <div class="destination">
+            <select id="provider" aria-label="AI provider"><option>ChatGPT</option><option>Gemini</option><option>Claude</option></select>
+            <button id="open" disabled>Copy &amp; open ↗</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="termsBox" hidden>
+      <label for="terms">Always mask these words or phrases</label>
+      <textarea id="terms" rows="2" placeholder="One per line, for this session" spellcheck="false" autocomplete="off"></textarea>
+    </div>
+    <div class="sheet replies" id="restore" hidden>
+      <section>
+        <div class="row"><label for="reply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h5"/></svg>AI reply</label></div>
+        <textarea spellcheck="false" autocomplete="off" id="reply" rows="4" placeholder="Paste the answer with its aliases here…"></textarea>
+      </section>
+      <section class="out">
+        <div class="row"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6m-6-6h12q6 0 6 8"/></svg>Restored text</h2></div>
+        <div id="result" tabindex="0"></div>
+        <div class="row tools"><button id="copyReply" class="primary" disabled>Copy restored text</button></div>
+      </section>
+    </div>
+    <div class="notes"><p id="hint"></p><p id="feedback" role="status"></p></div>
   </div>
-  <div class="sheet replies">
-    <section>
-      <div class="row"><label for="reply">Masked reply</label></div>
-      <textarea spellcheck="false" autocomplete="off" id="reply" placeholder="Paste the AI’s reply to restore your details…"></textarea>
-    </section>
-    <section class="out">
-      <div class="row"><h2>Restored reply</h2><button id="copyReply" disabled>Copy restored text</button></div>
-      <div id="result" tabindex="0"></div>
-    </section>
-  </div>
-  <p>Keep this tab open to restore replies. Clearing or reloading it removes the aliases. Clipboard history may retain copies.</p>
 </main>
 <footer class="wrap">
   <a class="brand" href="./"><img src="veil.svg" width="27" height="27" alt=""><strong>Veil</strong></a>
@@ -88,6 +97,11 @@
 <dialog id="confirm"><form method="dialog"><h2>Clear this session?</h2><p>All text, private terms and saved aliases in this tab will be lost.</p><div class="row"><button autofocus value="cancel">Cancel</button><button class="primary" value="clear">Clear session</button></div></form></dialog>
 </body>
 </html>
+
+
+
+
+
 
 
 

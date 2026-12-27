@@ -21,6 +21,10 @@ try{
   await page.selectOption('#theme','light')
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'light')
   await page.selectOption('#theme','system')
+  await page.fill('#input','lina why do you work at pixelgrid')
+  await page.waitForSelector('#copy:enabled')
+  assert.match(await page.textContent('#preview'),/Company_/)
+  await page.fill('#input','')
   await page.evaluate(()=>{navigator.clipboard.writeText=async text=>{window.copied=text}})
   await page.click('#example')
   await page.waitForSelector('#copy:enabled')
@@ -28,9 +32,11 @@ try{
   await page.click('#copy')
   const masked=await page.evaluate(()=>window.copied)
   assert.doesNotMatch(masked,/Ada|MoonLake|example.org/)
+  await page.click('#restoreTab')
   await page.fill('#reply',masked)
   assert.equal(await page.textContent('#result'),phrase)
-  await page.selectOption('#mode','manual')
+  await page.click('#protectTab')
+  await page.uncheck('#mode')
   await page.fill('#input','my name is zara akhtar')
   assert.ok(await page.isDisabled('#copy'))
   await page.click('#scan')
@@ -41,12 +47,15 @@ try{
   await page.waitForSelector('#copy:enabled')
   assert.match(await page.textContent('#preview'),/Company_/)
   await page.click('#copy')
+  await page.click('#restoreTab')
   await page.fill('#reply',await page.evaluate(()=>window.copied))
   assert.equal(await page.textContent('#result'),'my name is zara akhtar')
+  await page.click('#protectTab')
   assert.ok(traffic.every(u=>u.startsWith(url) && !u.includes('akhtar')))
   console.log('No-login website passed with local inference',traffic.length,'same-site requests')
-  for(const width of [1440,375]){
+  for(const width of [1440,1024,820,740,375,320]){
     await page.setViewportSize({width,height:900})
+    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
     if(process.env.VEIL_SHOTS){
       await page.evaluate(()=>window.scrollTo(0,0))
@@ -54,5 +63,7 @@ try{
     }
   }
 } finally {await browser.close()}
+
+
 
 
