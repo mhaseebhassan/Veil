@@ -46,17 +46,96 @@ function restore() {
 
 el('prompt').oninput = el('terms').oninput = render
 el('level').onchange = render
-el('mode').onchange = render
-el('reply').oninput = restore
-async function request(message) {
-  const [tab] = await chrome.tabs.query({active: true, currentWindow: true})
-  return chrome.tabs.sendMessage(tab.id, message, {frameId: 0})
+
+const sessions = new Map()
+let target, watch, busy = false, polling = false, revision = 0
+let pending
+const fields = ['prompt', 'terms', 'reply']
+const send = (tab, message) => chrome.tabs.sendMessage(tab, message, {frameId:0})
+async function activeChat() {
+  const [tab] = await chrome.tabs.query({active:true, currentWindow:true})
+  const info = await send(tab.id, {action:'status'})
+  return {...info, tab:tab.id}
+}
+
+function stop() {
+  watch = undefined
+  el('live').textContent = ''
+  el('stop').hidden = true
+}
+el('stop').onclick = stop
+el('mode').onchange = () => { stop(); render() }
+el('reply').oninput = () => { stop(); restore() }
+
+function switchChat(next) {
+  if (target?.route === next.route) return
+  // A first turn often changes /new to a conversation URL without reloading.
+  const created = target && pending && pending.until > Date.now() &&
+    target.route === pending.route && target.tab === next.tab &&
+    next.route.slice(0,36) === target.route.slice(0,36) &&
+    /^\/(new|app)?\/?$/.test(target.path) && /^\/(c|chat|app)\/[^/]+/.test(next.path) &&
+    !sessions.has(next.route) && next.containsPreview
+  if (target && !created) {
+    sessions.set(target.route, {session, values:fields.map(id => el(id).value)})
+    if (sessions.size > 10) sessions.delete(sessions.keys().next().value)
+    const saved = sessions.get(next.route)
+    sessions.delete(next.route)
+    session = saved?.session ?? createSession()
+    fields.forEach((id,i) => { el(id).value = saved?.values[i] ?? '' })
+    stop()
+    render()
+    restore()
+    status('Chat changed. Review this session before sending.')
+  }
+  pending = undefined
+  target = next
+}
+
+async function refresh() {
+  if (busy || polling) return
+  polling = true
+  const version = revision
+  try {
+    const next = await activeChat()
+    if (busy || version !== revision) return
+    switchChat(next)
+    el('provider').textContent = next.name + (next.ready ? '' : ' · no editor')
+    if (!watch) return
+    if (Date.now() > watch.until) {
+      stop()
+      status('Live reading ended. Read latest reply to refresh.')
+      return
+    }
+    const id = watch.id
+    const response = await send(next.tab, {action:'read', route:next.route, watch:id})
+    if (id !== watch?.id || busy || version !== revision) return
+    if (response.error) { stop(); status(response.error); return }
+    if (response.text && response.text !== el('reply').value) {
+      el('reply').value = response.text
+      restore()
+      el('live').textContent = 'Live'
+    }
+  } catch {
+    el('provider').textContent = 'Offline · copy only'
+  } finally {
+    polling = false
+  }
+}
+
+async function request(action, text) {
+  const next = await activeChat()
+  if (!target || target.route !== next.route) {
+    switchChat(next)
+    return {error:'Chat connected. Check the preview and try again.'}
+  }
+  return send(next.tab, {action, route:next.route, text})
 }
 
 el('read').onclick = async () => {
   const active = session
+  stop()
   try {
-    const response = await request({action: 'read'})
+    const response = await request('read')
     if (session !== active) return
     if (!response.text) throw new Error()
     el('reply').value = response.text
@@ -68,33 +147,60 @@ el('read').onclick = async () => {
 }
 
 for (const action of ['copy', 'insert']) el(action).onclick = async () => {
+  if (busy || !draft || el(action).disabled) return
   const current = draft
+  const submit = auto() && action === 'insert'
+  busy = true
+  revision++
+  const controls = document.querySelectorAll('button, textarea, select')
+  let message
   try {
-    for (const control of document.querySelectorAll('button, textarea, select')) control.disabled = true
-    if (action === 'copy') await navigator.clipboard.writeText(current.output)
-    else {
-      const response = await request({action, text: current.output})
+    for (const control of controls) control.disabled = true
+    if (action === 'copy') {
+      await navigator.clipboard.writeText(current.output)
+      message = 'Preview copied. Paste it into your chat.'
+    } else {
+      stop()
+      const response = await request(submit ? 'submit' : 'insert', current.output)
       if (!response.ok) {
         if (response.touched) current.remember()
-        status(response.error)
+        message = response.error
         return
+      }
+      pending = {route:target.route, until:Date.now() + 120000}
+      message = 'Check the draft and send on the site.'
+      if (submit) {
+        watch = {id:response.watch, until:Date.now() + 180000}
+        el('stop').hidden = false
+        el('live').textContent = 'Waiting…'
+        el('reply').value = ''
+        el('prompt').value = ''
+        message = 'Send clicked. Check the site for delivery.'
       }
     }
     current.remember()
+  } catch {
+    message = action === 'insert' ? 'Check the site before retrying. Reload the chat or copy manually.' : 'Copy failed. Focus Veil and retry.'
+  } finally {
+    busy = false
+    for (const control of controls) control.disabled = false
     render()
     restore()
-    status(action === 'insert' ? 'Check the draft and send on the site.' : 'Preview copied. Paste it into your chat.')
-  } catch {
-    status(action === 'insert' ? 'Reload a supported chat or use Copy preview.' : 'Copy failed. Focus Veil and retry.')
-  } finally {
-    for (const control of document.querySelectorAll('button, textarea, select')) control.disabled = false
+    status(message)
   }
 }
+
 el('clear').onclick = () => {
+  revision++
+  sessions.clear()
+  pending = undefined
+  stop()
   session = createSession()
   for (const field of document.querySelectorAll('textarea')) field.value = ''
   render()
   restore()
-  status('Session cleared. Clipboard unchanged.')
+  status('All panel sessions cleared. Clipboard unchanged.')
 }
 render()
+refresh()
+setInterval(refresh, 500)

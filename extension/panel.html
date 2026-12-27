@@ -8,11 +8,11 @@
 <header>
   <img src="veil.svg" width="36" height="36" alt="">
   <strong>Veil</strong><small id="provider">Local session</small>
-  <button id="clear">Clear session</button>
+  <button id="clear">Clear all</button>
 </header>
 <main>
   <div class="settings">
-    <label>Workflow<select disabled id="mode"><option value="manual">Manual</option></select></label>
+    <label>Workflow<select id="mode"><option value="manual">Manual</option><option value="auto">Auto</option></select></label>
     <label>Protection<select id="level"><option value="basic">Basic</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select></label>
   </div>
   <p id="policy"></p>
@@ -32,7 +32,7 @@
   </section>
   <p role="status" id="status"></p>
   <h2>Restored reply <span id="live"></span></h2>
-  <div id="result" tabindex="0"></div>
+  <button id="stop" hidden>Stop live reading</button><div id="result" tabindex="0"></div>
   <button id="read">Read latest reply</button>
   <details id="raw">
     <summary>View or paste masked reply</summary>
@@ -41,4 +41,5 @@
   <p>Only text composed here is covered. Check for missed details and remove attachments before sending.</p>
 </main>
 </html>
+
 

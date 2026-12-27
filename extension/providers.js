@@ -35,6 +35,7 @@ const snapshot = () => {
   return {text: replies.at(-1)?.innerText || '', count: replies.length}
 }
 
+let lastPreview
 function insert(text) {
   const editor = only(site.editor)
   if (!editor || editor.textContent.trim()) {
@@ -48,6 +49,7 @@ function insert(text) {
   if (clean(editor.innerText) !== clean(text)) {
     return {error:'Check the site draft. Insertion may be incomplete.', touched:true}
   }
+  lastPreview = {text:clean(text), until:Date.now()+120000, path:location.pathname}
   return {ok:true}
 }
 
@@ -76,7 +78,9 @@ async function submit({text, route:expected}) {
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (!site || sender.id !== chrome.runtime.id) return
   if (message.action === 'status') {
-    respond({name:site.name, route:route(), path:location.pathname, ready:!!only(site.editor)})
+    const containsPreview = !!lastPreview && lastPreview.until > Date.now() &&
+      lastPreview.path !== location.pathname && document.body.innerText.includes(lastPreview.text)
+    respond({containsPreview, name:site.name, route:route(), path:location.pathname, ready:!!only(site.editor)})
     return
   }
   if (message.route && message.route !== route()) {
@@ -99,4 +103,5 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   }
   if (message.action === 'insert') respond(insert(message.text))
 })
+
 
