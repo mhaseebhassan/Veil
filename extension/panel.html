@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veil</title>
+<link rel="stylesheet" href="panel.css">
+<script type="module" src="panel.mjs"></script>
+<header>
+  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="10" fill="#134c41"/>
+    <path d="M6 8h6l6 15-2 3z" fill="#dfffaf"/><path d="M14 8h12l-6 13z" fill="#86d6ae"/>
+  </svg>
+  <strong>Veil</strong><small>Local session</small>
+  <button id="clear">Clear session</button>
+</header>
+<main>
+  <h1>Private composer</h1>
+  <p>Add names and companies below. Always check the preview for missed details.</p>
+  <label for="terms">Private terms</label>
+  <textarea id="terms" rows="2" placeholder="One per line, e.g. Northwind" autocomplete="off" spellcheck="false"></textarea>
+  <label for="prompt">Your prompt</label>
+  <textarea id="prompt" rows="5" placeholder="Write a proposal for Northwind…" autocomplete="off" spellcheck="false"></textarea>
+  <section>
+    <h2>What you’ll share <span id="count"></span></h2>
+    <div id="preview"></div>
+    <p id="warning"></p>
+    <div class="actions"><button id="copy">Copy preview</button></div>
+  </section>
+  <p role="status" id="status"></p>
+  <label for="reply">AI reply</label>
+  <textarea id="reply" rows="3" placeholder="Paste the reply here…" autocomplete="off" spellcheck="false"></textarea>
+  <h2>Restored locally</h2>
+  <div id="result"></div>
+  <p>Clear your session before switching chats. Closing Veil can erase your aliases.</p>
+</main>
+</html>
