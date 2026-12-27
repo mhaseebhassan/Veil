@@ -52,3 +52,4 @@ and additional providers.
 
 Veil is licensed under the [Apache License, Version 2.0](LICENSE).
 
+Bundled [language processing code](docs/nlp.md) retains its MIT notices.
