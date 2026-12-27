@@ -44,7 +44,14 @@ foreach($file in 'model.quant.onnx','vocab.txt','tokenizer.json','config.json'){
 python training/fit.py
 ```
 
-The frozen encoder feeds a 512 → 128 → 3 neural head for other, person and
+The frozen encoder feeds a 512 → 128 → 4 neural head for other, person, organization and
 address. Select the best of six epochs by development token micro-F1 excluding
 other. The exported graph in dist/veil.onnx preserves the original head.
 Copy it to extension/engine only after checking the results. See [model notes](../docs/model.md).
+
+The four-class revision adds an organization output. Its additional
+examples use fictional employers, casual lowercase questions and negative
+workplace phrases. The workplace split holds out both stems and patterns.
+These examples measure specific phrasing and are not a general NER benchmark.
+The historical three-class baseline skips the extra organization examples.
+

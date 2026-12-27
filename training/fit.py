@@ -47,7 +47,7 @@ def encode(split):
             for j,(a,b) in enumerate(e.offsets[1:-1]):
                 for s in gold:
                     if s["start"] < b and s["end"] > a:
-                        y[pos+j] = 1 if s["kind"]=="PERSON" else 2
+                        y[pos+j] = {"PERSON":1,"ADDRESS":2,"ORG":3}[s["kind"]]
             pos += count
         if start % 1600 == 0:
             print(split,start,len(rows),flush=True)
@@ -55,13 +55,13 @@ def encode(split):
     return torch.from_numpy(x),torch.from_numpy(y)
 
 # The source and generated templates use BMP text. Check offsets before fitting.
-for split in ("train","dev"):
+for split in ("train","dev","workplace"):
     assert all(ord(c)<=65535 for c in (root/(split+".json")).read_text(encoding="utf8"))
 x,y = encode("train")
 vx,vy = encode("dev")
-net = nn.Sequential(nn.Linear(512,128),nn.ReLU(),nn.Dropout(.15),nn.Linear(128,3))
+net = nn.Sequential(nn.Linear(512,128),nn.ReLU(),nn.Dropout(.15),nn.Linear(128,4))
 opt = torch.optim.AdamW(net.parameters(),lr=.001)
-loss = nn.CrossEntropyLoss(weight=torch.tensor([1.,2.,2.]))
+loss = nn.CrossEntropyLoss(weight=torch.tensor([1.,2.,2.,2.]))
 best = -1
 for epoch in range(6):
     net.train()
@@ -87,7 +87,8 @@ for op,inputs,out in [
     ("Relu",["veil_b"],"veil_c"),("MatMul",["veil_c","veil2"],"veil_d"),
     ("Add",["veil_d","veil3"],"veil_logits")]:
     model.graph.node.append(helper.make_node(op,inputs,[out]))
-model.graph.output.append(helper.make_tensor_value_info("veil_logits",TensorProto.FLOAT,shape+[3]))
+model.graph.output.append(helper.make_tensor_value_info("veil_logits",TensorProto.FLOAT,shape+[4]))
 onnx.checker.check_model(model)
 onnx.save(model,"dist/veil.onnx")
 print("Exported",Path("dist/veil.onnx").stat().st_size,flush=True)
+
