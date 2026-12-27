@@ -4,9 +4,9 @@ const el = id => document.getElementById(id)
 const auto = () => el('mode').value === 'auto'
 const status = text => { el('status').textContent = text }
 const policy = {
-  basic: 'Structured data, credentials and private terms.',
-  balanced: 'Basic plus English names and companies.',
-  strict: 'Balanced plus places, dates, IDs and capitalized words. Blocks detected secrets.',
+  basic: 'Masks contact details, amounts, links and private terms.',
+  balanced: 'Masks contact details, amounts, English names and companies.',
+  strict: 'Also masks places, dates, IDs and capitalized words. Blocks suspected credentials.',
 }
 let session = createSession()
 let draft
@@ -15,9 +15,9 @@ function render() {
   status('')
   const level = el('level').value
   const terms = el('terms').value
-  el('policy').textContent = policy[level] + (auto() ? ' One click sends the preview.' : ' You send on the site.')
+  el('policy').textContent = policy[level] + (auto() ? ' One click sends.' : ' Send manually on the site.')
   el('termCount').textContent = terms.split('\n').filter(t => t.trim()).length || ''
-  el('insert').textContent = auto() ? 'Send preview' : 'Insert preview'
+  el('verb').textContent = auto() ? 'Send preview' : 'Insert preview'
   draft = null
   el('insert').disabled = el('copy').disabled = true
   el('preview').textContent = el('findings').textContent = el('count').textContent = ''
@@ -27,13 +27,21 @@ function render() {
     el('warning').textContent = 'Scan failed. Shorten the draft and try again.'
     return
   }
-  el('preview').textContent = draft.output
-  el('count').textContent = draft.count + ' masked'
-  for (const kind of new Set(draft.kinds)) {
-    const chip = document.createElement('span')
-    chip.textContent = kind.toLowerCase() + ' × ' + draft.kinds.filter(k => k === kind).length
-    el('findings').append(chip)
+  const names = {ORG:'Company', PERSON:'Person', TERM:'Private term', ID:'ID', IP:'IP', URL:'Link', SECRET:'Redaction'}
+  const counts = new Map()
+  let cursor = 0
+  const preview = el('preview')
+  for (const {start, end, kind} of draft.marks) {
+    const mark = document.createElement('mark')
+    mark.textContent = draft.output.slice(start, end)
+    preview.append(draft.output.slice(cursor, start), mark)
+    cursor = end
+    counts.set(kind, (counts.get(kind) || 0) + 1)
   }
+  if (cursor < draft.output.length) preview.append(draft.output.slice(cursor))
+  el('count').textContent = draft.output.trim() ? draft.count + ' masked' : ''
+  el('findings').textContent = [...counts].map(([kind, n]) =>
+    (names[kind] || kind[0] + kind.slice(1).toLowerCase()) + ' × ' + n).join('  ·  ')
   const blocked = draft.blocked || (auto() && draft.secrets > 0)
   el('warning').textContent = blocked ? 'Remove possible credentials to continue.' :
     draft.secrets ? 'Possible credential redacted. Check the remaining text.' : ''
@@ -62,6 +70,7 @@ function stop() {
   watch = undefined
   el('live').textContent = ''
   el('stop').hidden = true
+  el('read').hidden = false
 }
 el('stop').onclick = stop
 el('mode').onchange = () => { stop(); render() }
@@ -172,6 +181,7 @@ for (const action of ['copy', 'insert']) el(action).onclick = async () => {
       if (submit) {
         watch = {id:response.watch, until:Date.now() + 180000}
         el('stop').hidden = false
+        el('read').hidden = true
         el('live').textContent = 'Waiting…'
         el('reply').value = ''
         el('prompt').value = ''
@@ -218,3 +228,5 @@ el('mask').onclick = () => {
   render()
   status('Added to private terms for this chat.')
 }
+
+

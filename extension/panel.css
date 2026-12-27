@@ -1,48 +1,83 @@
-* { box-sizing: border-box }
-body { margin: 0; background: #fcfbff; color: #221c35; font: 14px/1.5 system-ui, sans-serif }
-main, header { max-width: 650px; padding: 18px; margin: auto }
-header, .actions, h2 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
-header { border-bottom: 1px solid #e6e1ef; padding-block: 12px }
-strong { font-size: 21px; letter-spacing: -.8px }
-small, span { color: #5937aa; font-size: 12px }
-h1 { margin: 0; font: 650 24px system-ui; letter-spacing: -.6px }
-p { margin: 6px 0 12px; color: #645d75; font-size: 13px }
-label, h2 { display: block; font-weight: 650; font-size: 14px; margin: 15px 0 6px }
-textarea { display: block; width: 100%; resize: vertical; font: inherit; background: white; border: 1px solid #d2cbe2; padding: 11px; border-radius: 10px; color: inherit }
-:focus-visible { outline: 3px solid #8d67ed; outline-offset: 2px }
-section { background: #f0eaff; margin-top: 16px; padding: 14px; border-radius: 13px }
-section h2 { margin-top: 0; display: flex; justify-content: space-between }
-#preview, #result { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 42px }
-#preview:empty::before, #result:empty::before { content: 'Waiting for text…'; color: #665a79 }
-#warning { color: #962e4c }
-button { cursor: pointer; font: 600 13px system-ui; background: #5830bd; color: white; padding: 11px 14px; border: 0; border-radius: 8px }
-button:hover { background: #402095 }
-button:disabled { opacity: .55; cursor: default }
-#clear { margin-left: auto; background: transparent; color: #594d72; padding: 8px }
-#clear:hover { background: #f0eaff }
-.actions { margin-top: 12px }
-.actions button { flex: 1 }
-#result { border-left: 3px solid #aa86ff; padding-left: 12px }
-
-#read { margin-bottom: 8px; background: #f0eaff; color: #5830bd }
-#read:hover { background: #ded0ff }
-#copy { background: white; color: #5830bd }
-#copy:hover { background: #faf7ff }
-
-.settings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-.settings label { margin: 0; font-size: 12px; color: #645d75 }
-select { display: block; width: 100%; padding: 9px; margin-top: 4px; border: 1px solid #d2cbe2; background:white; color:#221c35; border-radius:9px; font:600 14px system-ui }
-summary { cursor:pointer; font-weight:600; color:#5830bd; padding:9px 0 }
-summary:hover { color:#402095 }
-#findings { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px }
-#findings span { border-radius:6px; background:white; padding:3px 7px; text-transform:capitalize }
-#result { max-height:45vh; overflow:auto; margin-bottom:12px }
-#live { margin-left:6px }
-#warning:empty, #status:empty, #findings:empty { display:none }
-#status { font-weight:600; color:#5830bd }
-#provider { background:#f0eaff; padding:3px 7px; border-radius:20px }
-.composer { display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap; margin:12px 0 6px }
-.composer label { margin:0 }
-#mask, #stop { background:#f0eaff; color:#492899; padding:7px 9px; font-size:12px }
-#mask:hover, #stop:hover { background:#ded0ff }
-#stop { margin-bottom:8px }
+* { box-sizing:border-box }
+:root {
+  --paper:#fff; --ink:#211e2a; --sub:#676172; --line:#e6e3eb;
+  --rule:#cbc6d4; --quiet:#f7f6fa; --accent:#6036c5; --press:#482399;
+  --wash:#efe9ff; --token:#5124af; --danger:#a02a45;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --paper:#19171e; --ink:#f6f3fa; --sub:#bcb5c9; --line:#35323e;
+    --rule:#554f61; --quiet:#211e29; --accent:#c2a8ff; --press:#dfceff;
+    --wash:#37295a; --token:#d8c5ff; --danger:#ffa7b6;
+  }
+}
+body { margin:0 auto; max-width:600px; color:var(--ink); background:var(--paper);
+  font:14px/1.5 "Segoe UI",system-ui,sans-serif; --pad:clamp(14px,5vw,26px) }
+header, .row, .actions, button, h2, summary, footer, .row label { display:flex; align-items:center; gap:7px }
+[hidden], :is(#status,#warning,#findings,#live):empty { display:none }
+header { padding:12px var(--pad); border-bottom:1px solid var(--line) }
+strong { font-size:21px; line-height:1; letter-spacing:-.8px }
+#provider { margin-left:6px; border-left:1px solid var(--rule); padding-left:12px; font-size:13px; color:var(--sub) }
+#clear { margin-left:auto; color:var(--sub); padding-inline:8px }
+main { padding:16px var(--pad) 24px }
+.settings { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.settings label, #dictionary label { color:var(--sub); font-size:12px; font-weight:600 }
+select { display:block; margin-top:4px; width:100%; cursor:pointer; background:var(--paper);
+  border:1px solid var(--rule); color:var(--ink); border-radius:7px; padding:7px; font:600 14px "Segoe UI",system-ui }
+select:hover, .editor:hover { border-color:var(--sub) }
+p { margin:8px 0 0; font-size:13px; color:var(--sub) }
+#policy { margin-bottom:15px }
+.row { justify-content:space-between; flex-wrap:wrap; min-height:36px; margin-bottom:6px }
+.row label, h2 { font-size:15px; font-weight:600; margin:0; letter-spacing:-.25px }
+svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-linejoin:round; stroke-linecap:round; stroke-width:1.75; flex:none }
+button, summary { font:600 13px/1.3 "Segoe UI",system-ui; cursor:pointer; color:var(--accent) }
+button { border:0; background:transparent; padding:7px; min-height:34px; border-radius:7px; justify-content:center }
+button:enabled:hover { color:var(--press); background:var(--wash) }
+button:disabled { cursor:default; color:var(--sub) }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.editor { border:1px solid var(--rule); border-radius:10px; overflow:hidden }
+.editor:focus-within { border-color:var(--accent) }
+textarea { width:100%; display:block; resize:vertical; min-height:72px; background:var(--paper); color:inherit;
+  font:inherit; padding:11px 12px; border:1px solid var(--rule); border-radius:7px }
+textarea::placeholder { color:var(--sub) }
+#prompt { border:0; border-radius:0; font-size:15px; line-height:1.5 }
+#prompt:focus-visible, #dictionary summary:focus-visible { outline-offset:-2px }
+#dictionary { background:var(--quiet); border-top:1px solid var(--line) }
+summary { list-style:none; min-height:38px; color:var(--sub) }
+summary:hover { color:var(--accent) }
+summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg); margin:-3px 5px 0 auto }
+details[open] summary::after { transform:rotate(225deg); margin-top:3px }
+#dictionary summary { padding:0 12px }
+#dictionary label { display:block; margin:4px 12px }
+#terms { margin:0 12px 12px; width:calc(100% - 24px) }
+section { margin-top:16px }
+#count, #termCount, #live { font-size:12px; color:var(--accent); font-weight:600 }
+#preview,#result { white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.7; max-height:36vh; overflow:auto }
+#preview { background:var(--quiet); border-radius:8px; padding:12px; min-height:76px }
+#preview:empty::before, #result:empty::before { font-size:14px; color:var(--sub) }
+#preview:empty::before { content:"Your outgoing text will appear here." }
+#result:empty::before { content:"Read the latest reply or paste one below." }
+mark { color:var(--token); background:var(--wash); font:600 .87em/1.5 Consolas,monospace;
+  border-radius:3px; padding:2px 0; box-decoration-break:clone }
+#findings { margin-top:7px; font-size:12px; color:var(--sub) }
+#warning { color:var(--danger); font-weight:600 }
+.actions { margin-top:14px; gap:10px }
+.actions button { min-height:41px; font-size:14px; padding:8px 14px }
+#insert { flex:1; color:var(--paper); background:var(--accent) }
+#insert:hover:enabled { background:var(--press) }
+#insert:disabled { background:var(--line); color:var(--sub) }
+#copy { border:1px solid var(--rule); color:var(--ink) }
+#copy:disabled { color:var(--sub) }
+#status { color:var(--accent) }
+.response { border-top:1px solid var(--line); margin-top:20px; padding-top:13px }
+#result { max-height:54vh; margin:5px 0 }
+footer { color:var(--sub); border-top:1px solid var(--line); padding-top:14px; margin-top:12px; align-items:flex-start; font-size:12px }
+@media (max-width:330px) {
+  .row button { font-size:12px; padding-inline:2px }
+  .row label,h2 { font-size:14px }
+  .actions button { padding-inline:8px }
+  .row { gap:3px }
+}
+#prompt:focus-visible { border-radius:9px 9px 0 0 }
