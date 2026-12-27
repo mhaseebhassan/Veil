@@ -40,8 +40,20 @@ try {
   await click('clear')
   await panel.fill('#reply', preview)
   assert.equal(await panel.innerText('#result'), preview)
+  await panel.evaluate(() => {
+    navigator.clipboard.writeText = async text => { window.copied = text }
+  })
+  await panel.fill('#terms', 'Ada')
+  await panel.fill('#prompt', 'Ada' + String.fromCharCode(10) + 'password=fake-value')
+  await click('copy')
+  const copied = await panel.evaluate(() => window.copied)
+  assert.equal(copied, await panel.textContent('#preview'))
+  assert.doesNotMatch(copied, /Ada|fake-value/)
+  await panel.fill('#reply', copied)
+  assert.equal(await panel.textContent('#result'), 'Ada' + String.fromCharCode(10) + '[REDACTED]')
   console.log('Chromium extension round trip passed')
 } finally {
   await context.close()
 }
+
 

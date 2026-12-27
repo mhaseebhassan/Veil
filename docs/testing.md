@@ -18,3 +18,4 @@ toolbar launch, OS clipboard, a signed-in account or the real ChatGPT editor.
 For a manual check, follow [installation](install.md), then [ChatGPT](chatgpt.md)
 using fictional data. Confirm a multiline draft, repeated names, a follow-up
 and a fresh session. Review the preview and site draft before sending.
+A clipboard stub checks that Copy preview transfers only masked text and that recognized passwords remain redacted.
