@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id)
 const providers={ChatGPT:'https://chatgpt.com/',Claude:'https://claude.ai/new',Gemini:'https://gemini.google.com/app'}
 const policy={
   basic:'Rules mask contact details, links, amounts and private terms.',
-  balanced:'Local BERT adds names, companies and street addresses.',
+  balanced:'Masks names, companies, addresses and contact details on this device.',
   strict:'Also masks dates, places, IDs and capitalized words. May hide extra words.'
 }
 let session=createSession(), draft, timer, version=0
@@ -111,3 +111,14 @@ $('confirm').onclose=()=>{
   $('input').focus()
 }
 change()
+
+
+function showExample(masked){
+  $('original').setAttribute('aria-pressed',String(!masked))
+  $('masked').setAttribute('aria-pressed',String(masked))
+  $('person').textContent=masked?'PERSON_01':'Zara Khan'
+  $('company').textContent=masked?'ORG_02':'Northwind'
+  document.querySelector('.demo').classList.toggle('masked',masked)
+}
+$('original').onclick=()=>showExample(false)
+$('masked').onclick=()=>showExample(true)

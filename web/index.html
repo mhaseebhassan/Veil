@@ -9,19 +9,33 @@
 <link rel="icon" href="veil.svg">
 <link rel="stylesheet" href="site.css">
 <script type="module" src="site.mjs"></script>
+<link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <header><div class="wrap bar">
-  <img src="veil.svg" width="36" height="36" alt=""><strong>Veil</strong>
-  <span class="local">Local processing</span>
-  <nav><a href="https://github.com/mhaseebhassan/Veil#try-it" target="_blank" rel="noopener">Get extension ↗</a>
-  <button id="clear">Clear session</button></nav>
+  <a class="brand" href="./"><img src="veil.svg" width="36" height="36" alt=""><strong>Veil</strong></a>
+  <nav aria-label="Main"><a class="jump" href="./#workspace">Editor</a><a class="privacy" href="privacy.html" target="_blank" rel="noopener">Privacy</a>
+  <a class="install" href="https://github.com/mhaseebhassan/Veil#try-it" target="_blank" rel="noopener">Get extension ↗</a></nav>
 </div></header>
 <main class="wrap">
-  <div class="line"><h1>Private workspace</h1>
+  <section class="hero" aria-label="Prompt masking example">
+    <div class="demo">
+      <div class="switch" role="group" aria-label="Example view">
+        <button id="original" aria-pressed="true">Your text</button>
+        <button id="masked" aria-pressed="false">What AI sees</button>
+      </div>
+      <h1 aria-live="polite">Ask <span id="person">Zara Khan</span> to review<br>the <span id="company">Northwind</span> contract.</h1>
+    </div>
+    <div class="intro">
+      <p>Veil masks private details in your browser. Paste the reply here to restore them. No login required.</p>
+      <a href="#workspace" class="start">Use the editor <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <div class="line" id="workspace"><h2>Prompt editor</h2>
     <div class="controls">
       <label>Scan<select id="mode"><option value="auto">Automatic</option><option value="manual">Manual</option></select></label>
       <label>Protection<select id="level"><option value="basic">Basic</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select></label>
+      <button id="clear">Clear session</button>
     </div>
   </div>
   <p id="hint"></p>
@@ -54,9 +68,17 @@
       <div id="result" tabindex="0"></div>
     </section>
   </div>
-  <footer><span>Aliases last until you clear or reload this tab. Clipboard history may retain copies.</span>
-  <a href="https://github.com/mhaseebhassan/Veil/blob/main/docs/model.md" target="_blank" rel="noopener">Model &amp; limitations ↗</a></footer>
+  <p>Keep this tab open to restore replies. Clearing or reloading it removes the aliases. Clipboard history may retain copies.</p>
 </main>
+<footer class="wrap">
+  <a class="brand" href="./"><img src="veil.svg" width="27" height="27" alt=""><strong>Veil</strong></a>
+  <span>Open source under Apache 2.0</span>
+  <nav aria-label="Footer"><a href="./#workspace">Editor</a><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="https://github.com/mhaseebhassan/Veil/blob/main/docs/model.md">Model details</a><a href="https://github.com/mhaseebhassan/Veil">GitHub ↗</a></nav>
+</footer>
 <dialog id="confirm"><form method="dialog"><h2>Clear this session?</h2><p>All text, private terms and saved aliases in this tab will be lost.</p><div class="row"><button autofocus value="cancel">Cancel</button><button class="primary" value="clear">Clear session</button></div></form></dialog>
 </body>
 </html>
+
+
+
+

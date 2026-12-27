@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Privacy — Veil</title>
+<link rel="icon" href="veil.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="./"><img src="veil.svg" width="36" height="36" alt=""><strong>Veil</strong></a>
+  <nav aria-label="Main"><a class="jump" href="./#workspace">Editor</a><a class="privacy" href="privacy.html">Privacy</a>
+  <a class="install" href="https://github.com/mhaseebhassan/Veil#try-it" target="_blank" rel="noopener">Get extension ↗</a></nav>
+</div></header>
+<main class="wrap"><article>
+  <h1>Privacy at Veil</h1>
+  <p>Veil scans text in your browser. You can use the website or extension without a Veil account. Veil has no prompt database, advertising scripts or analytics service.</p>
+  <h2>What leaves your browser</h2>
+  <p>The website downloads its code and model files from GitHub Pages. GitHub logs visitor IP addresses for security, as described in its <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">hosting documentation</a>. Veil does not include your prompt or reply in those requests.</p>
+  <p>Copy puts text on your device’s clipboard. Your clipboard manager or sync service may retain it. Copy &amp; open also opens the selected provider. The extension can insert a masked preview into the provider’s editor, where the site can read it immediately. Auto can send that preview. The provider’s own privacy terms apply.</p>
+  <h2>Where you type matters</h2>
+  <p>A provider can see text typed into its editor before you press Send, even with the in-page Veil controls enabled. For confidential text, start in the extension’s private panel or the web workspace. Other browser extensions with page access, compromised devices and screenshots can still expose text.</p>
+  <h2>What the extension reads</h2>
+  <p>On ChatGPT, Gemini and Claude, Veil checks for the current chat and editor. In-page masking reads the draft when you request a scan or trigger a supported Auto action. Read latest and panel Auto read visible reply text to restore aliases. The model runs locally.</p>
+  <h2>Clearing your work</h2>
+  <p>The website keeps the text and alias mappings in tab memory. Use Clear session before leaving a shared device. The extension panel keeps separate in-memory chat sessions. In-page mappings expire after about 30 minutes of inactivity. Clear all in the panel also requests removal of in-page mappings across tabs.</p>
+  <p>Clearing Veil cannot erase provider chat history, files, clipboard entries or browser backups. If you clear a mapping you may no longer be able to restore the original detail.</p>
+  <h2>What scanning can miss</h2>
+  <p>Names, account details and other sensitive information can escape detection. Surrounding context can identify people. Check every preview and leave out passwords, keys, attachments and details you cannot risk sharing.</p>
+  <h2>Questions or bugs</h2>
+  <p>Use the <a href="https://github.com/mhaseebhassan/Veil/issues">public issue tracker</a> with fictional examples only. Never post actual prompts, credentials or personal records.</p>
+</article></main>
+<footer class="wrap">
+  <a class="brand" href="./"><img src="veil.svg" width="27" height="27" alt=""><strong>Veil</strong></a>
+  <span>Open source under Apache 2.0</span>
+  <nav aria-label="Footer"><a href="./#workspace">Editor</a><a href="privacy.html">Privacy</a><a href="https://github.com/mhaseebhassan/Veil/blob/main/docs/model.md">Model details</a><a href="https://github.com/mhaseebhassan/Veil">GitHub ↗</a></nav>
+</footer>
+</body>
+</html>
+

@@ -8,3 +8,4 @@ Automatic scans after typing stops. Manual waits for Scan now. Copy preview
 registers the aliases. Copy & open visits the selected provider without putting
 your text in the URL. Paste the reply into the same tab for restoration.
 No Veil account, API key, backend or chat history storage is needed.
+The hero switches a fictional example between plaintext and illustrative aliases. Actual aliases include a session identifier. Geist Latin is bundled from @fontsource-variable/geist 6.0.1 under the SIL Open Font License.
