@@ -21,16 +21,24 @@ and boundaries. Returned counts include predictions absent from the labels.
 
 | Target | Gold | Rules covered | Hybrid covered | Hybrid exact | Hybrid returned |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Student names | 490 | 183 | 483 | 398 | 559 |
-| Street addresses | 170 | 0 | 167 | 151 | 175 |
+| Student names | 490 | 183 | 484 | 400 | 564 |
+| Street addresses | 170 | 0 | 167 | 150 | 172 |
 
-This is a narrow synthetic benchmark, not an accuracy guarantee. Seven names
+This synthetic benchmark measures a narrow task. Six names
 and three addresses lacked full coverage. The model can overmask, especially
 with ambiguous titles and unfamiliar languages. The browser tokenizer uses
 an approximate uncased WordPiece implementation. Input is windowed with
 overlap and token hits expand to whole words. Development head token F1
-was 0.977. This separate metric does not measure complete redactions.
+was 0.975. This separate metric does not measure complete redactions.
 
 Basic skips BERT. Balanced and Strict wait for the worker and refuse transfer
 on scan errors. Local resources require self-only fetch and WASM compilation
 in the extension CSP. No external inference or dynamic remote code.
+
+
+The revised model also predicts organizations. On the separate 100-item
+synthetic workplace challenge, 87 company mentions were fully covered and
+77 had exact company boundaries and labels. There were 86 predicted company
+spans. Run `node training/score.mjs workplace` to reproduce. The original
+Kaggle windows have no company labels, so they cannot validate this class.
+The Kaggle test has been reused for comparison across two releases.

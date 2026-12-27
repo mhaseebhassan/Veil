@@ -28,7 +28,7 @@ try {
     const hits=await run(rows.map(r=>r.text))
     for(const useModel of [false,true]){
       const counts={}
-      for(const kind of ['PERSON','ADDRESS']) counts[kind]={gold:0,returned:0,exact:0,covered:0}
+      for(const kind of ['PERSON','ADDRESS','ORG']) counts[kind]={gold:0,returned:0,exact:0,covered:0}
       rows.forEach(({text,gold},i)=>{
         const spans=detect(text,'','balanced',useModel?hits[i]:[])
         for(const s of spans) if(counts[s.kind]) counts[s.kind].returned++
@@ -43,3 +43,4 @@ try {
     }
   }
 } finally {await context.close()}
+

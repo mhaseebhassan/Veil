@@ -36,13 +36,14 @@ export async function classify(text,vocab,run) {
   for (let at=0;at<tokens.length;at+=224) {
     const chunk=tokens.slice(at,at+256)
     const {logits,veil_logits}=await run([101,...chunk.map(t=>t.id),102])
+    if(veil_logits.dims[2]!==4)throw Error('Model version mismatch')
     for (const [i,t] of chunk.entries()) {
       if ((at && i<16) || (i>=240 && at+256<tokens.length)) continue
       const j=i+1
       const base=vote(logits.data,j*51,51,.86)
-      const custom=vote(veil_logits.data,j*3,3,.65)
+      const custom=vote(veil_logits.data,j*4,4,.65)
       const original=baseLabels[base%2?base:base-1]
-      const kind=original==='SECRET' ? original : ['','PERSON','ADDRESS'][custom] || original
+      const kind=original==='SECRET' ? original : ['','PERSON','ADDRESS','ORG'][custom] || original
       if (!kind) continue
       const last=spans.at(-1)
       const gap=last && text.slice(last.end,t.start)
@@ -55,3 +56,4 @@ export async function classify(text,vocab,run) {
   }
   return spans
 }
+

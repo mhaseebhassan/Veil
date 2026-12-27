@@ -2,17 +2,25 @@
 
 # Veil
 
-**0.3.0 · Chrome extension · [Apache 2.0](LICENSE)**
+**0.4.1 · [Open the website](https://veil-by-haseeb.vercel.app/) · Chrome extension · [Apache 2.0](LICENSE)**
 
 Compose a prompt in a local side panel, review what leaves your device,
 and restore aliases in replies from ChatGPT, Google Gemini or Claude.
-No backend, model downloads, API keys or build step.
+No Veil account or API key. A quantized BERT model runs on your device.
+The extension bundles it. The website loads the files on the first model scan.
+
+## Choose where to write
+
+- [Website](https://veil-by-haseeb.vercel.app/) — automatic or manual scanning, editable labels, preview and restored replies.
+- [Extension panel](docs/workflows.md) — compose outside the AI website and transfer the preview.
+- [Native chat editor](docs/native.md) — use Veil · Mask or opt in to Auto for plain Enter and recognized Send clicks. The site can see the original as you type.
+- [Website handoff](docs/handoff.md) — with the extension installed, Open draft inserts the preview into a new provider tab. Review and send there.
 
 <img src="docs/panel.png" width="320" alt="Auto mode with Gemini and highlighted replacements"> <img src="docs/dark.png" width="267" alt="Veil in a narrow dark panel">
 
 ## Try it
 
-1. Clone the repo or extract its source ZIP. Open `chrome://extensions`,
+1. Clone the repo or [download and extract the source ZIP](https://github.com/mhaseebhassan/Veil/archive/refs/heads/main.zip). Open `chrome://extensions`,
    enable Developer mode and load the **extension** directory unpacked.
 2. Pin Veil, reload your AI tabs and click the V icon. Check the provider badge.
 3. In Veil, try “Write a proposal for Muhammad Haseeb at VentureFit for $500.”
@@ -30,7 +38,7 @@ No backend, model downloads, API keys or build step.
 | Level | What Veil looks for |
 | --- | --- |
 | Basic | Private terms, common credentials, emails, phones, IPv4 addresses, URLs and amounts |
-| Balanced (default) | Basic plus offline English name and company recognition |
+| Balanced (default) | Basic plus local BERT and English rules for names, companies and addresses |
 | Strict | Balanced plus locations, numeric dates, IDs and capitalized words. More false positives are likely. |
 
 Recognized credentials are redacted. Auto and Strict block transfer until
@@ -38,10 +46,10 @@ they are removed. Masking numbers can affect calculations. Check the preview.
 
 ## Privacy limits
 
-- Only text typed in Veil goes through its scanner. The site sees inserted
+- The AI site sees its own native drafts immediately. It also sees inserted
   previews immediately. Context, missed details, attachments, other tools
   and account metadata can expose information. Avoid sensitive test data.
-- Restored text stays in the panel. Chat documents and paths get separate
+- Restored text stays in the panel or web workspace. Chat documents and paths get separate
   in-memory sessions, with a heuristic for new-chat URL changes. Closing or
   reloading can lose mappings. **Clear all** forgets panel sessions. It
   cannot clear the OS clipboard or content already shared with a site.
@@ -53,7 +61,7 @@ they are removed. Masking numbers can affect calculations. Check the preview.
 
 ## Developer guide
 
-[Panel design](docs/interface.md) · [Install](docs/install.md) · [Workflows](docs/workflows.md) ·
+[Model results](docs/model.md) · [Training](training/README.md) · [Privacy](https://veil-by-haseeb.vercel.app/privacy.html) · [Panel design](docs/interface.md) · [Install](docs/install.md) · [Workflows](docs/workflows.md) ·
 [Provider adapters](docs/chatgpt.md) · [Privacy levels](docs/privacy.md) ·
 [Detection](docs/detection.md) · [Sessions](docs/session.md) ·
 [Testing and packaging](docs/testing.md) · [Brand](docs/brand.md)
@@ -78,4 +86,5 @@ tests and docs with behavior changes, and never commit personal prompts.
 Veil is licensed under the [Apache License, Version 2.0](LICENSE).
 The [bundled language library and its dependencies](docs/nlp.md)
 retain their MIT license notices in [extension/vendor](extension/vendor).
+
 
