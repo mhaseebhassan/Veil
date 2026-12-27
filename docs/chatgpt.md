@@ -1,14 +1,13 @@
-# ChatGPT integration
+# Provider adapters
 
-Reload existing chatgpt.com tabs after installing. The content script runs
-only on that origin. It waits for a click in Veil and has no submit action.
+Reload existing tabs after installing or updating. Only the top frames on
+chatgpt.com, gemini.google.com and claude.ai receive the content script.
+The panel can query the provider, current route, editor and latest visible
+assistant text. Each document has a random ID to distinguish reloads.
 
-- Insert preview targets the active tab in this window. It requires a visible
-  empty editable #prompt-textarea. Verify the draft and send on the site.
-- Read latest reply imports the last visible assistant message as plain text.
-  Click again after streaming finishes. Verify you have the right chat.
-- If the editor or reply markup changes, use Copy preview and paste replies manually.
+Insertion requires exactly one visible empty editor. The script uses a native
+editing command and compares visible text with the masked preview. A failed
+comparison can leave a draft. Inspect the site before retrying.
 
-No background recording or conversation tracking. A session is shared across
-tabs in the same panel. Clear it when changing conversations. The site can
-read the preview immediately on insertion, even before you press Send.
+Markup varies by deployment and language. Use manual copy and paste when a
+selector stops matching. The site sees inserted previews immediately.

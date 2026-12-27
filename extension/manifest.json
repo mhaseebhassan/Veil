@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Veil — Private Composer",
   "version": "0.1.0",
-  "description": "Review masked prompts and restore replies locally in a side panel.",
+  "description": "Mask prompts locally and restore replies for ChatGPT, Gemini and Claude.",
   "permissions": [
     "sidePanel"
   ],
@@ -27,10 +27,12 @@
   "content_scripts": [
     {
       "matches": [
-        "https://chatgpt.com/*"
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*"
       ],
       "js": [
-        "chatgpt.js"
+        "providers.js"
       ]
     }
   ],
