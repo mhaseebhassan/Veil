@@ -24,3 +24,7 @@ button:disabled { opacity: .55; cursor: default }
 .actions button { flex: 1 }
 #result { border-left: 3px solid #86bba7; padding-left: 12px }
 
+#read { margin-bottom: 8px; background: #e5f2eb; color: #134c41 }
+#read:hover { background: #cee7da }
+#copy { background: white; color: #134c41 }
+#copy:hover { background: #f3faf5 }

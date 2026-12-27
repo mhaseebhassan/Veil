@@ -3,9 +3,29 @@
   "name": "Veil — Private Composer",
   "version": "0.1.0",
   "description": "Review masked prompts and restore replies locally in a side panel.",
-  "permissions": ["sidePanel"],
-  "action": {"default_title": "Open Veil"},
-  "background": {"service_worker": "worker.js"},
-  "side_panel": {"default_path": "panel.html"},
-  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"}
+  "permissions": [
+    "sidePanel"
+  ],
+  "action": {
+    "default_title": "Open Veil"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "chatgpt.js"
+      ]
+    }
+  ]
 }

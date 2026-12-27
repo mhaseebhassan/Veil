@@ -15,7 +15,7 @@
 </header>
 <main>
   <h1>Private composer</h1>
-  <p>Add names and companies below. Always check the preview for missed details.</p>
+  <p>Add names and companies below. Insert into ChatGPT or copy. Always check the preview for missed details.</p>
   <label for="terms">Private terms</label>
   <textarea id="terms" rows="2" placeholder="One per line, e.g. Northwind" autocomplete="off" spellcheck="false"></textarea>
   <label for="prompt">Your prompt</label>
@@ -24,13 +24,15 @@
     <h2>What you’ll share <span id="count"></span></h2>
     <div id="preview"></div>
     <p id="warning"></p>
-    <div class="actions"><button id="copy">Copy preview</button></div>
+    <div class="actions"><button id="insert">Insert preview</button><button id="copy">Copy preview</button></div>
   </section>
   <p role="status" id="status"></p>
   <label for="reply">AI reply</label>
+  <button id="read">Read latest reply</button>
   <textarea id="reply" rows="3" placeholder="Paste the reply here…" autocomplete="off" spellcheck="false"></textarea>
   <h2>Restored locally</h2>
   <div id="result"></div>
   <p>Clear your session before switching chats. Closing Veil can erase your aliases.</p>
 </main>
 </html>
+

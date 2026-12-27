@@ -10,7 +10,7 @@ function render() {
   el('preview').textContent = draft.output
   el('count').textContent = draft.count + ' masked'
   el('warning').textContent = draft.secrets ? 'Possible secret removed permanently from preview. Check the remaining text.' : ''
-  el('copy').disabled = !draft.output.trim()
+  el('insert').disabled = el('copy').disabled = !draft.output.trim()
 }
 
 function restore() {
@@ -19,16 +19,46 @@ function restore() {
 
 el('prompt').oninput = el('terms').oninput = render
 el('reply').oninput = restore
-el('copy').onclick = async () => {
+async function request(message) {
+  const [tab] = await chrome.tabs.query({active: true, currentWindow: true})
+  return chrome.tabs.sendMessage(tab.id, message, {frameId: 0})
+}
+
+el('read').onclick = async () => {
+  const active = session
+  try {
+    const response = await request({action: 'read'})
+    if (session !== active) return
+    if (!response.text) throw new Error()
+    el('reply').value = response.text
+    restore()
+    el('status').textContent = 'Latest reply imported.'
+    el('result').scrollIntoView({block: 'nearest'})
+  } catch {
+    el('status').textContent = 'No reply found. Paste the reply below.'
+  }
+}
+
+for (const action of ['copy', 'insert']) el(action).onclick = async () => {
   const current = draft
   try {
-    await navigator.clipboard.writeText(current.output)
+    for (const control of document.querySelectorAll('button, textarea')) control.disabled = true
+    if (action === 'copy') await navigator.clipboard.writeText(current.output)
+    else {
+      const response = await request({action, text: current.output})
+      if (!response.ok) {
+        el('status').textContent = response.error
+        return
+      }
+    }
     current.remember()
     render()
     restore()
-    el('status').textContent = 'Preview copied. Paste it into your chat.'
+    el('status').textContent = action === 'insert' ? 'Check the draft in ChatGPT, then send there.' : 'Preview copied. Paste it into your chat.'
   } catch {
-    el('status').textContent = 'Copy failed. Focus Veil and retry.'
+    el('status').textContent = action === 'insert' ? 'Open or reload ChatGPT, or use Copy preview.' : 'Copy failed. Focus Veil and retry.'
+  } finally {
+    for (const control of document.querySelectorAll('button, textarea')) control.disabled = false
   }
 }
 el('clear').onclick = () => {
@@ -39,3 +69,4 @@ el('clear').onclick = () => {
   el('status').textContent = 'Session cleared. Clipboard unchanged.'
 }
 render()
+
