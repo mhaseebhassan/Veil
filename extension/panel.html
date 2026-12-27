@@ -55,4 +55,15 @@
   </section>
   <footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5"/></svg><span>Veil scans only text you enter here. Check the preview for missed details before sharing.</span></footer>
 </main>
+<dialog id="confirmClear" aria-labelledby="clearTitle" aria-describedby="clearHint">
+  <form method="dialog">
+    <h2 id="clearTitle">Clear all sessions?</h2>
+    <p id="clearHint">This deletes drafts, private terms and aliases for every chat in this panel. You won’t be able to restore earlier replies. Your clipboard and chats stay unchanged.</p>
+    <div class="actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button id="erase" value="erase">Clear all</button>
+    </div>
+  </form>
+</dialog>
 </html>
+

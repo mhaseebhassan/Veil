@@ -81,3 +81,9 @@ footer { color:var(--sub); border-top:1px solid var(--line); padding-top:14px; m
   .row { gap:3px }
 }
 #prompt:focus-visible { border-radius:9px 9px 0 0 }
+dialog { width:min(350px, 92vw); padding:20px; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:12px }
+dialog::backdrop { background:rgb(21 13 36 / 45%) }
+dialog h2 { font-size:18px }
+dialog .actions { justify-content:flex-end }
+#erase { color:var(--paper); background:var(--danger) }
+#erase:hover { filter:brightness(.9) }

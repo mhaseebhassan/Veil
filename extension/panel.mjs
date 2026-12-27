@@ -200,7 +200,14 @@ for (const action of ['copy', 'insert']) el(action).onclick = async () => {
   }
 }
 
+const confirmClear = el('confirmClear')
 el('clear').onclick = () => {
+  confirmClear.returnValue = ''
+  confirmClear.showModal()
+}
+confirmClear.onclose = () => {
+  if (confirmClear.returnValue !== 'erase') return
+  el('prompt').focus()
   revision++
   sessions.clear()
   pending = undefined
@@ -228,5 +235,6 @@ el('mask').onclick = () => {
   render()
   status('Added to private terms for this chat.')
 }
+
 
 

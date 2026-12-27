@@ -42,6 +42,11 @@ try {
   assert.equal(await panel.innerText('#result'), prompt)
   assert.equal(await chat.innerText('[data-message-author-role]'), preview)
   await click('clear')
+  await panel.keyboard.press('Escape')
+  assert.equal(await panel.inputValue('#prompt'), prompt)
+  await click('clear')
+  await panel.click('#erase')
+  await panel.waitForFunction(() => !document.querySelector('#prompt').value)
   await panel.fill('#reply', preview)
   assert.equal(await panel.innerText('#result'), preview)
   await panel.evaluate(() => {
@@ -64,6 +69,7 @@ try {
 } finally {
   await context.close()
 }
+
 
 
 
