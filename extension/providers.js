@@ -51,6 +51,28 @@ function insert(text) {
   return {ok:true}
 }
 
+let watch
+async function submit({text, route:expected}) {
+  if (expected !== route() || !text?.trim() || document.hidden) {
+    return {error:'Keep the selected chat visible.'}
+  }
+  const before = snapshot()
+  const editor = only(site.editor)
+  const result = insert(text)
+  if (!result.ok) return result
+  for (let i = 0; i < 15; i++) {
+    await new Promise(resolve => setTimeout(resolve, 80))
+    if (document.hidden || route() !== expected || only(site.editor) !== editor ||
+        clean(editor.innerText) !== clean(text)) break
+    const button = only(site.send)
+    if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') continue
+    if (/stop|cancel|voice|dictat/i.test(button.getAttribute('aria-label') || '')) break
+    watch = {id:crypto.randomUUID(), before}
+    button.click()
+    return {ok:true, watch:watch.id}
+  }
+  return {error:'Auto-send stopped. Inspect the site draft before sending manually.', touched:true}
+}
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (!site || sender.id !== chrome.runtime.id) return
   if (message.action === 'status') {
@@ -61,6 +83,20 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     respond({error:'Chat changed. Review again.'})
     return
   }
-  if (message.action === 'read') respond(snapshot())
+  if (message.action === 'submit') {
+    submit(message).then(respond, () => respond({error:'Check the site before retrying.', touched:true}))
+    return true
+  }
+  if (message.action === 'read') {
+    const current = snapshot()
+    if (message.watch) {
+      if (watch?.id !== message.watch) return respond({error:'Reply tracking expired.'})
+      if (current.count <= watch.before.count && current.text === watch.before.text) {
+        return respond({text:''})
+      }
+    }
+    respond(current)
+  }
   if (message.action === 'insert') respond(insert(message.text))
 })
+

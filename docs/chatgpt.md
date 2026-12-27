@@ -11,3 +11,9 @@ comparison can leave a draft. Inspect the site before retrying.
 
 Markup varies by deployment and language. Use manual copy and paste when a
 selector stops matching. The site sees inserted previews immediately.
+
+Auto requests require the same visible document and route. After insertion,
+Veil waits up to 1.2 seconds for a single enabled send control, rechecking the
+editor. It clicks once and never retries. A click does not confirm delivery.
+An in-page watch ID distinguishes the preceding response from new snapshots.
+Attachments, tools and website settings are outside these checks.
