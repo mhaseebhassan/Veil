@@ -19,3 +19,8 @@ For a manual check, follow [installation](install.md), then [ChatGPT](chatgpt.md
 using fictional data. Confirm a multiline draft, repeated names, a follow-up
 and a fresh session. Review the preview and site draft before sending.
 A clipboard stub checks that Copy preview transfers only masked text and that recognized passwords remain redacted.
+
+Run `node tests/auto.mjs` for three simulated provider pages. The tests
+exercise one-click submission, credential blocking, partial and complete
+replies, first-turn path changes, isolation when navigating away and back,
+and a missing Send button. No actual AI service receives a message.
