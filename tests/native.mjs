@@ -12,8 +12,21 @@ try{
   await panel.goto(new URL('panel.html',worker.url()).href)
   const chat=await context.newPage()
   chat.on('pageerror',e=>console.log(e.message))
-  await chat.route('**/*',r=>r.fulfill({contentType:'text/html',body:
-    '<article data-message-author-role="assistant" style="height:300px"></article><div contenteditable="true" id="prompt-textarea" style="height:50px"></div><button data-testid="send-button">Send</button>'}))
+  const fixtures = new Map([
+    ['gemini.google.com', 'gemini.html'],
+    ['claude.ai', 'claude.html'],
+    ['chatgpt.com', 'chatgpt.html']
+  ])
+  await chat.route('**/*',route => {
+    const url = new URL(route.request().url())
+    if (url.href === 'https://chatgpt.com/') {
+      return route.fulfill({contentType:'text/html',body:
+        '<article data-message-author-role="assistant" style="height:300px"></article><div contenteditable="true" id="prompt-textarea" style="height:50px"></div><button data-testid="send-button">Send</button>'})
+    }
+    const fixture = fixtures.get(url.hostname)
+    if (!fixture) return route.abort()
+    return route.fulfill({path:resolve('tests/fixtures',fixture)})
+  })
   await chat.goto('https://chatgpt.com/')
   await chat.evaluate(()=>{
     window.sent=[]
@@ -29,12 +42,26 @@ try{
   await control.waitFor()
   const press=async offset=>{
     const box=await control.boundingBox()
-    await chat.mouse.click(box.x+(offset < 0 ? box.width+offset : offset),box.y+16)
+    const editor = await chat.locator('[contenteditable=true]').boundingBox()
+    // The closed shadow root anchors the control row next to the editor.
+    const controlY = box.y < editor.y ? box.y+box.height-20 : box.y+20
+    await chat.mouse.click(box.x+(offset < 0 ? box.width+offset : offset),controlY)
   }
+  await chat.setViewportSize({width:300,height:640})
+  await chat.waitForFunction(() => document.querySelector('[data-veil-control]').getBoundingClientRect().right <= innerWidth)
+  const full = await control.boundingBox()
+  assert.ok(full.x >= 0 && full.x+full.width <= 300 && full.height <= 48)
+  await press(-16)
+  assert.ok((await control.boundingBox()).width < 48)
+  await press(16)
+  assert.equal((await control.boundingBox()).width,full.width)
   const text='my name is zara akhtar'
   await field.fill(text)
   await press(32)
   await chat.waitForFunction(()=>document.querySelector('#prompt-textarea').innerText.includes('[Chat Person A]'))
+  const masked = await field.innerText()
+  await press(32)
+  assert.equal(await field.innerText(),masked)
   assert.equal(await chat.evaluate(()=>window.sent.length),0)
   await chat.locator('button').click()
   await panel.waitForFunction(()=>document.querySelector('#provider').textContent==='ChatGPT')
@@ -54,7 +81,39 @@ try{
   await field.fill('edited immediately')
   await new Promise(r=>setTimeout(r,800))
   assert.equal(await chat.evaluate(()=>window.sent.length),2)
-  console.log('Native masking, panel restoration, guarded Enter, secret and edit checks passed')
+  await field.fill(text)
+  await field.press('Enter')
+  await chat.evaluate(() => {
+    history.pushState({}, '', '/c/other')
+    history.pushState({}, '', '/')
+  })
+  await new Promise(resolve=>setTimeout(resolve,500))
+  assert.equal(await chat.evaluate(()=>window.sent.length),2,'Changing chats must cancel even when the user returns.')
+
+  for (const host of fixtures.keys()) {
+    await chat.goto('https://' + host + '/test')
+    await control.waitFor()
+    const editor = chat.getByRole('textbox')
+    await chat.evaluate(() => {
+      window.sent = []
+      document.querySelector('button').onclick = () => {
+        window.sent.push(document.querySelector('[contenteditable]').innerText)
+      }
+    })
+    await editor.fill(text)
+    await press(32)
+    await chat.waitForFunction(() => document.querySelector('[contenteditable]').innerText.includes('[Chat Person A]'))
+    await press(-54)
+    await editor.press('Enter')
+    await chat.waitForFunction(() => window.sent.length === 1)
+    assert.deepEqual(await chat.evaluate(()=>window.sent),[masked],host + ' must send the reviewed draft once.')
+    await editor.fill(masked + '. my name is mina khan')
+    await press(32)
+    await chat.waitForFunction(() => document.querySelector('[contenteditable]').innerText.includes('[Chat Person B]'))
+    assert.equal(await editor.innerText(),masked + '. my name is [Chat Person B]')
+    assert.equal(await chat.evaluate(()=>window.sent.length),1)
+  }
+  console.log('Inline masking, remasking, restoration, guarded sends, credential blocking, edits and navigation passed')
 }catch(e){
   await context.pages().at(-1).screenshot({path:'dist/inline-error.png'})
   throw e
