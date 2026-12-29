@@ -12,6 +12,11 @@ comparison can leave a draft. Inspect the site before retrying.
 Markup varies by deployment and language. Use manual copy and paste when a
 selector stops matching. The site sees inserted previews immediately.
 
+Veil recognizes the newer ChatGPT composer and its primary Send button, and
+Gemini's text editor and reply sections marked with `data-test-id`. It uses
+the reply body when available so controls such as Copy reply stay out of
+restored text. The browser fixtures cover these signed-in page layouts.
+
 Auto requests require the same visible document and route. After insertion,
 Veil waits up to 1.2 seconds for a single enabled send control, rechecking the
 editor. It clicks once and never retries. A click does not confirm delivery.

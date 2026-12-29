@@ -2,8 +2,11 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>Claude test editor</title>
-<div contenteditable="true" class="ProseMirror" style="min-height:42px"></div>
-<button aria-label="Send message">Send</button>
+<div contenteditable="true" role="textbox" class="tiptap ProseMirror" data-testid="chat-input" aria-label="Write your prompt to Claude" style="min-height:42px"></div>
+<button aria-label="Send message" data-testid="chat-input-send">Send</button>
 <article></article>
-<div class="font-claude-response" id="answer"></div>
+<div data-testid="assistant-message" data-is-streaming="false">
+  <div class="font-claude-response"><div data-reply-words id="answer"></div></div>
+  <button>Copy reply</button>
+</div>
 </html>

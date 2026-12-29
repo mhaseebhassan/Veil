@@ -2,8 +2,11 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>ChatGPT test editor</title>
-<div contenteditable="true" id="prompt-textarea" style="min-height:42px"></div>
-<button data-testid="send-button">Send</button>
+<div contenteditable="true" role="textbox" data-composer-markdown aria-label="Ask ChatGPT" style="min-height:42px"></div>
+<button data-composer-primary-action aria-label="Send">Send</button>
 <article></article>
-<div data-message-author-role="assistant" id="answer"></div>
+<div data-chatgpt-assistant-response>
+  <div data-response-body id="answer"></div>
+  <button>Copy reply</button>
+</div>
 </html>

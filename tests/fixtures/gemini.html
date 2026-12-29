@@ -2,8 +2,11 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>Gemini test editor</title>
-<div contenteditable="true" class="ql-editor" style="min-height:42px"></div>
-<button class="send-button">Send</button>
+<div contenteditable="true" role="textbox" data-test-id="prompt-input" aria-label="Ask Gemini" style="min-height:42px"></div>
+<button aria-label="Send message">Send</button>
 <article></article>
-<model-response id="answer" style="display:block"></model-response>
+<section data-test-id="model-response" aria-label="Gemini">
+  <div data-model-response-turn-id="fixture-turn" id="answer"></div>
+  <button>Copy reply</button>
+</section>
 </html>

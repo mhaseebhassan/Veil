@@ -39,6 +39,7 @@ try {
         const input = document.querySelector('[contenteditable]')
         document.querySelector('article').textContent = input.innerText
         input.textContent = ''
+        if (input.hasAttribute('data-composer-markdown')) input.setAttribute('aria-label', 'Work with ChatGPT')
         history.pushState({},'',path)
         document.querySelector('#answer').textContent = 'Writing…'
       }
@@ -51,6 +52,16 @@ try {
     await panel.waitForFunction(() => !document.querySelector('#insert').disabled)
     const masked = await panel.textContent('#preview')
     assert.doesNotMatch(masked,/Muhammad|VentureFit|\$500/)
+    const editor = chat.getByRole('textbox')
+    await panel.selectOption('#mode','manual')
+    await panel.waitForSelector('#insert:enabled')
+    await click('insert')
+    await waitText('status','Check the draft and send on the site.')
+    assert.equal(await editor.innerText(),masked)
+    assert.equal(await chat.evaluate(() => window.sends),0)
+    await editor.fill('')
+    await panel.selectOption('#mode','auto')
+    await panel.waitForSelector('#insert:enabled')
     await click('insert')
     await panel.waitForSelector('#confirmSend[open]')
     assert.equal(await panel.textContent('#sendPreview'),masked)
@@ -74,6 +85,7 @@ try {
       document.querySelector('#answer').textContent = 'Reply — ' + document.querySelector('article').textContent
     })
     await waitText('result',prompt)
+    assert.equal(await panel.textContent('#result'), 'Reply — ' + prompt)
     assert.equal(await chat.evaluate(() => window.sends),1)
     assert.doesNotMatch(await chat.innerText('body'),/Muhammad|VentureFit/)
     assert.ok(await panel.evaluate(() => document.body.scrollWidth <= innerWidth))
@@ -87,7 +99,7 @@ try {
     assert.equal(await panel.textContent('#result'),'')
     await chat.evaluate(path => history.pushState({},'',path),path)
     await waitText('result',prompt)
-    await chat.locator('button').evaluate(b => b.remove())
+    await chat.getByRole('button',{name:/^Send(?: message)?$/}).evaluate(b => b.remove())
     await panel.fill('#prompt','Follow up with VentureFit.')
     await panel.waitForFunction(() => !document.querySelector('#insert').disabled)
     await click('insert')

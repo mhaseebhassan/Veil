@@ -2,20 +2,23 @@
 const providers = {
   'chatgpt.com': {
     name: 'ChatGPT',
-    editor: '#prompt-textarea[contenteditable="true"]',
-    reply: '[data-message-author-role="assistant"]',
-    send: 'button[data-testid="send-button"],button#composer-submit-button[aria-label^="Send"]',
+    editor: '[data-composer-markdown][contenteditable="true"],#prompt-textarea[contenteditable="true"]',
+    reply: '[data-chatgpt-assistant-response],[data-message-author-role="assistant"]',
+    replyBody: '[data-response-body]',
+    send: 'button[data-composer-primary-action][aria-label="Send"],button[data-testid="send-button"],button#composer-submit-button[aria-label^="Send"]',
   },
   'gemini.google.com': {
     name: 'Gemini',
-    editor: 'rich-textarea [contenteditable="true"],.ql-editor[contenteditable="true"]',
-    reply: 'model-response',
+    editor: '[data-test-id="prompt-input"][contenteditable="true"],rich-textarea [contenteditable="true"],.ql-editor[contenteditable="true"]',
+    reply: '[data-test-id="model-response"],model-response',
+    replyBody: '[data-model-response-turn-id]',
     send: 'button.send-button,button[aria-label="Send message"]',
   },
   'claude.ai': {
     name: 'Claude',
     editor: '[contenteditable="true"].ProseMirror,[contenteditable="true"][data-testid="chat-input"]',
-    reply: '[data-is-streaming] .font-claude-response,.font-claude-response,[data-testid="assistant-message"]',
+    reply: '[data-testid="assistant-message"],.font-claude-response',
+    replyBody: '[data-reply-words]',
     send: 'button[aria-label="Send message"],button[data-testid="send-button"]',
   },
 }
@@ -23,7 +26,7 @@ const providers = {
 const site = providers[location.hostname]
 const pageId = crypto.randomUUID()
 const route = () => pageId + location.pathname
-const visible = selector => [...document.querySelectorAll(selector)]
+const visible = (selector, root = document) => [...root.querySelectorAll(selector)]
   .filter(node => node.checkVisibility({checkOpacity:true, checkVisibilityCSS:true}) && node.getClientRects().length)
 function only(selector) {
   const nodes = visible(selector)
@@ -31,8 +34,13 @@ function only(selector) {
 }
 const clean = text => text.replace(/\r/g, '').trim()
 const snapshot = () => {
-  const replies = visible(site.reply)
-  return {text: replies.at(-1)?.innerText || '', count: replies.length}
+  const matches = visible(site.reply)
+  const replies = matches.filter(node => !matches.includes(node.parentElement?.closest(site.reply)))
+  const latest = replies.at(-1)
+  const bodies = latest ? visible(site.replyBody, latest) : []
+  const text = bodies.length ? bodies.map(node => node.innerText).filter(Boolean).join('\n\n') :
+    latest?.innerText || ''
+  return {text, count:replies.length}
 }
 
 let lastPreview
