@@ -10,8 +10,12 @@ const rules = [
   ['PHONE', /\+?\d(?:[ ()-]*\d){8,14}\b/g],
 ]
 
-export function detect(text, dictionary = '', level = 'basic', learned = []) {
-  const hits = learned.map(s => ({...s}))
+const workContext = /\b(?:work(?:s|ed|ing)?\s+at|employed\s+by|employer\s+is|company\s+is)\s+$/iu
+const ordinaryWorkplace = /^(?:home|night|noon|midnight|least|most|the|a|an|our|my|your|their|weekends?|school|work|once|dawn|dusk|sunrise|sunset|full|half|high|low|lunch|breakfast|dinner)\b/iu
+const escapePattern = value => value.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&')
+
+export function detect(text, dictionary = '', level = 'basic', learned = [], sessionTerms = []) {
+  const hits = []
   function add(start, value, kind) {
     hits.push({start, end: start + value.length, kind})
   }
@@ -19,10 +23,23 @@ export function detect(text, dictionary = '', level = 'basic', learned = []) {
     for (const match of text.matchAll(pattern)) add(match.index, match[0], kind)
   }
   for (const term of new Set(dictionary.split('\n').map(s => s.trim()).filter(Boolean))) {
-    const literal = new RegExp(term.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&'), 'giu')
+    const literal = new RegExp(escapePattern(term), 'giu')
     for (const match of text.matchAll(literal)) add(match.index, match[0], 'TERM')
   }
-  if (level !== 'basic' && text.trim()) entities(text, level, add)
+  for (const term of new Set(sessionTerms)) {
+    const literal = new RegExp('(?<![\\p{L}\\p{N}])' + escapePattern(term) + '(?![\\p{L}\\p{N}])', 'giu')
+    for (const match of text.matchAll(literal)) add(match.index, match[0], 'TERM')
+  }
+  hits.push(...learned.map(span => ({...span})))
+  if (level !== 'basic' && text.trim()) {
+    entities(text, level, add)
+    // The last word in a casual employment question is often an uncapitalized employer.
+    for (const match of text.matchAll(/[\p{L}][\p{L}\p{N}'’_-]{2,}(?=[ \t]*(?:[,.!?](?:\s|$)|\n|$))/gu)) {
+      if (!ordinaryWorkplace.test(match[0]) && workContext.test(text.slice(Math.max(0, match.index - 64), match.index))) {
+        add(match.index, match[0], 'ORG')
+      }
+    }
+  }
   // Cover the entire union so overlapping rules cannot expose a suffix.
   const spans = []
   for (const hit of hits.sort((a,b) => a.start - b.start || b.end - a.end)) {
@@ -38,8 +55,7 @@ export function detect(text, dictionary = '', level = 'basic', learned = []) {
     for (const span of spans) {
       if (!['PERSON','NAME','TERM'].includes(span.kind)) continue
       const prefix=text.slice(Math.max(0,span.start-60),span.start)
-      if (/\b(?:work(?:s|ed|ing)?\s+at|employed\s+by|employer\s+is|company\s+is)\s+$/i.test(prefix) &&
-          !/^(home|night|noon|least|the|a|an|our|my|your)\b/i.test(text.slice(span.start,span.end))) {
+      if (workContext.test(prefix) && !ordinaryWorkplace.test(text.slice(span.start,span.end))) {
         span.kind='ORG'
       }
     }

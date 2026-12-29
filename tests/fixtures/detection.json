@@ -1,0 +1,16 @@
+[
+  {"id":"lowercase workplace", "text":"ali who are you and why u work at leetcode", "expected":[["ali","PERSON"],["leetcode","ORG"]]},
+  {"id":"addressed first name", "text":"hey lina, why do you work at pixelgrid?", "expected":[["lina","PERSON"],["pixelgrid","ORG"]]},
+  {"id":"lowercase full name", "text":"my name is zara akhtar", "expected":[["zara akhtar","PERSON"]]},
+  {"id":"classic names and amounts", "text":"Write a proposal for Ada Chen at MoonLake for $500.", "expected":[["Ada Chen","PERSON"],["MoonLake","ORG"],["$500","AMOUNT"]]},
+  {"id":"employer punctuation", "text":"I work at Northwind Labs.", "expected":[["Northwind Labs","ORG"]]},
+  {"id":"less common lowercase company", "text":"i work at brightforge", "expected":[["brightforge","ORG"]]},
+  {"id":"called by first name", "text":"remind me to call sam tomorrow", "expected":[["sam","PERSON"]]},
+  {"id":"remote work", "text":"i work at home", "expected":[]},
+  {"id":"frequency", "text":"i work at least twice a week", "expected":[]},
+  {"id":"night shift", "text":"i work at night", "expected":[]},
+  {"id":"ordinary company mention", "text":"I work at a hospital", "expected":[]},
+  {"id":"no entity in ordinary text", "text":"summarize this paragraph in plain english", "expected":[]},
+  {"id":"structured contact", "text":"send a note to ada@example.org", "expected":[["ada@example.org","EMAIL"]]},
+  {"id":"credential overlap", "text":"password=fake-value", "expected":[["password=fake-value","SECRET"]]}
+]

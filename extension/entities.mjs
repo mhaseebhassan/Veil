@@ -4,8 +4,10 @@ export function entities(text, level, add) {
   const doc = nlp(text)
   function collect(view, kind) {
     for (const {offset} of view.out('offset')) {
-      const value = text.slice(offset.start, offset.start + offset.length)
-      if (value.trim()) add(offset.start, value, kind)
+      const raw = text.slice(offset.start, offset.start + offset.length)
+      const leading = raw.match(/^[\s("'“‘]+/u)?.[0].length ?? 0
+      const value = raw.slice(leading).replace(/[\s.,!?;:)"'”’]+$/u, '')
+      if (value) add(offset.start + leading, value, kind)
     }
   }
   collect(doc.people(), 'PERSON')
