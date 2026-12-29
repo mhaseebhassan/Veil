@@ -17,15 +17,18 @@ try {
   const waitText = (id, value) => panel.waitForFunction(([id,value]) =>
     document.getElementById(id).textContent.includes(value), [id,value])
   await panel.selectOption('#mode','auto')
-  let html
-  await chat.route('**/*', r => r.fulfill({contentType:'text/html', body:html}))
-  for (const [name, url, path, editor, button, answer] of [
-    ['ChatGPT','https://chatgpt.com/', '/c/one','id="prompt-textarea"','data-testid="send-button"','<div data-message-author-role="assistant" id="answer"></div>'],
-    ['Gemini','https://gemini.google.com/app','/app/one','class="ql-editor"','class="send-button"','<model-response id="answer" style="display:block"></model-response>'],
-    ['Claude','https://claude.ai/new','/chat/one','class="ProseMirror"','aria-label="Send message"','<div class="font-claude-response" id="answer"></div>'],
-  ]) {
-    html = '<div contenteditable="true" style="min-height:42px" ' + editor +
-      '></div><button ' + button + '>Send</button><article></article>' + answer
+  const providers = [
+    ['ChatGPT','https://chatgpt.com/', '/c/one','chatgpt.html'],
+    ['Gemini','https://gemini.google.com/app','/app/one','gemini.html'],
+    ['Claude','https://claude.ai/new','/chat/one','claude.html'],
+  ]
+  await chat.route('**/*', route => {
+    const origin = new URL(route.request().url()).origin
+    const provider = providers.find(([,url]) => new URL(url).origin === origin)
+    if (!provider) return route.abort()
+    return route.fulfill({path:resolve('tests/fixtures', provider[3])})
+  })
+  for (const [name, url, path] of providers) {
     await chat.goto(url)
     await chat.bringToFront()
     await waitText('provider',name)
@@ -49,6 +52,22 @@ try {
     const masked = await panel.textContent('#preview')
     assert.doesNotMatch(masked,/Muhammad|VentureFit|\$500/)
     await click('insert')
+    await panel.waitForSelector('#confirmSend[open]')
+    assert.equal(await panel.textContent('#sendPreview'),masked)
+    assert.equal(await chat.evaluate(() => window.sends),0)
+    if (name === 'ChatGPT') {
+      await chat.evaluate(() => history.pushState({},'', '/c/other'))
+      await waitText('status','Chat changed')
+      await click('sendConfirm')
+      await waitText('status','Review it again')
+      assert.equal(await chat.evaluate(() => window.sends),0)
+      await chat.evaluate(() => history.pushState({},'', '/'))
+      await panel.waitForFunction(text => document.querySelector('#prompt').value === text, prompt)
+      await panel.waitForSelector('#insert:enabled')
+      await click('insert')
+      await panel.waitForSelector('#confirmSend[open]')
+    }
+    await click('sendConfirm')
     await waitText('result','Writing…')
     assert.equal(await chat.innerText('article'),masked)
     await chat.evaluate(() => {
@@ -72,10 +91,31 @@ try {
     await panel.fill('#prompt','Follow up with VentureFit.')
     await panel.waitForFunction(() => !document.querySelector('#insert').disabled)
     await click('insert')
+    await panel.waitForSelector('#confirmSend[open]')
+    await panel.keyboard.press('Escape')
+    assert.equal(await chat.evaluate(() => window.sends),1)
+    await click('sendImmediately')
+    await click('insert')
+    assert.equal(await panel.locator('#confirmSend').getAttribute('open'),null)
     await waitText('status','Auto-send stopped')
+    await click('sendImmediately')
     assert.equal(await chat.evaluate(() => window.sends),1)
     console.log(name + ' passed')
   }
+  await panel.selectOption('#level','strict')
+  await chat.goto(providers[0][1])
+  await waitText('provider','ChatGPT')
+  assert.equal(await panel.inputValue('#level'),'balanced')
+  await panel.selectOption('#level','basic')
+  await chat.goto(providers[2][1])
+  await waitText('provider','Claude')
+  assert.equal(await panel.inputValue('#level'),'strict')
+  await chat.goto(providers[0][1])
+  await waitText('provider','ChatGPT')
+  assert.equal(await panel.inputValue('#level'),'basic')
+  await panel.reload()
+  await waitText('provider','ChatGPT')
+  assert.equal(await panel.inputValue('#level'),'basic')
 } finally {
   await context.close()
 }

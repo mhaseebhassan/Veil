@@ -28,7 +28,7 @@ try{
   const chat=await next
   await chat.bringToFront()
   await chat.goto('https://chatgpt.com/')
-  await chat.waitForFunction(()=>document.querySelector('#prompt-textarea')?.innerText.includes('Person_'))
+  await chat.waitForFunction(()=>document.querySelector('#prompt-textarea')?.innerText.includes('[Person A]'))
   assert.equal(await chat.innerText('#prompt-textarea'),masked)
   assert.equal(chat.url(),'https://chatgpt.com/')
   await page.click('#restoreTab')

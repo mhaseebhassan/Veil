@@ -29,18 +29,18 @@ try{
   await control.waitFor()
   const press=async offset=>{
     const box=await control.boundingBox()
-    await chat.mouse.click(box.x+offset,box.y+16)
+    await chat.mouse.click(box.x+(offset < 0 ? box.width+offset : offset),box.y+16)
   }
   const text='my name is zara akhtar'
   await field.fill(text)
   await press(32)
-  await chat.waitForFunction(()=>document.querySelector('#prompt-textarea').innerText.includes('Person_'))
+  await chat.waitForFunction(()=>document.querySelector('#prompt-textarea').innerText.includes('[Chat Person A]'))
   assert.equal(await chat.evaluate(()=>window.sent.length),0)
   await chat.locator('button').click()
   await panel.waitForFunction(()=>document.querySelector('#provider').textContent==='ChatGPT')
   await panel.evaluate(()=>document.querySelector('#read').click())
   await panel.waitForFunction(t=>document.querySelector('#result').textContent===t,text)
-  await press(196)
+  await press(-54)
   await field.fill(text)
   await field.press('Enter')
   await chat.waitForFunction(()=>window.sent.length===2)

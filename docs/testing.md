@@ -1,34 +1,47 @@
 # Verification
 
-Run `node --test` from the repository root with Node 22+ for core tests.
-For the optional browser check, use a development checkout and run:
+From the repository root with Node 22 or newer:
 
 ```sh
-npm install --no-save --package-lock=false playwright-core@1.61.1
+npm ci
 npx playwright-core install chromium
-node tests/browser.mjs
+npm test
+npm run build:site
+npm run test:browser
 ```
 
-The test loads the unpacked extension in a disposable Chromium profile.
-It opens the panel document as a tab and routes the chat tab to a synthetic
-HTML fixture. It checks masked insertion, draft preservation, reply restoration,
-clearing aliases and horizontal overflow at 360 px. It does not exercise the
-toolbar launch, OS clipboard, a signed-in account or the real ChatGPT editor.
+The detection examples cover casual lowercase prompts, company-name boundaries,
+ordinary workplace expressions, contact details and credentials. The browser
+suite runs those examples through the bundled model as well as the rules. It
+reports missed spans, false alarms and wrong categories separately. This small
+regression set measures the examples in [detection.json](../tests/fixtures/detection.json).
+See [model results](model.md) for the larger evaluation.
 
-For a manual check, follow [installation](install.md), then [ChatGPT](chatgpt.md)
-using fictional data. Confirm a multiline draft, repeated names, a follow-up
-and a fresh session. Review the preview and site draft before sending.
-A clipboard stub checks that Copy preview transfers only masked text and that recognized passwords remain redacted.
+Browser checks use disposable Chromium profiles and saved mock editors.
+They cover the website, extension panel, in-page masking, three-provider
+confirmation and send, credential blocking, draft isolation, restoration,
+website handoff and layout. Mock editors never contact the providers.
 
-Run `node tests/auto.mjs` for three simulated provider pages. The tests
-exercise one-click submission, credential blocking, partial and complete
-replies, first-turn path changes, isolation when navigating away and back,
-and a missing Send button. No actual AI service receives a message.
+## Test the live editors
 
-## Local packaging
+Run `npm run test:live` before a release. The check tries to insert and clear a
+fictional preview in a fresh Chromium profile. Providers that require sign-in or
+block the browser are reported as unavailable.
 
-On Windows with bsdtar, run `node scripts/package.mjs` from a clean checkout.
-It prints a staging path and creates a versioned ZIP under dist with the
-Apache license and dependency notices. Set VEIL_EXTENSION to the staging
-path or extracted ZIP directory to run both browser checks against that copy.
-Run `node tests/layout.mjs` for responsive checks. Set VEIL_SHOTS to an output directory for light and dark screenshots. The fixture routes Gemini to a local page.
+For an unavailable provider, load the built extension into a signed-in Chrome
+profile as described in [installation](install.md). In a new chat, use a fictional
+prompt with a name and a company. Confirm that Manual inserts only the preview
+and leaves the provider's Send button available. Then verify that Auto prompts
+for confirmation, the reply restores the original details, and the editor can
+still accept another draft. Repeat for ChatGPT, Gemini and Claude.
+
+## Packaging and CI
+
+Run `npm run package` to build a versioned ZIP and print the unpacked staging path.
+Use Windows bsdtar or install `zip` on Linux or macOS. Set `VEIL_EXTENSION` to
+the staging path or extracted ZIP directory to run the browser checks against
+the package.
+
+[Verify Veil](../.github/workflows/verify.yml) runs on every push and pull request.
+It builds the site and extension, runs the browser checks against the staged
+extension, and uploads the ZIP when the checks pass. Run the live check separately.

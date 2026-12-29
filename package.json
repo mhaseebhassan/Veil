@@ -1,0 +1,17 @@
+{
+  "name": "veil-private-composer",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/model.mjs && node tests/site.mjs && node tests/browser.mjs && node tests/auto.mjs && node tests/native.mjs && node tests/handoff.mjs && node tests/layout.mjs",
+    "test:live": "node tests/live.mjs",
+    "build:site": "node scripts/site.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright-core": "1.61.1"
+  }
+}

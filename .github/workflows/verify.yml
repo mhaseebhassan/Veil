@@ -1,0 +1,31 @@
+name: Verify Veil
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm test
+      - run: npm run build:site
+      - name: Package the extension
+        run: |
+          stage=$(node scripts/package.mjs)
+          echo "VEIL_EXTENSION=$stage" >> "$GITHUB_ENV"
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Veil-extension
+          path: dist/Veil-*.zip
+          if-no-files-found: error

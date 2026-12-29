@@ -2,7 +2,7 @@
 
 # Veil
 
-**0.4.3 · [Open the website](https://veil-by-haseeb.vercel.app/) · Chrome extension · [Apache 2.0](LICENSE)**
+**0.5.0 · [Open the website](https://veil-by-haseeb.vercel.app/) · Chrome extension · [Apache 2.0](LICENSE)**
 
 Compose a prompt in a local side panel, review what leaves your device,
 and restore aliases in replies from ChatGPT, Google Gemini or Claude.
@@ -11,7 +11,7 @@ The extension bundles it. The website loads the files from Veil on the first mod
 
 ## Choose where to write
 
-- [Website](https://veil-by-haseeb.vercel.app/) — automatic or manual scanning, editable labels, preview and restored replies.
+- [Website](https://veil-by-haseeb.vercel.app/) — automatic or manual scanning, editable replacements, preview and restored replies.
 - [Extension panel](docs/workflows.md) — compose outside the AI website and transfer the preview.
 - [Native chat editor](docs/native.md) — use Veil · Mask or opt in to Auto for plain Enter and recognized Send clicks. The site can see the original as you type.
 - [Website handoff](docs/handoff.md) — with the extension installed, Open draft inserts the preview into a new provider tab. Review and send there.
@@ -24,13 +24,13 @@ The extension bundles it. The website loads the files from Veil on the first mod
    enable Developer mode and load the **extension** directory unpacked.
 2. Pin Veil, reload your AI tabs and click the V icon. Check the provider badge.
 3. In Veil, try “Write a proposal for Muhammad Haseeb at VentureFit for $500.”
-   Check every replacement. Select any missed phrase and click **Mask selection**.
+   Check each replacement. Click it to change the category, set a label, or keep it visible. Select any missed phrase and click **Mask selection**.
 4. Choose a workflow. Use fictional data while testing this release.
 
 | Workflow | What happens |
 | --- | --- |
 | Manual (default) | Insert preview puts the masked text in the site editor. Send there, then click Read latest. |
-| Auto | The Send to button names the active provider, inserts the preview and clicks Send once. The panel reads and restores reply snapshots for up to three minutes. Verify delivery on the site. |
+| Auto | Veil opens a confirmation when it detects details. **Skip confirmation in Auto** enables one-click sending. The panel reads and restores reply snapshots for up to three minutes. Verify delivery on the site. |
 | Clipboard fallback | Copy remembers aliases. Paste a response under View or paste masked reply. |
 
 ## Appearance
@@ -47,6 +47,7 @@ Choose System, Light or Dark from the header. The site and extension remember th
 
 Recognized credentials are redacted. Auto and Strict block transfer until
 they are removed. Masking numbers can affect calculations. Check the preview.
+Choose a level for each provider. The website and extension remember their own preferences on this device.
 
 ## Privacy limits
 
@@ -59,8 +60,7 @@ they are removed. Masking numbers can affect calculations. Check the preview.
   cannot clear the OS clipboard or content already shared with a site.
 - Automatic reading polls the active supported page. Click Stop reading
   to end it. Responses that rewrite aliases may not restore correctly.
-- Tested against simulated provider pages in Chromium. Signed-in production
-  editors and toolbar launch remain unverified. If selectors break, inspect
+- Tested against simulated provider pages in Chromium. See the testing guide for live editor checks. If selectors break, inspect
   any pending draft before retrying and use the clipboard fallback.
 
 ## Developer guide
@@ -70,9 +70,9 @@ they are removed. Masking numbers can affect calculations. Check the preview.
 [Detection](docs/detection.md) · [Sessions](docs/session.md) ·
 [Testing and packaging](docs/testing.md) · [Brand](docs/brand.md)
 
-Run `node --test` with Node 22+ for core tests. The optional browser tests
-use disposable profiles and simulated sites. Keep changes small, update
-tests and docs with behavior changes, and never commit personal prompts.
+Run `npm test` with Node 22+ for core tests. GitHub Actions runs these tests,
+checks the bundled model and browser workflows, and publishes the extension ZIP as a build artifact.
+The browser tests use disposable profiles and simulated sites.
 
 ## Suggested next features
 
