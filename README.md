@@ -2,7 +2,7 @@
 
 # Veil
 
-**0.6.0 · [Open the website](https://veil-by-haseeb.vercel.app/) · [Download Chrome extension](https://veil-by-haseeb.vercel.app/Veil.zip) · [Apache 2.0](LICENSE)**
+**0.6.1 · [Open the website](https://veil-by-haseeb.vercel.app/) · [Download Chrome extension](https://veil-by-haseeb.vercel.app/Veil.zip) · [Apache 2.0](LICENSE)**
 
 Use **Get extension** on the website for installation steps. In the web editor, hover over a replacement to locate the original. Use **Focus mode** for long drafts and Escape to return. Ctrl or Cmd + Enter scans immediately. Use **Paste reply** to read the clipboard on demand and restore the details from this session.
 
@@ -37,14 +37,14 @@ The extension bundles it. The website loads the files from Veil on the first mod
 
 ## Appearance
 
-Choose System, Light or Dark from the header. The site and extension remember the choice on this device.
+Veil follows your device theme until you click the sun or moon in the header. The site and extension remember the choice on this device.
 
 ## Protection levels
 
 | Level | What Veil looks for |
 | --- | --- |
-| Basic | Private terms, common credentials, emails, phones, IPv4 addresses, URLs and amounts |
-| Balanced (default) | Basic plus local BERT and English rules for names, companies and addresses |
+| Basic | Private terms, common credentials, emails, phones, IPv4 addresses, URLs, salaries and standalone numbers |
+| Balanced (default) | Basic plus local BERT and English rules for names, companies, addresses and residence cues |
 | Strict | Balanced plus locations, numeric dates, IDs and capitalized words. More false positives are likely. |
 
 Recognized credentials are redacted. Auto and Strict block transfer until

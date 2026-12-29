@@ -43,7 +43,7 @@ textarea:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 40%,tra
 .tools button{font-size:13px;border-color:var(--line);padding:0 11px;background:var(--paper);gap:6px}
 .tools button:disabled{background:var(--quiet);color:var(--sub)}
 .tools button.primary{border-color:transparent}
-.tools button.primary:disabled{background:var(--wash);color:var(--token)}
+.tools button.primary:disabled{background:var(--quiet);color:var(--sub);border-color:var(--line)}
 .tools svg{width:16px}
 .destination{gap:6px}
 #termsBox{border-top:1px solid var(--line);padding:15px var(--pad);font-size:14px}

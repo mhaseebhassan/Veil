@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
 const browser=await chromium.launch({channel:'chromium',headless:true})
 try{
-  const page=await browser.newPage()
+  const page=await browser.newPage({colorScheme:'light'})
   page.setDefaultTimeout(45000)
   const url=process.argv[2]||'https://veil.test/'
   if(!process.argv[2])await page.route('https://veil.test/**',route=>{
@@ -14,13 +14,13 @@ try{
   page.on('request',req=>traffic.push(req.url()))
   page.on('pageerror',e=>console.log(e.message.slice(0,200)))
   await page.goto(url)
-  await page.selectOption('#theme','dark')
+  await page.click('#theme')
   await page.reload()
-  assert.equal(await page.inputValue('#theme'),'dark')
+  assert.equal(await page.getAttribute('#theme','aria-label'),'Switch to light mode')
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark')
-  await page.selectOption('#theme','light')
+  await page.click('#theme')
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'light')
-  await page.selectOption('#theme','system')
+  assert.equal(await page.locator('#theme .dark').isVisible(),true)
   await page.fill('#input','lina why do you work at pixelgrid')
   await page.waitForSelector('#copy:enabled')
   assert.match(await page.textContent('#preview'),/\[Company A\]/)

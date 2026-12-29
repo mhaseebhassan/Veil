@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Veil — Private Composer",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Mask prompts locally and restore replies for ChatGPT, Gemini and Claude.",
   "permissions": [
     "sidePanel",

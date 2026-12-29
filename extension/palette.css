@@ -8,15 +8,15 @@
 /* Light paper, engraved ink and the saturated folds of the veil. */
 :root[data-theme=light] {
   --ink:#211c24; --bg:#f8f5ef; --paper:#fffdf8; --sub:#625b65;
-  --line:#dad4ca; --rule:#c6bfb8; --quiet:#f5f1eb; --tint:#f8f5f9;
-  --accent:#7223ad; --press:#501380; --wash:#eddafc; --token:#621391;
-  --danger:#9f2642; --dye:#7620b2; --button-ink:#fffcf5;
+  --line:#dad4ca; --rule:#c6bfb8; --quiet:#f5f1eb; --tint:#f7f5f1;
+  --accent:#594873; --press:#3c3348; --wash:#ece6dd; --token:#42374e;
+  --danger:#9f2642; --dye:#262427; --button-ink:#fffcf5;
 }
 :root[data-theme=dark] {
-  --ink:#f6efe2; --bg:#131115; --paper:#1b191e; --sub:#bfb6c0;
-  --line:#39343e; --rule:#514958; --quiet:#232027; --tint:#211d27;
-  --accent:#d8a7ff; --press:#eacfff; --wash:#45235d; --token:#ebc6ff;
-  --danger:#ffa6b5; --dye:#c18af3; --button-ink:#200b2d;
+  --ink:#f6efe2; --bg:#141414; --paper:#1c1b1c; --sub:#bfb6c0;
+  --line:#383738; --rule:#535153; --quiet:#272627; --tint:#201f21;
+  --accent:#c8badd; --press:#d4cddf; --wash:#383539; --token:#f6efe2;
+  --danger:#ffa6b5; --dye:#eee9e0; --button-ink:#19181a;
 }
 ::selection { background:var(--wash); color:var(--token) }
 textarea { caret-color:var(--accent) }
@@ -100,8 +100,8 @@ select:not(#theme) option { background:var(--paper); color:var(--ink) }
       white-space:normal;
     }
     select:not(#theme) option::checkmark { grid-column:2; grid-row:1; color:var(--accent) }
-    select:not(#theme) option:hover { background:var(--quiet) }
-    select:not(#theme) option:checked { background:var(--wash); color:var(--token) }
+    select:not(#theme) option:hover { background:var(--wash) }
+    select:not(#theme) option:checked { background:var(--quiet); color:var(--ink) }
     select.protection-level option::after {
       content:attr(data-description);
       grid-column:1 / -1;

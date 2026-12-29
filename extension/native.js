@@ -16,20 +16,20 @@ style.textContent = `
     --muted:#625b65;
     --border:#dad4ca;
     --hover:#f5f0e9;
-    --accent:#7223ad;
-    --wash:#f0e1fc;
+    --accent:#594873;
+    --wash:#ece6dd;
     --switch:#746d79;
   }
   @media (prefers-color-scheme:dark) {
     :host {
       color-scheme:dark;
       --ink:#f6efe2;
-      --paper:#1b191e;
+      --paper:#1c1b1c;
       --muted:#bfb6c0;
-      --border:#514958;
+      --border:#535153;
       --hover:#302c34;
-      --accent:#d8a7ff;
-      --wash:#45235d;
+      --accent:#c8badd;
+      --wash:#383539;
       --switch:#776e80;
     }
   }
@@ -158,7 +158,7 @@ selectedLevel.setAttribute('aria-hidden','true')
 const tier = document.createElement('select')
 tier.setAttribute('aria-label','Veil protection')
 const levelNames = {basic:'Basic', balanced:'Balanced', strict:'Strict'}
-tier.add(new Option('Basic · Contact details', 'basic'))
+tier.add(new Option('Basic · Contacts and numbers', 'basic'))
 tier.add(new Option('Balanced · Names and companies too', 'balanced'))
 tier.add(new Option('Strict · Dates, places and IDs too', 'strict'))
 tierBox.append(selectedLevel, tier)

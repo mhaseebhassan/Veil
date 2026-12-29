@@ -9,11 +9,10 @@
     if(!modes.includes(mode))mode='system'
     const root=document.documentElement
     root.dataset.theme=mode==='system'?(media.matches?'dark':'light'):mode
-    root.dataset.appearance=mode
-    const select=document.querySelector('#theme')
-    if(select){
-      select.value=mode
-      select.title='Appearance · '+mode
+    const button=document.getElementById('theme')
+    if(button){
+      button.title=root.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode'
+      button.setAttribute('aria-label',button.title)
     }
   }
   apply()
@@ -22,10 +21,10 @@
     if(e.key===key){mode=e.newValue;apply()}
   })
   addEventListener('DOMContentLoaded',()=>{
-    const select=document.getElementById('theme')
+    const button=document.getElementById('theme')
     apply()
-    select.onchange=()=>{
-      mode=select.value
+    button.onclick=()=>{
+      mode=document.documentElement.dataset.theme==='dark'?'light':'dark'
       apply()
       try{localStorage.setItem(key,mode)}catch{}
     }

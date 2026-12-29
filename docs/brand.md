@@ -10,5 +10,4 @@ Use the SVG for the site and panel. Run `node scripts/icons.mjs` after the
 
 The website uses a commissioned-for-this-project generated engraving of a
 classical marble portrait with violet cloth across the eyes. The warm paper,
-charcoal ink and violet palette are drawn from the illustration. System, Light
-and Dark appearance controls are available on the website and extension.
+charcoal ink and violet palette are drawn from the illustration. A sun or moon button switches between light and dark on the website and extension.

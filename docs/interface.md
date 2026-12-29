@@ -1,7 +1,6 @@
 # Private side panel
 
-The header identifies the active provider. Choose System, Light or Dark for
-appearance. The website and extension save appearance and provider protection
+The header identifies the active provider. Use the sun or moon to switch themes. The website and extension save appearance and provider protection
 preferences separately. Both workflow and protection menus open across the full
 field, with matching 40-pixel controls. The panel uses local fonts and supports
 keyboard navigation, including a jump to the prompt.
