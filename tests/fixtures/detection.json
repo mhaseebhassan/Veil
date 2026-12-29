@@ -1,5 +1,11 @@
 [
   {"id":"lowercase workplace", "text":"ali who are you and why u work at leetcode", "expected":[["ali","PERSON"],["leetcode","ORG"]]},
+  {"id":"informal direct question", "text":"hey sana can u work at examplecorp?", "expected":[["sana","PERSON"],["examplecorp","ORG"]]},
+  {"id":"unfamiliar first name", "text":"hey arham, are you coming?", "expected":[["arham","PERSON"]]},
+  {"id":"employer and second clause", "text":"i work at leetcode and i live nearby.", "expected":[["leetcode","ORG"]]},
+  {"id":"generic group greeting", "text":"hi team, can you help?", "expected":[]},
+  {"id":"generic time cue", "text":"tomorrow can you review this", "expected":[]},
+  {"id":"work at scale", "text":"we work at scale.", "expected":[]},
   {"id":"addressed first name", "text":"hey lina, why do you work at pixelgrid?", "expected":[["lina","PERSON"],["pixelgrid","ORG"]]},
   {"id":"lowercase full name", "text":"my name is zara akhtar", "expected":[["zara akhtar","PERSON"]]},
   {"id":"classic names and amounts", "text":"Write a proposal for Ada Chen at MoonLake for $500.", "expected":[["Ada Chen","PERSON"],["MoonLake","ORG"],["$500","AMOUNT"]]},
@@ -12,5 +18,9 @@
   {"id":"ordinary company mention", "text":"I work at a hospital", "expected":[]},
   {"id":"no entity in ordinary text", "text":"summarize this paragraph in plain english", "expected":[]},
   {"id":"structured contact", "text":"send a note to ada@example.org", "expected":[["ada@example.org","EMAIL"]]},
+  {"id":"phone punctuation", "text":"call me at +1 (555) 010-7788.", "expected":[["+1 (555) 010-7788","PHONE"]]},
+  {"id":"budget punctuation", "text":"budget $500, send to ada@example.org.", "expected":[["$500","AMOUNT"],["ada@example.org","EMAIL"]]},
+  {"id":"Markdown link", "text":"see [instructions](https://example.org/guide).", "expected":[["https://example.org/guide","URL"]]},
+  {"id":"balanced link parentheses", "text":"visit https://example.org/wiki/Guide_(draft).", "expected":[["https://example.org/wiki/Guide_(draft)","URL"]]},
   {"id":"credential overlap", "text":"password=fake-value", "expected":[["password=fake-value","SECRET"]]}
 ]

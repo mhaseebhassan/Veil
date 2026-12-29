@@ -27,6 +27,7 @@ test('aliases stay stable, custom aliases are reversible and a label can return 
   assert.match(first.edit(offset,{kind:'PERSON',label:'[Injected]',visible:false}),/reserved|brackets/)
   assert.match(first.edit(offset,{kind:'PERSON',label:'Ada',visible:false}),/differs/)
   assert.match(first.edit(offset,{kind:'PERSON',label:'Chat Person A',visible:false}),/reserved/)
+  assert.match(first.edit(offset,{kind:'PERSON',label:'password=example',visible:false}),/credential/)
   first.edit(offset,{kind:'PERSON',label:'Reviewer',visible:false})
   const second=session.preview(text,'Ada\nMira')
   assert.match(second.output,/\[Reviewer\]/)
@@ -35,6 +36,20 @@ test('aliases stay stable, custom aliases are reversible and a label can return 
   assert.equal(session.restore(first.output),text)
   second.edit(second.marks[0].start,{kind:'PERSON',label:'',visible:false})
   assert.match(session.preview(text,'Ada\nMira').output,/\[Person A\]/)
+})
+
+test('explicit masking reverses an earlier choice to keep the detail visible', () => {
+  const session = createSession()
+  const first = session.preview('Ada', 'Ada')
+  first.edit(0, {kind:'PERSON', label:'', visible:true})
+  assert.equal(session.preview('Ada').output, 'Ada')
+  session.maskSelection('ada')
+  assert.equal(session.preview('Ada', 'ada').output, '[Person A]')
+
+  const full = session.preview('Mira Jones', 'Mira Jones')
+  full.edit(0, {kind:'PERSON', label:'', visible:true})
+  session.maskSelection('Mira')
+  assert.doesNotMatch(session.preview('Mira Jones', 'Mira').output, /Mira/)
 })
 
 test('keeping a detail visible is reversible and never overrides a secret', () => {

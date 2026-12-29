@@ -11,3 +11,16 @@ test('preview highlights exactly the replacements, including repeated aliases', 
   assert.doesNotMatch(JSON.stringify(draft.marks), /example|Ada/)
   assert.equal(createSession().preview('TERM_12345678_1').marks.length, 0)
 })
+
+test('source positions and preview positions include kept details and credentials', () => {
+  const session = createSession()
+  const input = '😀 Ada + Mira\npassword=example'
+  const first = session.preview(input, 'Ada\nMira')
+  first.edit(first.marks[1].start, {kind:'PERSON', label:'', visible:true})
+  const draft = session.preview(input, 'Ada\nMira')
+  assert.deepEqual(draft.marks.map(mark => input.slice(mark.sourceStart, mark.sourceEnd)),
+    ['Ada', 'Mira', 'password=example'])
+  assert.deepEqual(draft.marks.map(mark => draft.output.slice(mark.start, mark.end)),
+    ['[Private term A]', 'Mira', '[REDACTED]'])
+  assert.doesNotMatch(JSON.stringify(draft.marks), /Ada|Mira|example/)
+})
