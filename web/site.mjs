@@ -18,6 +18,8 @@ function loadLevel() {
 loadLevel()
 function restore(){
   $('result').textContent=session.restore($('reply').value)
+  $('pasteReply').hidden=!!$('reply').value
+  $('restoredCount').textContent=$('reply').value!==$('result').textContent?'Restored':$('reply').value?'No matching aliases':''
   $('copyReply').disabled=!$('result').textContent
 }
 function change(force=false){
@@ -26,9 +28,9 @@ function change(force=false){
   const text=$('input').value,level=$('level').value,terms=$('terms').value
   const auto=$('mode').checked
   $('length').textContent=text?text.length+' characters':''
-  $('input').style.flex='0 0 auto'
-  $('input').style.height='auto'
-  $('input').style.height=Math.min(370,$('input').scrollHeight)+'px'
+  $('matches').replaceChildren()
+  $('feedback').classList.remove('warn')
+  $('preview').dataset.empty=!auto&&!force?'Select Scan now to see the preview.':'Your masked prompt will appear here.'
   $('hint').textContent=levels[level].help
   $('scan').hidden=auto
   $('scan').disabled=!text.trim()
@@ -48,8 +50,23 @@ function change(force=false){
       if (level !== 'basic') cached = {text, spans:learned}
       draft=session.preview(text,terms,level,learned)
       renderPreview($('preview'),draft,()=>change(true))
+      let cursor=0
+      draft.marks.forEach(({sourceStart,sourceEnd,visible},i)=>{
+        const mark=document.createElement('mark')
+        mark.textContent=text.slice(sourceStart,sourceEnd)
+        mark.classList.toggle('kept',!!visible)
+        $('matches').append(text.slice(cursor,sourceStart),mark)
+        cursor=sourceEnd
+        const chip=$('preview').querySelectorAll('mark')[i]
+        if(chip) for(const event of ['mouseenter','mouseleave','focusin','focusout']){
+          chip.addEventListener(event,()=>mark.classList.toggle('active',event==='mouseenter'||event==='focusin'))
+        }
+      })
+      $('matches').append(text.slice(cursor))
+      $('input').onscroll()
       $('count').textContent=draft.count?draft.count+' masked':draft.marks.length?'Nothing masked':'No matches'
       if(draft.secrets){
+        $('feedback').classList.add('warn')
         $('feedback').textContent='Remove possible credentials before sharing.'
         return
       }
@@ -65,7 +82,35 @@ function change(force=false){
     }
   },force?0:200)
 }
-for(const id of ['mode','input','terms'])$(id).oninput=()=>change()
+for(const id of ['mode','input'])$(id).oninput=()=>change()
+$('terms').oninput=()=>{
+  $('terms').value.split('\n').forEach(session.maskSelection)
+  change()
+}
+$('input').onscroll=()=>{$('matches').scrollTop=$('input').scrollTop}
+$('input').onkeydown=e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();change(true)}
+}
+$('focus').onclick=()=>{
+  const active=document.body.classList.toggle('focus-mode')
+  $('focus').setAttribute('aria-pressed',String(active))
+  $('focus').title=active?'Exit focus mode (Esc)':'Focus mode'
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.body.classList.contains('focus-mode')&&!document.querySelector('dialog[open],select:open'))$('focus').click()
+})
+$('explain').onclick=()=>{
+  $('tryIt').hidden=!!$('input').value
+  $('how').showModal()
+}
+$('tryIt').onclick=()=>{$('how').close();view(false);$('example').click();$('workspace').scrollIntoView()}
+$('pasteReply').onclick=async()=>{
+  const key=version
+  try{
+    const text=await navigator.clipboard.readText()
+    if(key===version&&!$('reply').value&&!$('restore').hidden){$('reply').value=text;restore()}
+  }catch{$('reply').focus();$('replyHint').textContent='Paste directly into the AI reply field.'}
+}
 $('level').onchange=()=>{
   try {
     localStorage.setItem(protectionKey($('provider').value), $('level').value)
@@ -89,6 +134,7 @@ $('mask').onclick=()=>{
     input.focus()
     return
   }
+  session.maskSelection(value)
   $('terms').value=[...new Set([...$('terms').value.split('\n'),value].filter(Boolean))].join('\n')
   change(true)
 }
@@ -145,8 +191,7 @@ function view(reply){
   $('protect').hidden=reply
   $('restore').hidden=!reply
   $('termsBox').hidden=reply||$('termsToggle').getAttribute('aria-expanded')!=='true'
-  $('hint').textContent=reply?'Paste a reply from this session. Clearing or reloading removes your saved aliases.':levels[$('level').value].help
-  $('feedback').textContent=reply?'':draft?.secrets?'Remove possible credentials before sharing.':'Check the preview for missed details before sharing.'
+  $('replyHint').hidden=!reply
   $(reply?'reply':'input').focus({preventScroll:true})
 }
 $('protectTab').onclick=()=>view(false)

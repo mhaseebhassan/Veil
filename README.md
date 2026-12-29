@@ -2,7 +2,9 @@
 
 # Veil
 
-**0.5.1 · [Open the website](https://veil-by-haseeb.vercel.app/) · Chrome extension · [Apache 2.0](LICENSE)**
+**0.6.0 · [Open the website](https://veil-by-haseeb.vercel.app/) · [Download Chrome extension](https://veil-by-haseeb.vercel.app/Veil.zip) · [Apache 2.0](LICENSE)**
+
+Use **Get extension** on the website for installation steps. In the web editor, hover over a replacement to locate the original. Use **Focus mode** for long drafts and Escape to return. Ctrl or Cmd + Enter scans immediately. Use **Paste reply** to read the clipboard on demand and restore the details from this session.
 
 Compose a prompt in a local side panel, review what leaves your device,
 and restore aliases in replies from ChatGPT, Google Gemini or Claude.
@@ -13,7 +15,7 @@ The extension bundles it. The website loads the files from Veil on the first mod
 
 - [Website](https://veil-by-haseeb.vercel.app/) — automatic or manual scanning, editable replacements, preview and restored replies.
 - [Extension panel](docs/workflows.md) — compose outside the AI website and transfer the preview.
-- [Native chat editor](docs/native.md) — use Veil · Mask or opt in to Auto for plain Enter and recognized Send clicks. The site can see the original as you type.
+- [Native chat editor](docs/native.md) — use Mask beside the V or opt in to Auto for plain Enter and recognized Send clicks. The site can see the original as you type.
 - [Website handoff](docs/handoff.md) — with the extension installed, Open draft inserts the preview into a new provider tab. Review and send there.
 
 <img src="docs/panel.png" width="320" alt="Auto mode with Gemini and highlighted replacements"> <img src="docs/dark.png" width="267" alt="Veil in a narrow dark panel">

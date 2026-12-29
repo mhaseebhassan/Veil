@@ -10,11 +10,13 @@
 <title>Privacy — Veil</title>
 <link rel="icon" href="veil.svg">
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="guide.css">
+<link rel="preload" as="font" type="font/woff2" href="geist.woff2" crossorigin>
+<script src="guide.js" defer></script>
 <link rel="stylesheet" href="editor.css">
 <link rel="stylesheet" href="palette.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
   <a class="brand" href="./"><img src="veil.svg" width="36" height="36" alt=""><strong>Veil</strong></a>
   <nav aria-label="Main"><a class="jump" href="./#workspace">Editor</a><a class="privacy" href="privacy.html">Privacy</a>
@@ -22,12 +24,12 @@
   <svg class="system" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>
   <svg class="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
   <svg class="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
-  <span>Theme</span><select id="theme" aria-label="Theme">
+  <select id="theme" aria-label="Theme">
     <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
   </select>
-</label><a class="install" href="https://github.com/mhaseebhassan/Veil#try-it" target="_blank" rel="noopener">Get extension ↗</a></nav>
+</label><button class="install" id="install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Get extension</button></nav>
 </div></header>
-<main class="wrap"><article>
+<main id="main" class="wrap"><article>
   <h1>Privacy at Veil</h1>
   <p>Veil scans text in your browser. You can use the website or extension without a Veil account. Veil has no prompt database, advertising scripts or analytics service.</p>
   <h2>What leaves your browser</h2>
@@ -46,16 +48,12 @@
   <p>Use the <a href="https://github.com/mhaseebhassan/Veil/issues">public issue tracker</a> with fictional examples only. Never post actual prompts, credentials or personal records.</p>
 </article></main>
 <footer class="wrap">
-  <a class="brand" href="./"><img src="veil.svg" width="27" height="27" alt=""><strong>Veil</strong></a>
-  <span>Open source under Apache 2.0</span>
-  <nav aria-label="Footer"><a href="./#workspace">Editor</a><a href="privacy.html">Privacy</a><a href="https://github.com/mhaseebhassan/Veil/blob/main/docs/model.md">Model details</a><a href="https://github.com/mhaseebhassan/Veil">GitHub ↗</a></nav>
+  <span><img src="veil.svg" width="22" height="22" alt="Veil"> <a href="https://github.com/mhaseebhassan/Veil/blob/main/LICENSE">Apache 2.0</a></span>
+  <nav aria-label="Footer">
+    <a href="privacy.html" target="_blank" rel="noopener">Privacy</a>
+    <a href="https://github.com/mhaseebhassan/Veil/blob/main/docs/model.md" target="_blank" rel="noopener">Model details</a>
+    <a href="https://github.com/mhaseebhassan/Veil" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
 </footer>
 </body>
 </html>
-
-
-
-
-
-
-
