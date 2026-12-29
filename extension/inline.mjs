@@ -6,10 +6,14 @@ function expire() {
   for(const [key,s] of sessions) if(s.until<Date.now())sessions.delete(key)
 }
 setInterval(expire,60000)
-async function processDraft({action,key,text,level}) {
+async function processDraft({action,key,text,level,aliases}) {
   expire()
   if(action==='clear'){ sessions.clear(); return {} }
-  if(action==='restore')return {text:sessions.get(key)?.vault.restore(text)??text}
+  if(action==='restore'){
+    const vault=sessions.get(key)?.vault
+    if(Array.isArray(aliases))return {values:aliases.map(alias=>vault?.restore(alias)??alias)}
+    return {text:vault?.restore(text)??text}
+  }
   if(action!=='mask')return {error:true}
   const slot=sessions.get(key)??{vault:createSession('Chat ')}
   sessions.set(key,slot)

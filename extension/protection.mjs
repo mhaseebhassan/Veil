@@ -1,7 +1,7 @@
 export const levels = {
-  basic: {name:'Basic', short:'Contact details', help:'Masks contact details, amounts, links, credentials and private terms.'},
-  balanced: {name:'Balanced', short:'Names and companies too', help:'Adds local detection for names, companies and addresses.'},
-  strict: {name:'Strict', short:'Dates, places and IDs too', help:'Also masks dates, places, IDs and capitalized words. Blocks suspected credentials.'},
+  basic: {name:'Basic', short:'Contact details, links and amounts', help:'Masks contact details, amounts, links, credentials and private terms.'},
+  balanced: {name:'Balanced', short:'Adds names, companies and addresses', help:'Masks names, companies, addresses, contacts, links and amounts.'},
+  strict: {name:'Strict', short:'Adds places, dates and IDs', help:'Adds places, dates, IDs and capitalized words. Check for extra matches.'},
 }
 
 export function protectionLevel(value) {
@@ -10,8 +10,12 @@ export function protectionLevel(value) {
 
 export function populateLevels(select) {
   select.classList.add('protection-level')
-  select.replaceChildren(...Object.entries(levels).map(([value, {name, short}]) =>
-    new Option(name + ' · ' + short, value)))
+  select.replaceChildren(...Object.entries(levels).map(([value, {name, short}]) => {
+    const option = new Option(name, value)
+    option.dataset.description = short
+    option.title = short
+    return option
+  }))
 }
 
 export const protectionKey = provider => 'veil-level:' + (provider || 'generic')

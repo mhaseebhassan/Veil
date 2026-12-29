@@ -23,6 +23,9 @@ try {
   await chat.goto('https://chatgpt.com/')
   await chat.bringToFront()
   await panel.waitForFunction(() => document.querySelector('#provider').textContent === 'ChatGPT')
+  await panel.evaluate(() => {
+    navigator.clipboard.writeText = async text => { window.copied = text }
+  })
   const prompt = 'Send Ada a quote for $500'
   await panel.click('#dictionary summary')
   await panel.click('#raw summary')
@@ -47,6 +50,26 @@ try {
   await panel.waitForFunction(() => document.querySelector('#result').textContent)
   assert.equal(await panel.innerText('#result'), prompt)
   assert.equal(await chat.innerText('[data-message-author-role]'), preview)
+  await click('copyReply')
+  await panel.waitForFunction(() => document.querySelector('#replyStatus').textContent.includes('copied'))
+  assert.equal(await panel.evaluate(() => window.copied), prompt)
+  assert.equal(await panel.inputValue('#reply'), preview)
+  // A restored value can look like a real panel alias. Never expand it twice.
+  await panel.evaluate(() => {
+    const send = chrome.runtime.sendMessage.bind(chrome.runtime)
+    chrome.runtime.sendMessage = message => {
+      if (message.action !== 'restore') return send(message)
+      window.lookups = message.aliases
+      return Promise.resolve({values:['[Private term A]']})
+    }
+    window.resetMessaging = () => { chrome.runtime.sendMessage = send }
+  })
+  await panel.fill('#reply','[Chat Person A] and [Private term A] and [Chat Person A]')
+  assert.equal(await panel.innerText('#result'), '[Private term A] and Ada and [Private term A]')
+  assert.deepEqual(await panel.evaluate(() => window.lookups), ['[Chat Person A]'])
+  await panel.evaluate(() => window.resetMessaging())
+  await panel.fill('#reply','')
+  assert.ok(await panel.isHidden('#copyReply'))
   await click('clear')
   await panel.keyboard.press('Escape')
   assert.equal(await panel.inputValue('#prompt'), prompt)
@@ -55,9 +78,6 @@ try {
   await panel.waitForFunction(() => !document.querySelector('#prompt').value)
   await panel.fill('#reply', preview)
   assert.equal(await panel.innerText('#result'), preview)
-  await panel.evaluate(() => {
-    navigator.clipboard.writeText = async text => { window.copied = text }
-  })
   await panel.fill('#terms', 'Ada')
   await panel.fill('#prompt', 'Ada' + String.fromCharCode(10) + 'password=fake-value')
   await click('copy')
@@ -71,6 +91,13 @@ try {
   await click('mask')
   assert.doesNotMatch(await panel.textContent('#preview'), /orchid/i)
   assert.match(await panel.inputValue('#terms'), /orchid/)
+  await panel.locator('#preview mark button').first().click()
+  await panel.check('dialog.review input[name=visible]')
+  await panel.click('dialog.review button[type=submit]')
+  await panel.waitForSelector('#preview mark.kept')
+  await panel.locator('#prompt').evaluate(field => field.setSelectionRange(4,10))
+  await click('mask')
+  assert.doesNotMatch(await panel.textContent('#preview'), /orchid/i)
   console.log('Chromium extension round trip passed')
 } finally {
   await context.close()

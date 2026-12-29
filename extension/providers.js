@@ -88,7 +88,8 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message.action === 'status') {
     const containsPreview = !!lastPreview && lastPreview.until > Date.now() &&
       lastPreview.path !== location.pathname && document.body.innerText.includes(lastPreview.text)
-    respond({containsPreview, name:site.name, route:route(), path:location.pathname, ready:!!only(site.editor)})
+    respond({containsPreview, name:site.name, route:route(), path:location.pathname,
+      inlineKey:nativeKey(), ready:!!only(site.editor)})
     return
   }
   if (message.route && message.route !== route()) {

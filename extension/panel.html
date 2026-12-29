@@ -4,69 +4,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="theme.css">
-<title>Veil</title>
+<title>Veil · Private composer</title>
 <link rel="stylesheet" href="panel.css">
 <link rel="stylesheet" href="review.css">
 <script type="module" src="panel.mjs"></script>
 <link rel="stylesheet" href="palette.css">
+<a class="skip" href="#prompt">Jump to prompt</a>
 <header>
   <img src="veil.svg" width="30" height="30" alt="">
-  <strong>Veil</strong>
-  <span id="provider">Connecting…</span>
+  <h1>Veil</h1>
+  <span id="provider" role="status">Connecting…</span>
   <label class="appearance" title="Change appearance">
   <svg class="system" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>
   <svg class="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
   <svg class="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
-  <select id="theme" aria-label="Theme">
+  <select id="theme" name="theme" aria-label="Theme">
     <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
   </select>
 </label><button id="clear" title="Clear all sessions" aria-label="Clear all sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
 </header>
 <main>
   <div class="settings">
-    <label>Workflow<span class="select-control"><select id="mode" aria-describedby="policy"><option value="manual">Manual</option><option value="auto">Auto</option></select></span></label>
-    <label>Protection<span class="select-control"><select id="level" aria-describedby="policy"><option value="basic">Basic</option><option value="balanced" selected>Balanced</option><option value="strict">Strict</option></select></span></label>
+    <label>Workflow
+      <span class="select-control">
+        <select id="mode" name="workflow">
+          <option value="manual">Manual</option>
+          <option value="auto">Auto</option>
+        </select>
+      </span>
+    </label>
+    <label>Protection
+      <span class="select-control">
+        <select id="level" name="protection" aria-describedby="policy">
+          <option value="basic">Basic</option>
+          <option value="balanced" selected>Balanced</option>
+          <option value="strict">Strict</option>
+        </select>
+      </span>
+    </label>
   </div>
   <p id="policy"></p>
-  <label id="sendPreference" hidden><input id="sendImmediately" type="checkbox"> Skip confirmation in Auto</label>
-  <div class="row">
-    <label for="prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Private prompt</label>
-    <button id="mask" title="Select a phrase in your prompt first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M7 12h10"/></svg>Mask selection</button>
-  </div>
+  <label id="sendPreference" hidden><input id="sendImmediately" name="sendImmediately" type="checkbox"> Skip confirmation in Auto</label>
   <div class="editor">
-    <textarea id="prompt" name="prompt" rows="4" placeholder="Write your prompt here…" autocomplete="off" spellcheck="false"></textarea>
-    <details id="dictionary">
-      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 4v16m4-11h4m-4 4h3"/></svg>Private terms <span id="termCount"></span></summary>
-      <label for="terms">Always mask these terms in this chat</label>
-      <textarea id="terms" name="terms" rows="3" placeholder="One name or phrase per line" autocomplete="off" spellcheck="false"></textarea>
-    </details>
-  </div>
-  <section aria-labelledby="outgoing">
-    <div class="row"><h2 id="outgoing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Outgoing preview</h2><span id="count"></span></div>
-    <div id="preview" tabindex="0" aria-labelledby="outgoing"></div>
-    <div id="findings"></div>
-    <p id="connection"></p>
-    <p role="alert" id="warning"></p>
-    <div class="actions">
-      <button id="insert" disabled><span id="verb">Insert preview</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-      <button id="copy" disabled aria-label="Copy preview" title="Copy preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg>Copy</button>
-    </div>
-  </section>
-  <p role="status" id="status"></p>
-  <section class="response">
     <div class="row">
-      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h5"/></svg>Restored reply</h2>
+      <label for="prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Private prompt</label>
+      <span id="length"></span>
+    </div>
+    <textarea id="prompt" name="prompt" rows="4" placeholder="Write or paste your prompt…" autocomplete="off" spellcheck="false"></textarea>
+    <div class="toolbar">
+      <button id="mask" title="Mask selected text throughout this chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M7 12h10"/></svg>Mask selection</button>
+      <details id="dictionary">
+        <summary>Private terms <span id="termCount"></span></summary>
+        <label for="terms">Always mask these terms in this chat</label>
+        <textarea id="terms" name="terms" rows="3" placeholder="One name or phrase per line…" autocomplete="off" spellcheck="false"></textarea>
+      </details>
+    </div>
+    <section class="outgoing" aria-labelledby="outgoing">
+      <div class="row">
+        <h2 id="outgoing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5"/></svg>What you’ll share</h2>
+        <span id="count" role="status"></span>
+      </div>
+      <div id="preview" tabindex="0" aria-labelledby="outgoing"></div>
+      <div id="findings"></div>
+      <p role="alert" id="warning"></p>
+    </section>
+  </div>
+  <div class="actions">
+    <button id="insert" disabled><span id="verb">Insert preview</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    <button id="copy" disabled aria-label="Copy preview" title="Copy preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg>Copy</button>
+  </div>
+  <p id="connection"></p>
+  <p role="status" id="status"></p>
+  <section class="response" aria-labelledby="replyTitle">
+    <div class="row">
+      <h2 id="replyTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h5"/></svg>Restored reply</h2>
       <button id="read" aria-label="Read latest reply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Read latest</button>
       <button id="stop" hidden>Stop reading</button>
     </div>
     <span id="live" role="status"></span>
     <div id="result" tabindex="0" aria-label="Restored reply"></div>
+    <button id="copyReply" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg>Copy restored reply</button>
+    <p id="replyStatus" role="status"></p>
     <details id="raw">
       <summary>View or paste masked reply</summary>
       <textarea id="reply" name="reply" aria-label="Masked reply" rows="4" placeholder="Paste the provider’s reply here…" autocomplete="off" spellcheck="false"></textarea>
     </details>
   </section>
-  <footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5"/></svg><span>Veil only scans text typed or pasted here. Check for missed details before sharing.</span></footer>
 </main>
 <dialog id="confirmSend" aria-labelledby="sendTitle" aria-describedby="sendHint">
   <form method="dialog">

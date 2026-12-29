@@ -6,6 +6,8 @@ import {levels, populateLevels, protectionKey, protectionLevel, sendImmediatelyK
 const el = id => document.getElementById(id)
 const auto = () => el('mode').value === 'auto'
 const status = text => { el('status').textContent = text }
+const confirmSend = el('confirmSend')
+let review
 const preferences = await chrome.storage.local.get(null).catch(() => ({}))
 let settingsProvider
 populateLevels(el('level'))
@@ -40,10 +42,15 @@ function updateActions() {
   el('copy').disabled = busy || blocked
   el('read').hidden = !connected || !!watch
   el('sendPreference').hidden = !auto()
-  el('verb').textContent = auto() ? (needsReview() ? 'Review for ' : 'Send to ') + target?.name : 'Insert preview'
-  el('preview').dataset.empty = ready ? 'Check what the site will receive here.' : 'Your outgoing text will appear here.'
+  el('verb').textContent = auto() && ready ? (needsReview() ? 'Review for ' : 'Send to ') + target.name : 'Insert preview'
+  el('preview').dataset.empty = 'Your masked prompt will appear here.'
   el('result').dataset.empty = watch ? 'Waiting for the next reply…' :
-    connected ? 'Original names and details will reappear here.' : 'Paste a masked reply below to restore it.'
+    connected ? 'Read the latest reply or paste one below.' : 'Paste a masked reply below to restore it.'
+}
+
+function dismissReview() {
+  if (confirmSend.open) confirmSend.close('changed')
+  document.querySelector('dialog.review[open]')?.close()
 }
 
 function connection(next) {
@@ -51,10 +58,11 @@ function connection(next) {
   if (el('provider').textContent === label && connected === !!next && ready === !!next?.ready) return
   connected = !!next
   ready = !!next?.ready
+  if (!ready && confirmSend.open) confirmSend.close('changed')
   el('provider').textContent = label
   el('connection').textContent = ready ? '' : connected ?
     'No editor found. Open a chat or copy the preview.' :
-    'Open ChatGPT, Claude or Gemini to insert a prompt. You can still copy the preview.'
+    'Open ChatGPT, Gemini or Claude to insert a preview.'
   updateActions()
 }
 
@@ -71,21 +79,24 @@ function needsReview(item = draft) {
   return !el('sendImmediately').checked && !!item?.marks.length
 }
 
+const number = new Intl.NumberFormat()
 let generation=0
 let cached
 async function render() {
   const version=++generation
+  dismissReview()
   status('')
+  const text = el('prompt').value
   const level = el('level').value
   const terms = el('terms').value
   el('policy').textContent = levels[level].help
   el('termCount').textContent = terms.split('\n').filter(t => t.trim()).length || ''
+  el('length').textContent = text ? number.format(text.length) + (text.length === 1 ? ' character' : ' characters') : ''
 
   draft = null
   el('insert').disabled = el('copy').disabled = true
   el('preview').textContent = el('findings').textContent = el('count').textContent = ''
   try {
-    const text = el('prompt').value
     let learned=[]
     el('warning').textContent = ''
     if (level !== 'basic' && text.trim()) {
@@ -114,15 +125,38 @@ async function render() {
   }
   el('count').textContent = !draft.output.trim() ? '' : draft.count ? draft.count + ' masked' :
     draft.marks.length ? 'Nothing masked' : 'No matches'
-  el('findings').textContent = [...counts].map(([label, n]) => label + ' × ' + n).join('  ·  ')
+  el('findings').textContent = [...counts].map(([label, n]) => n > 1 ? label + ' × ' + n : label).join(' · ')
   const blocked = draft.blocked || (auto() && draft.secrets > 0)
   el('warning').textContent = blocked ? 'Remove possible credentials to continue.' :
     draft.secrets ? 'Possible credential redacted. Check the remaining text.' : ''
   updateActions()
 }
 
-function restore() {
-  el('result').textContent = session.restore(el('reply').value)
+let replyVersion = 0
+
+function displayReply(text) {
+  el('result').textContent = text
+  el('copyReply').hidden = !text.trim()
+  el('replyStatus').textContent = ''
+}
+
+// Keep the panel and in-page alias tables separate. A restored value may
+// itself contain bracketed text and should never be interpreted a second time.
+async function restore(inlineKey = target?.inlineKey, version = ++replyVersion) {
+  const text = el('reply').value
+  const aliases = inlineKey ? [...new Set(text.match(/\[Chat [^\[\]\r\n]+\]/gi))] : []
+  if (!aliases.length) {
+    displayReply(session.restore(text))
+    return
+  }
+
+  displayReply('')
+  const restored = await chrome.runtime.sendMessage({
+    to:'inline', action:'restore', key:inlineKey, aliases,
+  }).catch(() => null)
+  if (version !== replyVersion) return
+  const values = new Map(aliases.map((alias, index) => [alias, restored?.values?.[index] ?? alias]))
+  displayReply(text.replace(/\[[^\[\]\r\n]+\]/g, token => values.get(token) ?? session.restore(token)))
 }
 
 el('prompt').oninput = el('terms').oninput = render
@@ -155,20 +189,36 @@ function stop() {
 el('stop').onclick = stop
 el('mode').onchange = () => { stop(); render() }
 el('reply').oninput = () => { stop(); restore() }
+el('copyReply').onclick = async () => {
+  const text = el('result').textContent
+  if (!text.trim()) return
+  const version = replyVersion
+  try {
+    await navigator.clipboard.writeText(text)
+    if (version === replyVersion) el('replyStatus').textContent = 'Restored reply copied.'
+  } catch {
+    if (version !== replyVersion) return
+    el('replyStatus').textContent = 'Select the restored reply and copy it manually.'
+    el('result').focus()
+  }
+}
 
 function switchChat(next) {
-  if (target?.route === next.route) return
+  const previous = target
+  target = next
+  if (previous?.route === next.route) return
   // A first turn often changes /new to a conversation URL without reloading.
-  const created = target && pending && pending.until > Date.now() &&
-    target.route === pending.route && target.tab === next.tab &&
-    next.route.slice(0,36) === target.route.slice(0,36) &&
-    /^\/(new|app)?\/?$/.test(target.path) && /^\/(c|chat|app)\/[^/]+/.test(next.path) &&
+  const created = previous && pending && pending.until > Date.now() &&
+    previous.route === pending.route && previous.tab === next.tab &&
+    next.route.slice(0,36) === previous.route.slice(0,36) &&
+    /^\/(new|app)?\/?$/.test(previous.path) && /^\/(c|chat|app)\/[^/]+/.test(next.path) &&
     !sessions.has(next.route) && next.containsPreview
-  if (target && !created) {
-    sessions.set(target.route, {session, values:fields.map(id => el(id).value)})
-    if (sessions.size > 10) sessions.delete(sessions.keys().next().value)
+  pending = undefined
+  if (previous && !created) {
     const saved = sessions.get(next.route)
     sessions.delete(next.route)
+    sessions.set(previous.route, {session, values:fields.map(id => el(id).value)})
+    if (sessions.size > 10) sessions.delete(sessions.keys().next().value)
     session = saved?.session ?? createSession()
     fields.forEach((id,i) => { el(id).value = saved?.values[i] ?? '' })
     stop()
@@ -176,8 +226,6 @@ function switchChat(next) {
     restore()
     status('Chat changed. Review this session before sending.')
   }
-  pending = undefined
-  target = next
 }
 
 async function refresh() {
@@ -204,7 +252,8 @@ async function refresh() {
     if (response.error) { stop(); status(response.error); return }
     if (response.text && response.text !== el('reply').value) {
       el('reply').value = response.text
-      restore()
+      await restore(response.inlineKey)
+      if (id !== watch?.id || busy || version !== revision) return
       el('live').textContent = 'Live'
     }
   } catch {
@@ -229,22 +278,19 @@ async function request(action, text, expected = target) {
 }
 
 el('read').onclick = async () => {
-  const active = session
+  const version = ++replyVersion
   stop()
   try {
     const response = await request('read')
-    if (session !== active) return
+    if (version !== replyVersion) return
     if (!response.text) throw new Error()
     el('reply').value = response.text
-    restore()
-    if(response.inlineKey && /\[Chat /i.test(response.text)){
-      const local=await chrome.runtime.sendMessage({to:'inline',action:'restore',key:response.inlineKey,text:response.text})
-      if(session!==active||el('reply').value!==response.text)return
-      if(local?.text)el('result').textContent=session.restore(local.text)
-    }
+    await restore(response.inlineKey, version)
+    if (version !== replyVersion) return
     el('result').focus()
     status('Latest reply imported.')
   } catch {
+    if (version !== replyVersion) return
     el('raw').open = true
     el('reply').focus()
     status('No reply found. Paste a reply to restore it.')
@@ -297,8 +343,6 @@ async function transfer(action, current, expected) {
   }
 }
 
-const confirmSend = el('confirmSend')
-let review
 el('copy').onclick = () => transfer('copy', draft, target)
 el('insert').onclick = () => {
   if (!draft || el('insert').disabled) return
@@ -318,6 +362,10 @@ confirmSend.onclose = () => {
   const reviewed = review
   review = undefined
   el('sendPreview').textContent = ''
+  if (confirmSend.returnValue === 'changed') {
+    status('Chat or draft changed. Review it again before sending.')
+    return
+  }
   if (confirmSend.returnValue !== 'send') return
   if (!reviewed || reviewed.draft !== draft || !ready || !auto() ||
       reviewed.target.route !== target?.route || reviewed.target.tab !== target?.tab) {
@@ -360,6 +408,7 @@ el('mask').onclick = () => {
     return
   }
   const terms = el('terms')
+  session.maskSelection(term)
   terms.value = [...new Set([...terms.value.split('\n'), term].filter(Boolean))].join('\n')
   render()
   status('Added to private terms for this chat.')

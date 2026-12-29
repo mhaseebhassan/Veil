@@ -1,3 +1,10 @@
+@font-face {
+  font-family:Geist;
+  src:url(geist.woff2) format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+:root { --font:Geist, "Segoe UI", system-ui, sans-serif }
 /* Light paper, engraved ink and the saturated folds of the veil. */
 :root[data-theme=light] {
   --ink:#211c24; --bg:#f8f5ef; --paper:#fffdf8; --sub:#625b65;
@@ -22,11 +29,12 @@ select:not(#theme) {
   appearance:none;
   -webkit-appearance:none;
   min-height:40px;
-  padding:8px 38px 8px 12px;
+  padding:8px 33px 8px 12px;
   border:1px solid var(--rule);
-  border-radius:8px;
+  border-radius:9px;
   background-color:var(--paper);
-  box-shadow:0 1px 2px #00000018;
+  font-family:var(--font);
+  color:var(--ink);
   line-height:1.25;
   cursor:pointer;
 }
@@ -42,19 +50,19 @@ select:not(#theme) {
   position:absolute;
   top:50%;
   right:14px;
-  width:7px;
-  height:7px;
-  border-right:1.5px solid var(--sub);
-  border-bottom:1.5px solid var(--sub);
-  transform:translateY(-70%) rotate(45deg);
+  box-sizing:border-box;
+  width:8px;
+  height:8px;
+  border-right:1.6px solid var(--sub);
+  border-bottom:1.6px solid var(--sub);
+  transform:translateY(-72%) rotate(45deg);
   pointer-events:none;
 }
 .select-control:focus-within::after { border-color:var(--accent); }
 .settings .select-control { display:block; width:100%; }
 .settings .select-control select { width:100%; }
-select.protection-level { text-overflow:ellipsis; }
 @media(max-width:480px) {
-  select:not(#theme) { min-height:38px; padding-left:10px; }
+  select:not(#theme) { padding-left:10px; }
   .select-control::after { right:13px; }
 }
 select:not(#theme):hover { border-color:var(--accent); }
@@ -64,3 +72,41 @@ select:not(#theme):focus-visible {
   border-color:var(--accent);
 }
 select:not(#theme) option { background:var(--paper); color:var(--ink) }
+
+/* Native keyboard and touch behavior, with a full description in supporting pickers. */
+@supports (appearance:base-select) {
+  @media (pointer:fine) {
+    select:not(#theme), select:not(#theme)::picker(select) { appearance:base-select }
+    select:not(#theme) { align-items:center }
+    select:not(#theme)::picker-icon { display:none }
+    select:not(#theme)::picker(select) {
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--paper);
+      color:var(--ink);
+      padding:5px;
+      margin-block:5px;
+      box-shadow:0 12px 36px #160c241f, 0 3px 8px #160c2410;
+      font:500 14px/1.4 var(--font);
+      max-width:calc(100vw - 14px);
+    }
+    select.protection-level::picker(select) { width:min(288px,calc(100vw - 14px)) }
+    select:not(#theme) option {
+      display:grid;
+      grid-template-columns:1fr 16px;
+      align-items:center;
+      padding:9px 10px;
+      border-radius:7px;
+      white-space:normal;
+    }
+    select:not(#theme) option::checkmark { grid-column:2; grid-row:1; color:var(--accent) }
+    select:not(#theme) option:hover { background:var(--quiet) }
+    select:not(#theme) option:checked { background:var(--wash); color:var(--token) }
+    select.protection-level option::after {
+      content:attr(data-description);
+      grid-column:1 / -1;
+      color:var(--sub);
+      font:400 12px/1.5 var(--font);
+    }
+  }
+}
