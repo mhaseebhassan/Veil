@@ -124,6 +124,7 @@ footer.wrap{margin-top:34px}
   cursor:pointer;
 }
 #workspace #provider { min-width:112px; }
+#workspace #level { width:clamp(118px,36vw,220px); }
 #workspace #open { min-height:40px; border-radius:8px; }
 #workspace #provider:hover,
 #workspace #level:hover { border-color:var(--accent); }

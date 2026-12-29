@@ -18,9 +18,6 @@ textarea { caret-color:var(--accent) }
 #workspace .primary:enabled, #insert:enabled { background:var(--dye); color:var(--button-ink) }
 #workspace .primary:hover:enabled, #insert:hover:enabled { background:var(--press) }
 #preview mark { color:var(--token) }
-#preview mark[role=button] { border-color:var(--accent) }
-#preview mark[role=button]:hover { background:var(--accent); color:var(--paper) }
-
 select:not(#theme) {
   appearance:none;
   -webkit-appearance:none;
@@ -55,6 +52,7 @@ select:not(#theme) {
 .select-control:focus-within::after { border-color:var(--accent); }
 .settings .select-control { display:block; width:100%; }
 .settings .select-control select { width:100%; }
+select.protection-level { text-overflow:ellipsis; }
 @media(max-width:480px) {
   select:not(#theme) { min-height:38px; padding-left:10px; }
   .select-control::after { right:13px; }

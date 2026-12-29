@@ -11,7 +11,10 @@ previews and replies scroll independently. The editor can be resized vertically.
 Clear all opens a confirmation with Cancel focused. Escape keeps your drafts. Confirmation erases all panel sessions and focuses the empty composer.
 When no supported editor is visible, Copy becomes the only transfer action. On supported sites Auto names the recipient on the send button. Switching to an unsupported tab stops live reading.
 Read latest focuses the restored result. If no reply is available, Veil expands the paste field and focuses it for recovery.
-Click or focus a highlighted identity and press Enter to select Person, Company, Place, Address or Private term. Corrections apply to repeated values in the session. Recognized secrets cannot be relabeled.
-Use the theme control in the header to choose System, Light or Dark. Only the appearance setting is stored, independently for the site and extension.
+Activate a highlighted detail to change its category, enter a custom label, or keep it visible.
+Kept details remain underlined so you can mask them again. Edits apply to repeated values in
+the session. Recognized credentials remain redacted and cannot be edited.
+Use the theme control in the header to choose System, Light or Dark. The site and extension
+save their appearance and provider protection choices independently.
 Workflow, protection and provider menus use matching rounded borders and heights. The full field opens the native menu, and a CSS-drawn chevron stays visible under the page content security policy.
 

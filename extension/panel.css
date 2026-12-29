@@ -20,6 +20,9 @@ strong { font-size:21px; line-height:1; letter-spacing:-.8px }
 #clear { margin-left:auto; color:var(--sub); padding-inline:8px }
 main { padding:16px var(--pad) 24px }
 .settings { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.settings label { min-width:0 }
+#sendPreference:not([hidden]) { display:flex; align-items:center; gap:7px; margin:-6px 0 12px; cursor:pointer }
+#sendPreference input { margin:0; accent-color:var(--accent) }
 .settings label, #dictionary label { color:var(--sub); font-size:12px; font-weight:600 }
 select { display:block; margin-top:4px; width:100%; cursor:pointer; background:var(--paper);
   border:1px solid var(--rule); color:var(--ink); border-radius:7px; padding:7px; font:600 14px "Segoe UI",system-ui }
@@ -85,6 +88,11 @@ dialog h2 { font-size:18px }
 dialog .actions { justify-content:flex-end }
 #erase { color:var(--paper); background:var(--danger) }
 #erase:hover { filter:brightness(.9) }
+#confirmSend { overscroll-behavior:contain }
+#sendPreview { max-height:42vh; overflow:auto; overflow-wrap:anywhere; white-space:pre-wrap;
+  padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--quiet); font:inherit }
+#sendConfirm { background:var(--dye); color:var(--button-ink) }
+#sendConfirm:hover { background:var(--press); color:var(--button-ink) }
 #connection:empty { display:none }
 #preview:empty::before, #result:empty::before { content:attr(data-empty) }
 #insert[hidden] + #copy { flex:1 }

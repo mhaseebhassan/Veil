@@ -1,8 +1,70 @@
-#preview mark[role=button] { cursor:pointer; border-bottom:1px dotted currentColor; font-family:inherit; font-size:.95em; font-weight:550; padding:1px 3px; border-radius:3px }
-#preview mark[role=button]:hover { background:var(--accent); color:var(--paper) }
-dialog.review { width:min(330px,90vw); padding:20px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink) }
+#preview mark {
+  border-radius:4px;
+  box-decoration-break:clone;
+}
+#workspace #preview mark button, #preview mark button {
+  display:inline;
+  min-height:0;
+  padding:1px 3px;
+  border:0;
+  border-bottom:1px dotted currentColor;
+  border-radius:4px;
+  background:none;
+  color:inherit;
+  font:inherit;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  vertical-align:baseline;
+  cursor:pointer;
+}
+#workspace #preview mark button:hover, #preview mark button:hover {
+  background:var(--accent);
+  color:var(--paper);
+}
+#preview mark.kept {
+  background:transparent;
+  color:var(--ink);
+}
+dialog.review {
+  width:min(390px,calc(100% - 32px));
+  max-height:calc(100dvh - 32px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper);
+  color:var(--ink);
+}
 dialog.review::backdrop { background:#18132666 }
-.review p { margin:8px 0 14px; color:var(--sub) }
-.review button { display:block; text-align:left; width:100%; padding:9px 12px; background:transparent; color:var(--ink); border:0; border-radius:5px }
-.review button[aria-pressed=true],.review button:hover { background:var(--wash); color:var(--accent) }
-.review button:last-child { margin-top:12px; border-top:1px solid var(--line); color:var(--sub) }
+.review h2 { margin:0; font-size:18px }
+.review p { margin:6px 0 12px; color:var(--sub); font-size:13px }
+.review .review-original {
+  padding:8px 10px;
+  border-radius:6px;
+  background:var(--quiet);
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.review label { display:block; margin-top:12px; font-weight:600 }
+.review small { color:var(--sub); font-size:inherit; font-weight:400 }
+.review .select-control, .review select { width:100%; margin-top:0 }
+.review #replacement-label {
+  width:100%;
+  min-height:40px;
+  padding:8px 12px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--paper);
+  color:var(--ink);
+  font:inherit;
+}
+.review .review-keep { display:flex; align-items:center; gap:8px }
+.review input[type=checkbox] { margin:0; accent-color:var(--accent) }
+.review .review-error { color:var(--danger) }
+.review .review-error:empty { display:none }
+.review-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:14px }
+.review-actions button { padding:8px 12px; border-radius:7px }
+.review-actions .primary { background:var(--dye); color:var(--button-ink) }
+.review-actions .primary:hover { background:var(--press); color:var(--button-ink) }

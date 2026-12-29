@@ -7,8 +7,8 @@ test('balanced detects a full name and compound brand offline', () => {
   const prompt = 'Write a proposal for Muhammad Haseeb at VentureFit for $500.'
   const d = s.preview(prompt, '', 'balanced')
   assert.doesNotMatch(d.output, /Muhammad|Haseeb|VentureFit|500\./)
-  assert.match(d.output, /Person_/)
-  assert.match(d.output, /Company_/)
+  assert.match(d.output, /\[Person A\]/)
+  assert.match(d.output, /\[Company A\]/)
   d.remember()
   assert.equal(s.restore(d.output), prompt)
 })

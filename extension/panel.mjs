@@ -1,15 +1,33 @@
-import {reviewMark} from './review.mjs'
+import {renderPreview} from './review.mjs'
 import {scan} from './engine/client.mjs'
-import {createSession} from './session.mjs'
+import {categoryLabels, createSession} from './session.mjs'
+import {levels, populateLevels, protectionKey, protectionLevel, sendImmediatelyKey} from './protection.mjs'
 
 const el = id => document.getElementById(id)
 const auto = () => el('mode').value === 'auto'
 const status = text => { el('status').textContent = text }
-const policy = {
-  basic: 'Masks contact details, amounts, links and private terms.',
-  balanced: 'Masks contact details, amounts, English names and companies.',
-  strict: 'Also masks places, dates, IDs and capitalized words. Blocks suspected credentials.',
+const preferences = await chrome.storage.local.get(null).catch(() => ({}))
+let settingsProvider
+populateLevels(el('level'))
+el('level').value = protectionLevel(preferences[protectionKey()])
+el('sendImmediately').checked = preferences[sendImmediatelyKey] === true
+
+function savePreference(key, value) {
+  preferences[key] = value
+  chrome.storage.local.set({[key]:value}).catch(() => status('Could not save your preference on this device.'))
 }
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local') return
+  for (const [key, change] of Object.entries(changes)) preferences[key] = change.newValue
+  const level = protectionLevel(preferences[protectionKey(settingsProvider)])
+  if (level !== el('level').value) {
+    el('level').value = level
+    render()
+  }
+  el('sendImmediately').checked = preferences[sendImmediatelyKey] === true
+  updateActions()
+})
 let session = createSession()
 let draft
 let connected = false
@@ -21,7 +39,8 @@ function updateActions() {
   el('insert').disabled = busy || blocked || !ready
   el('copy').disabled = busy || blocked
   el('read').hidden = !connected || !!watch
-  el('verb').textContent = auto() ? 'Send to ' + target?.name : 'Insert preview'
+  el('sendPreference').hidden = !auto()
+  el('verb').textContent = auto() ? (needsReview() ? 'Review for ' : 'Send to ') + target?.name : 'Insert preview'
   el('preview').dataset.empty = ready ? 'Check what the site will receive here.' : 'Your outgoing text will appear here.'
   el('result').dataset.empty = watch ? 'Waiting for the next reply…' :
     connected ? 'Original names and details will reappear here.' : 'Paste a masked reply below to restore it.'
@@ -39,6 +58,19 @@ function connection(next) {
   updateActions()
 }
 
+function selectProvider(name) {
+  if (name === settingsProvider) return false
+  settingsProvider = name
+  const level = protectionLevel(preferences[protectionKey(name)])
+  if (el('level').value === level) return false
+  el('level').value = level
+  return true
+}
+
+function needsReview(item = draft) {
+  return !el('sendImmediately').checked && !!item?.marks.length
+}
+
 let generation=0
 let cached
 async function render() {
@@ -46,7 +78,7 @@ async function render() {
   status('')
   const level = el('level').value
   const terms = el('terms').value
-  el('policy').textContent = policy[level] + (auto() ? ' Send immediately from Veil.' : ' Review and send on the site.')
+  el('policy').textContent = levels[level].help
   el('termCount').textContent = terms.split('\n').filter(t => t.trim()).length || ''
 
   draft = null
@@ -74,22 +106,15 @@ async function render() {
     el('warning').textContent = 'Local scan failed. Reload Veil or choose Basic for rules only.'
     return
   }
-  const names = {ORG:'Company', PERSON:'Person', TERM:'Private term', ID:'ID', IP:'IP', URL:'Link', SECRET:'Redaction'}
   const counts = new Map()
-  let cursor = 0
-  const preview = el('preview')
-  for (const {start, end, kind} of draft.marks) {
-    const mark = document.createElement('mark')
-    mark.textContent = draft.output.slice(start, end)
-    reviewMark(mark,draft,kind,render)
-    preview.append(draft.output.slice(cursor, start), mark)
-    cursor = end
-    counts.set(kind, (counts.get(kind) || 0) + 1)
+  renderPreview(el('preview'), draft, render)
+  for (const {kind, visible} of draft.marks) {
+    const label = visible ? 'Kept visible' : categoryLabels[kind] ?? 'Redaction'
+    counts.set(label, (counts.get(label) || 0) + 1)
   }
-  if (cursor < draft.output.length) preview.append(draft.output.slice(cursor))
-  el('count').textContent = !draft.output.trim() ? '' : draft.count ? draft.count + ' masked' : 'No matches'
-  el('findings').textContent = [...counts].map(([kind, n]) =>
-    (names[kind] || kind[0] + kind.slice(1).toLowerCase()) + ' × ' + n).join('  ·  ')
+  el('count').textContent = !draft.output.trim() ? '' : draft.count ? draft.count + ' masked' :
+    draft.marks.length ? 'Nothing masked' : 'No matches'
+  el('findings').textContent = [...counts].map(([label, n]) => label + ' × ' + n).join('  ·  ')
   const blocked = draft.blocked || (auto() && draft.secrets > 0)
   el('warning').textContent = blocked ? 'Remove possible credentials to continue.' :
     draft.secrets ? 'Possible credential redacted. Check the remaining text.' : ''
@@ -101,7 +126,14 @@ function restore() {
 }
 
 el('prompt').oninput = el('terms').oninput = render
-el('level').onchange = render
+el('level').onchange = () => {
+  savePreference(protectionKey(settingsProvider), el('level').value)
+  render()
+}
+el('sendImmediately').onchange = () => {
+  savePreference(sendImmediatelyKey, el('sendImmediately').checked)
+  updateActions()
+}
 
 const sessions = new Map()
 let target, watch, busy = false, polling = false, revision = 0
@@ -155,8 +187,11 @@ async function refresh() {
   try {
     const next = await activeChat()
     if (busy || version !== revision) return
+    const levelChanged = selectProvider(next.name)
+    const chatChanged = target && target.route !== next.route
     switchChat(next)
     connection(next)
+    if (levelChanged && !chatChanged) render()
     if (!watch) return
     if (Date.now() > watch.until) {
       stop()
@@ -176,16 +211,19 @@ async function refresh() {
     if (busy || version !== revision) return
     if (watch) stop()
     connection()
+    if (selectProvider()) render()
   } finally {
     polling = false
   }
 }
 
-async function request(action, text) {
+async function request(action, text, expected = target) {
   const next = await activeChat()
-  if (!target || target.route !== next.route) {
+  if (!expected || expected.route !== next.route || expected.tab !== next.tab) {
+    selectProvider(next.name)
     switchChat(next)
-    return {error:'Chat connected. Check the preview and try again.'}
+    connection(next)
+    return {error:'Chat changed. Review the preview and try again.'}
   }
   return send(next.tab, {action, route:next.route, text})
 }
@@ -199,7 +237,7 @@ el('read').onclick = async () => {
     if (!response.text) throw new Error()
     el('reply').value = response.text
     restore()
-    if(response.inlineKey && /_[A-Z]{3,}\b/i.test(response.text)){
+    if(response.inlineKey && /\[Chat /i.test(response.text)){
       const local=await chrome.runtime.sendMessage({to:'inline',action:'restore',key:response.inlineKey,text:response.text})
       if(session!==active||el('reply').value!==response.text)return
       if(local?.text)el('result').textContent=session.restore(local.text)
@@ -213,13 +251,12 @@ el('read').onclick = async () => {
   }
 }
 
-for (const action of ['copy', 'insert']) el(action).onclick = async () => {
-  if (busy || !draft || el(action).disabled) return
-  const current = draft
+async function transfer(action, current, expected) {
+  if (busy || current !== draft || el(action).disabled) return
   const submit = auto() && action === 'insert'
   busy = true
   revision++
-  const controls = document.querySelectorAll('button, textarea, select')
+  const controls = document.querySelectorAll('button, textarea, select, #sendImmediately')
   let message
   try {
     status(action === 'copy' ? 'Copying…' : submit ? 'Sending preview…' : 'Inserting preview…')
@@ -229,7 +266,7 @@ for (const action of ['copy', 'insert']) el(action).onclick = async () => {
       message = 'Preview copied. Paste it into your chat.'
     } else {
       stop()
-      const response = await request(submit ? 'submit' : 'insert', current.output)
+      const response = await request(submit ? 'submit' : 'insert', current.output, expected)
       if (!response.ok) {
         if (response.touched) current.remember()
         message = response.error
@@ -258,6 +295,36 @@ for (const action of ['copy', 'insert']) el(action).onclick = async () => {
     status(message)
     if (watch && submit) el('prompt').focus()
   }
+}
+
+const confirmSend = el('confirmSend')
+let review
+el('copy').onclick = () => transfer('copy', draft, target)
+el('insert').onclick = () => {
+  if (!draft || el('insert').disabled) return
+  if (!auto() || !needsReview()) {
+    transfer('insert', draft, target)
+    return
+  }
+  review = {draft, target}
+  confirmSend.returnValue = ''
+  el('sendHint').textContent = 'Veil found ' + draft.marks.length + ' detail' +
+    (draft.marks.length === 1 ? '' : 's') + '. Check the text below before sending.'
+  el('sendPreview').textContent = draft.output
+  el('sendConfirm').textContent = 'Send to ' + target.name
+  confirmSend.showModal()
+}
+confirmSend.onclose = () => {
+  const reviewed = review
+  review = undefined
+  el('sendPreview').textContent = ''
+  if (confirmSend.returnValue !== 'send') return
+  if (!reviewed || reviewed.draft !== draft || !ready || !auto() ||
+      reviewed.target.route !== target?.route || reviewed.target.tab !== target?.tab) {
+    status('The draft or chat changed. Review it again before sending.')
+    return
+  }
+  transfer('insert', reviewed.draft, reviewed.target)
 }
 
 const confirmClear = el('confirmClear')

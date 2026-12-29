@@ -11,7 +11,7 @@ async function processDraft({action,key,text,level}) {
   if(action==='clear'){ sessions.clear(); return {} }
   if(action==='restore')return {text:sessions.get(key)?.vault.restore(text)??text}
   if(action!=='mask')return {error:true}
-  const slot=sessions.get(key)??{vault:createSession()}
+  const slot=sessions.get(key)??{vault:createSession('Chat ')}
   sessions.set(key,slot)
   slot.until=Date.now()+1800000
   if(sessions.size>20)sessions.delete(sessions.keys().next().value)

@@ -9,7 +9,7 @@ test('employment context resolves even a conflicting person prediction',()=>{
     {start:0,end:4,kind:'PERSON'},
     {start:text.indexOf('pixelgrid'),end:text.length,kind:'PERSON'}
   ])
-  assert.match(prompt.output,/^Person_[A-Z]{3,} why do u work at Company_[A-Z]{3,}$/)
+  assert.equal(prompt.output,'[Person A] why do u work at [Company A]')
   prompt.remember()
   assert.equal(s.restore(prompt.output),text)
 })

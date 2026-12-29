@@ -9,6 +9,7 @@ style.textContent=`
   div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
   button,select{border:0;font:600 12px system-ui;padding:7px;border-radius:6px;cursor:pointer;background:#f4e8fc;color:#601590}
   button:hover{background:#e3d9ff}
+  select{max-width:116px;text-overflow:ellipsis}
   button[aria-pressed=true]{background:#7424a6;color:white}
   button:focus-visible{outline:2px solid #5225b2}
   p{margin:4px 6px 6px;max-width:275px}
@@ -36,7 +37,30 @@ const mask=button('Veil · Mask',()=>protect(false))
 mask.title=risk
 const tier=document.createElement('select')
 tier.setAttribute('aria-label','Veil protection')
-for (const value of ['Balanced','Strict','Basic'])tier.add(new Option(value,value.toLowerCase()))
+for (const [value, label] of [
+  ['basic','Basic · Contact details'],
+  ['balanced','Balanced · Names and companies too'],
+  ['strict','Strict · Dates, places and IDs too']
+]) tier.add(new Option(label,value))
+tier.value='balanced'
+const tierKey='veil-level:'+site.name
+let levelEdited=false
+function applyDefault(value){
+  tier.value=['basic','balanced','strict'].includes(value)?value:'balanced'
+}
+chrome.storage.local.get(tierKey).then(saved=>{
+  if(!levelEdited)applyDefault(saved[tierKey])
+}).catch(()=>{})
+chrome.storage.onChanged.addListener((changes,area)=>{
+  if(area==='local'&&changes[tierKey])applyDefault(changes[tierKey].newValue)
+})
+tier.addEventListener('change',event=>{
+  if(!event.isTrusted)return
+  levelEdited=true
+  chrome.storage.local.set({[tierKey]:tier.value}).catch(()=>{
+    info.textContent='Could not save the protection level.'
+  })
+})
 row.append(tier)
 let guarding=false, scanning=false, lastPath=location.pathname, key=crypto.randomUUID()
 const keys=new Map([[lastPath,key]])

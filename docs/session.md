@@ -3,10 +3,14 @@
 Create one session per panel. Preview changes are provisional. Call remember()
 only on the current preview after a successful transfer. Exact values share
 aliases, including across follow-ups. Different capitalization of an original
-gets its own alias. A random session prefix reduces accidental reuse.
+gets its own alias.
 
 Restore each complete reply snapshot in one pass. Unknown or altered tokens
 stay visible. Never treat restored output as trusted HTML. A reply can repeat
 aliases deliberately. Clear the session before switching chats.
 See [workflows](workflows.md) for the panel session cache and first-turn transition.
-Short aliases combine a readable category with a session-specific letter suffix, for example Person_KDT. Stored aliases remain restorable when a label changes. Session suffixes can collide. Always use the original chat session for restoration.
+Aliases combine a category and a letter, such as `[Person A]` or `[Company A]`.
+Native editor aliases begin with `[Chat …]` so the panel can restore replies from
+both workflows. Editing a category or creating a custom label preserves any previously
+shared aliases. Keeping a detail visible applies to matching values in this session.
+Labels may repeat across sessions. Restore replies in the session that shared the prompt.

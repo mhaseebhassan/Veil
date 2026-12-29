@@ -8,6 +8,8 @@ Automatic scans after typing stops. Manual waits for Scan now. Copy preview
 registers the aliases. Copy & open visits the selected provider without putting
 your text in the URL. Paste the reply into the same tab for restoration.
 No Veil account, API key, backend or chat history storage is needed.
+Select a provider to load its locally saved protection level. Change the level to save that choice.
+Select a highlighted detail to relabel it or keep it visible before you copy or open a draft.
 The illustrated hero uses a custom engraved portrait and violet veil. Try an example loads fictional text into the real editor. Geist Latin is bundled from @fontsource-variable/geist 6.0.1 under the SIL Open Font License.
 
 Use Mask prompt for the input and preview comparison. Auto-scan runs locally

@@ -9,7 +9,7 @@ subdirectory. In either case select the folder containing manifest.json.
    Gemini and Claude tabs. Review Chrome's requested site access.
 3. Click the icon. Wait for the provider badge. Use a new, empty text chat
    with no uploads. Type fictional text in Veil and review the preview.
-4. Start with Manual. Switch to Auto only when ready for one-click sending.
+4. Start with Manual. Auto can send from the panel and asks for confirmation when it finds details.
    See [workflow details](workflows.md) for stop controls and session behavior.
 
 For an offline round trip, add Northwind as a private term and type

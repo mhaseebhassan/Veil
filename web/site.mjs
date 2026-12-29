@@ -1,14 +1,21 @@
-import {reviewMark} from './review.mjs'
+import {renderPreview} from './review.mjs'
 import {createSession} from './session.mjs'
 import {scan} from './engine/client.mjs'
+import {levels, populateLevels, protectionKey, protectionLevel} from './protection.mjs'
 const $=id=>document.getElementById(id)
 const providers={ChatGPT:'https://chatgpt.com/',Claude:'https://claude.ai/new',Gemini:'https://gemini.google.com/app'}
-const policy={
-  basic:'Rules mask contact details, links, amounts and private terms.',
-  balanced:'Masks names, companies, addresses and contact details on this device.',
-  strict:'Also masks dates, places, IDs and capitalized words. May hide extra words.'
-}
 let session=createSession(), draft, timer, version=0
+let cached
+
+populateLevels($('level'))
+function loadLevel() {
+  try {
+    $('level').value = protectionLevel(localStorage.getItem(protectionKey($('provider').value)))
+  } catch {
+    $('level').value = 'balanced'
+  }
+}
+loadLevel()
 function restore(){
   $('result').textContent=session.restore($('reply').value)
   $('copyReply').disabled=!$('result').textContent
@@ -22,7 +29,7 @@ function change(force=false){
   $('input').style.flex='0 0 auto'
   $('input').style.height='auto'
   $('input').style.height=Math.min(370,$('input').scrollHeight)+'px'
-  $('hint').textContent=policy[level]
+  $('hint').textContent=levels[level].help
   $('scan').hidden=auto
   $('scan').disabled=!text.trim()
   $('example').hidden=!!text
@@ -36,25 +43,18 @@ function change(force=false){
   $('count').textContent=level==='basic'?'Scanning…':'Scanning locally…'
   timer=setTimeout(async()=>{
     try{
-      const learned=await scan(text,level)
+      const learned = level === 'basic' ? [] : cached?.text === text ? cached.spans : await scan(text,level)
       if(current!==version)return
+      if (level !== 'basic') cached = {text, spans:learned}
       draft=session.preview(text,terms,level,learned)
-      let at=0
-      for(const s of draft.marks){
-        const mark=document.createElement('mark')
-        mark.textContent=draft.output.slice(s.start,s.end)
-        reviewMark(mark,draft,s.kind,()=>change(true))
-        $('preview').append(draft.output.slice(at,s.start),mark)
-        at=s.end
-      }
-      $('preview').append(draft.output.slice(at))
-      $('count').textContent=draft.count?draft.count+' masked':'No matches'
+      renderPreview($('preview'),draft,()=>change(true))
+      $('count').textContent=draft.count?draft.count+' masked':draft.marks.length?'Nothing masked':'No matches'
       if(draft.secrets){
         $('feedback').textContent='Remove possible credentials before sharing.'
         return
       }
-      if(draft.marks.some(s=>draft.canRelabel(draft.output.slice(s.start,s.end)))) {
-        $('feedback').textContent='Click a highlighted label to change it.'
+      if(draft.marks.length) {
+        $('feedback').textContent='Select a highlighted detail to edit it.'
       }
       $('copy').disabled=$('open').disabled=false
     }catch{
@@ -65,7 +65,17 @@ function change(force=false){
     }
   },force?0:200)
 }
-for(const id of ['level','mode','input','terms'])$(id).oninput=()=>change()
+for(const id of ['mode','input','terms'])$(id).oninput=()=>change()
+$('level').onchange=()=>{
+  try {
+    localStorage.setItem(protectionKey($('provider').value), $('level').value)
+  } catch {}
+  change()
+}
+$('provider').onchange=()=>{
+  loadLevel()
+  change()
+}
 $('scan').onclick=()=>change(true)
 $('example').onclick=()=>{
   $('input').value='Write a proposal for Ada Chen at MoonLake. The budget is $12,000. Send it to ada@example.org.'
@@ -86,16 +96,15 @@ $('reply').oninput=restore
 async function transfer(open){
   if(!draft||draft.secrets)return
   const item=draft, key=version, provider=$('provider').value
+  item.remember()
   try{
     await navigator.clipboard.writeText(item.output)
     if(key!==version)return
-    item.remember()
     restore()
     $('feedback').textContent=open?'Preview copied. Paste it into '+provider+' and review before sending.':'Preview copied. Choose Restore reply to put the original details back.'
     if(open)window.open(providers[provider],'_blank','noopener,noreferrer')
   }catch{
-    $('feedback').textContent='Clipboard unavailable. Select the preview and copy manually.'
-    if(key===version)item.remember()
+    if(key===version)$('feedback').textContent='Clipboard unavailable. Select the preview and copy manually.'
   }
 }
 $('copy').onclick=()=>transfer(false)
@@ -114,6 +123,7 @@ $('clear').onclick=()=>{
 $('confirm').onclose=()=>{
   if($('confirm').returnValue!=='clear')return
   session=createSession()
+  cached=undefined
   for(const field of document.querySelectorAll('textarea'))field.value=''
   change()
   restore()
@@ -135,7 +145,7 @@ function view(reply){
   $('protect').hidden=reply
   $('restore').hidden=!reply
   $('termsBox').hidden=reply||$('termsToggle').getAttribute('aria-expanded')!=='true'
-  $('hint').textContent=reply?'Paste a reply from this session. Clearing or reloading removes your saved aliases.':policy[$('level').value]
+  $('hint').textContent=reply?'Paste a reply from this session. Clearing or reloading removes your saved aliases.':levels[$('level').value].help
   $('feedback').textContent=reply?'':draft?.secrets?'Remove possible credentials before sharing.':'Check the preview for missed details before sharing.'
   $(reply?'reply':'input').focus({preventScroll:true})
 }
