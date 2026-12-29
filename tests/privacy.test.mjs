@@ -2,6 +2,26 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createSession} from '../extension/session.mjs'
 
+test('residence corrects an employer tag across turns and restores both aliases', () => {
+  const s=createSession('Chat ')
+  s.preview('i work at brightforge','','balanced').remember()
+  const d=s.preview('i live in brightforge','','balanced',[{start:10,end:21,kind:'ORG'}])
+  assert.equal(d.output,'i live in [Chat Place A]')
+  d.remember()
+  assert.equal(s.restore('[Chat Company A] [Chat Place A]'),'brightforge brightforge')
+})
+
+test('numeric details round trip in all modes', () => {
+  for(const level of ['basic','balanced','strict']){
+    const s=createSession('Chat ')
+    const text='salary 2.5 lakh, 150,000 PKR, 58k, 100000, 42, ٠١٢٣'
+    const draft=s.preview(text,'',level)
+    assert.doesNotMatch(draft.output,/\p{Nd}/u)
+    draft.remember()
+    assert.equal(s.restore(draft.output),text)
+  }
+})
+
 test('balanced detects a full name and compound brand offline', () => {
   const s = createSession()
   const prompt = 'Write a proposal for Muhammad Haseeb at VentureFit for $500.'

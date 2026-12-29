@@ -1,6 +1,6 @@
 export const levels = {
-  basic: {name:'Basic', short:'Contact details, links and amounts', help:'Masks contact details, amounts, links, credentials and private terms.'},
-  balanced: {name:'Balanced', short:'Adds names, companies and addresses', help:'Masks names, companies, addresses, contacts, links and amounts.'},
+  basic: {name:'Basic', short:'Contact details, links and numbers', help:'Masks contact details, numbers, salaries, links, credentials and private terms.'},
+  balanced: {name:'Balanced', short:'Adds names, companies and home locations', help:'Masks names, companies, home locations, contacts, links and numbers.'},
   strict: {name:'Strict', short:'Adds places, dates and IDs', help:'Adds places, dates, IDs and capitalized words. Check for extra matches.'},
 }
 

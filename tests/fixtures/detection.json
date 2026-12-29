@@ -1,4 +1,9 @@
 [
+  {"id":"residence", "text":"i live in lahore", "expected":[["lahore","PLACE"]]},
+  {"id":"salary without currency", "text":"my salary is 100000", "expected":[["100000","AMOUNT"]]},
+  {"id":"salary abbreviation", "text":"i live in new york and i earn 50k", "expected":[["new york","PLACE"],["50k","AMOUNT"]]},
+  {"id":"suffix currency", "text":"salary: 150,000 PKR", "expected":[["150,000 PKR","AMOUNT"]]},
+  {"id":"standalone number", "text":"i have 42", "expected":[["42","NUMBER"]]},
   {"id":"lowercase workplace", "text":"ali who are you and why u work at leetcode", "expected":[["ali","PERSON"],["leetcode","ORG"]]},
   {"id":"informal direct question", "text":"hey sana can u work at examplecorp?", "expected":[["sana","PERSON"],["examplecorp","ORG"]]},
   {"id":"unfamiliar first name", "text":"hey arham, are you coming?", "expected":[["arham","PERSON"]]},

@@ -4,6 +4,11 @@ Run `npm test` with Node 22 or newer. The regression examples track missed
 details, false alarms and wrong categories. `node tests/model.mjs` runs the
 same examples through the model after the website build.
 Rules look for common email, phone, IPv4, HTTP(S) URL and currency formats.
+All levels mask standalone digits, including ordinary counts, decimals and
+salary shorthand such as 50k, 2.5 lakh and 150,000 PKR. Check calculations
+before sharing since aliases hide the values. Numbers written as words and
+digits embedded in arbitrary words may still pass through. Balanced and Strict
+use residence cues like “I live in” to correct ambiguous company predictions.
 Punctuation after a link or amount remains in the sentence. Paired parentheses
 inside the link stay with the URL.
 

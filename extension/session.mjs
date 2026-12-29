@@ -3,7 +3,7 @@ import {detect} from './detect.mjs'
 export const categoryLabels = {
   PERSON:'Person', ORG:'Company', PLACE:'Place', ADDRESS:'Address', NAME:'Name',
   TERM:'Private term', IP:'IP', ID:'ID', URL:'Link', EMAIL:'Email', PHONE:'Phone',
-  AMOUNT:'Amount', DATE:'Date',
+  AMOUNT:'Amount', NUMBER:'Number', DATE:'Date',
 }
 const aliasKey = alias => alias.toUpperCase()
 const identities = new Set(['PERSON', 'ORG', 'PLACE'])
@@ -67,7 +67,7 @@ export function createSession(prefix = '') {
       // A second inline scan can classify the words inside an existing alias.
       // Keep structured matches and credentials, even inside square brackets.
       if (token && start >= token.start && end <= token.end &&
-          (identities.has(kind) || kind === 'NAME' || (prefix && kind === 'TERM') || kind === 'ADDRESS')) continue
+          (identities.has(kind) || kind === 'NAME' || (prefix && (kind === 'TERM' || kind === 'NUMBER')) || kind === 'ADDRESS')) continue
       output += text.slice(cursor, start)
       cursor = end
       const offset = output.length
