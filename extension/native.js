@@ -67,7 +67,7 @@ style.textContent = `
   button:hover:enabled,.level:hover { background:var(--hover) }
   button:focus-visible,.level:focus-within { outline:2px solid var(--accent); outline-offset:-1px }
   .mask { padding-left:5px; font-weight:650 }
-  .mask svg { width:20px; height:20px; border-radius:5px; background:var(--ink); fill:var(--paper) }
+  .mask svg { width:18px; height:18px; fill:currentColor }
   .level { position:relative; gap:10px; border:1px solid var(--border); padding-inline:9px 11px }
   .level::after {
     content:"";
@@ -143,7 +143,7 @@ const mark = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
 mark.setAttribute('aria-hidden','true')
 mark.setAttribute('viewBox','0 0 96 96')
 const path = document.createElementNS(mark.namespaceURI,'path')
-path.setAttribute('d','M10 21h23l9 19H19zm53 0h23l-9 19H54zM22 47h23l3 7 3-7h23L59 78H37z')
+path.setAttribute('d','M3 10H26L49 72L72 10H93L61 86H35Z')
 mark.append(path)
 const maskText = document.createElement('span')
 maskText.textContent = 'Mask'

@@ -1,8 +1,8 @@
 # Veil mark
 
-The [SVG](../extension/veil.svg) uses one horizontal cut through a white V.
-Its two upper bars and joined base are aligned to remain distinct at toolbar
-size. The mark is monochrome. Violet is reserved for interactions and aliases.
+The [SVG](../extension/veil.svg) is a single solid V on a transparent background.
+The site and panel invert the V in dark mode. Chrome toolbar icons use a
+middle gray so the same transparent image works on light and dark surfaces.
 
 Use the SVG for the site and panel. Run `node scripts/icons.mjs` after the
 [browser setup](testing.md) to regenerate the four manifest PNGs.

@@ -2,7 +2,7 @@
 
 # Veil
 
-**0.6.1 · [Open the website](https://veil-by-haseeb.vercel.app/) · [Download Chrome extension](https://veil-by-haseeb.vercel.app/Veil.zip) · [Apache 2.0](LICENSE)**
+**0.6.2 · [Open the website](https://veil-by-haseeb.vercel.app/) · [Download Chrome extension](https://veil-by-haseeb.vercel.app/Veil.zip) · [Apache 2.0](LICENSE)**
 
 Use **Get extension** on the website for installation steps. In the web editor, hover over a replacement to locate the original. Use **Focus mode** for long drafts and Escape to return. Ctrl or Cmd + Enter scans immediately. Use **Paste reply** to read the clipboard on demand and restore the details from this session.
 
