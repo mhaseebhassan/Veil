@@ -27,8 +27,10 @@ the chat page continues to contain only the masked reply. If the frame is
 unavailable, choose **Read latest reply** in the Veil side panel. The local
 offscreen document runs the worker and keeps up to 20 in-memory inline
 sessions for 30 minutes after masking. Reloads or changed URLs can lose
-the mapping. Clear all in the panel also requests deletion of inline sessions
-across tabs. The provider and clipboard are unchanged.
+the mapping. Veil carries it into a new conversation when the first sent
+message appears, even if the URL changes first. Clear all in the panel also
+requests deletion of inline sessions across tabs. The provider and clipboard
+are unchanged.
 
 Run `node tests/native.mjs` with the saved provider fixtures to check manual
 masking, repeated masks after edits, restoration, automatic Enter, credential

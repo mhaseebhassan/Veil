@@ -171,6 +171,7 @@ let reviewed
 let lastPath = location.pathname
 let key = crypto.randomUUID()
 const keys = new Map([[lastPath,key]])
+let pendingConversation
 const inlineChats = new Map()
 let reader
 
@@ -211,7 +212,8 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
     removeReader()
     return
   }
-  if (!reader || message.id !== reader.id || nativeKey() !== reader.chat) return
+  const currentChat = nativeKey()
+  if (!reader || message.id !== reader.id || currentChat !== reader.chat) return
   if (message.action === 'readerText') respond({text:reader.text,key:reader.chat})
   if (message.action === 'readerSize') {
     reader.frame.style.height = Math.max(0,Math.min(340,message.height)) + 'px'
@@ -289,14 +291,30 @@ document.documentElement.append(bar)
 
 function nativeKey() {
   if (lastPath !== location.pathname) {
-    const moved = /^\/(new|app)?\/?$/.test(lastPath) && lastPreview?.path === lastPath &&
-      lastPreview.until > Date.now() && document.body.innerText.includes(lastPreview.text)
-    if (moved) keys.delete(lastPath)
+    pendingConversation = /^\/(new|app)?\/?$/.test(lastPath) &&
+      /^\/(c|chat|app)\/[^/]+\/?$/.test(location.pathname) &&
+      !keys.has(location.pathname) && lastPreview?.path === lastPath &&
+      lastPreview.until > Date.now() && inlineChats.has(key)
+      ? {from:lastPath, key, preview:lastPreview} : undefined
     lastPath = location.pathname
     removeReader()
-    key = keys.get(lastPath) ?? (moved ? key : crypto.randomUUID())
+    key = keys.get(lastPath) ?? crypto.randomUUID()
     keys.set(lastPath,key)
     invalidateDraft()
+  }
+  // The provider can update the URL before it renders the first sent turn.
+  if (pendingConversation) {
+    const {from,key:previous,preview} = pendingConversation
+    const normalize = value => value.replace(/\s+/g,' ').trim()
+    const sent = [...document.querySelectorAll(site.user)].some(node =>
+      normalize(node.innerText) === normalize(preview.text))
+    if (preview.until <= Date.now()) pendingConversation = undefined
+    else if (sent) {
+      keys.delete(from)
+      keys.set(lastPath,previous)
+      key = previous
+      pendingConversation = undefined
+    }
   }
   return key
 }
@@ -353,6 +371,7 @@ async function protect(submitNow) {
     return
   }
   const sessionKey = nativeKey()
+  pendingConversation = undefined
   const expected = route()
   const version = revision
   const level = tier.value

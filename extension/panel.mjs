@@ -157,6 +157,9 @@ async function restore(inlineKey = target?.inlineKey, version = ++replyVersion) 
   if (version !== replyVersion) return
   const values = new Map(aliases.map((alias, index) => [alias, restored?.values?.[index] ?? alias]))
   displayReply(text.replace(/\[[^\[\]\r\n]+\]/g, token => values.get(token) ?? session.restore(token)))
+  if (aliases.some(alias => values.get(alias) === alias)) {
+    el('replyStatus').textContent = 'Some labels could not be restored. Veil needs the original mapping from this chat session.'
+  }
 }
 
 el('prompt').oninput = el('terms').oninput = render

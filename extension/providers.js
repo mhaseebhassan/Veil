@@ -5,6 +5,7 @@ const providers = {
     editor: '[data-composer-markdown][contenteditable="true"],#prompt-textarea[contenteditable="true"]',
     reply: '[data-chatgpt-assistant-response],[data-message-author-role="assistant"]',
     replyBody: '[data-response-body]',
+    user: '[data-message-author-role="user"],[data-chatgpt-user-message]',
     send: 'button[data-composer-primary-action][aria-label="Send"],button[data-testid="send-button"],button#composer-submit-button[aria-label^="Send"]',
   },
   'gemini.google.com': {
@@ -12,6 +13,7 @@ const providers = {
     editor: '[data-test-id="prompt-input"][contenteditable="true"],rich-textarea [contenteditable="true"],.ql-editor[contenteditable="true"]',
     reply: '[data-test-id="model-response"],model-response',
     replyBody: '[data-model-response-turn-id]',
+    user: 'user-query .query-text,user-query [data-test-id="query-text"]',
     send: 'button.send-button,button[aria-label="Send message"]',
   },
   'claude.ai': {
@@ -19,6 +21,7 @@ const providers = {
     editor: '[contenteditable="true"].ProseMirror,[contenteditable="true"][data-testid="chat-input"]',
     reply: '[data-testid="assistant-message"],.font-claude-response',
     replyBody: '[data-reply-words]',
+    user: '[data-testid="user-message"]',
     send: 'button[aria-label="Send message"],button[data-testid="send-button"]',
   },
 }

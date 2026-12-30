@@ -92,7 +92,7 @@ try{
   assert.equal(await chat.evaluate(()=>window.sent.length),2,'Changing chats must cancel even when the user returns.')
 
   for (const host of fixtures.keys()) {
-    await chat.goto('https://' + host + '/test')
+    await chat.goto('https://' + host + (host === 'chatgpt.com' ? '/new' : '/test'))
     await control.waitFor()
     const editor = chat.getByRole('textbox')
     await chat.evaluate(() => {
@@ -108,6 +108,16 @@ try{
     await editor.press('Enter')
     await chat.waitForFunction(() => window.sent.length === 1)
     assert.deepEqual(await chat.evaluate(()=>window.sent),[masked],host + ' must send the reviewed draft once.')
+    if (host === 'chatgpt.com') {
+      await chat.evaluate(()=>history.pushState({},'', '/c/first-chat'))
+      await new Promise(resolve=>setTimeout(resolve,650))
+      await chat.evaluate(()=>{
+        const sent=document.createElement('div')
+        sent.dataset.messageAuthorRole='user'
+        sent.textContent=window.sent[0]
+        document.querySelector('#answer').parentElement.before(sent)
+      })
+    }
     await chat.locator('#answer').evaluate(n=>n.textContent='Hello [Chat Person A]')
     const frame=await chat.waitForEvent('framenavigated',{predicate:f=>f.url().includes('/reply.html#')})
     await frame.waitForFunction(()=>document.querySelector('#answer')?.textContent==='Hello zara akhtar')
@@ -115,6 +125,10 @@ try{
     await frame.waitForFunction(()=>document.querySelector('#answer').textContent.endsWith('!'))
     assert.equal(await chat.locator('#answer').innerText(),'Hello [Chat Person A]!')
     assert.doesNotMatch(await chat.locator('body').innerText(),/zara/)
+    if (host === 'chatgpt.com') {
+      await panel.evaluate(()=>document.querySelector('#read').click())
+      await panel.waitForFunction(()=>document.querySelector('#result').textContent==='Hello zara akhtar!')
+    }
     await editor.fill(masked + '. my name is mina khan')
     await press(32)
     await chat.waitForFunction(() => document.querySelector('[contenteditable]').innerText.includes('[Chat Person B]'))
