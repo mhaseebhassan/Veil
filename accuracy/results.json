@@ -6,12 +6,12 @@
     "basic": {
       "overall": {
         "labels": 1188,
-        "predictions": 1088,
-        "exact": 574,
-        "fullyMasked": 663,
-        "recall": 0.4831649831649832,
-        "precision": 0.5275735294117647,
-        "fullMaskRecall": 0.5580808080808081
+        "predictions": 1069,
+        "exact": 671,
+        "fullyMasked": 701,
+        "recall": 0.5648148148148148,
+        "precision": 0.627689429373246,
+        "fullMaskRecall": 0.5900673400673401
       },
       "byType": {
         "ADDRESS": {
@@ -25,21 +25,21 @@
         },
         "AMOUNT": {
           "labels": 84,
-          "predictions": 74,
-          "exact": 74,
+          "predictions": 77,
+          "exact": 77,
           "fullyMasked": 84,
-          "recall": 0.8809523809523809,
+          "recall": 0.9166666666666666,
           "precision": 1,
           "fullMaskRecall": 1
         },
         "CNIC": {
           "labels": 80,
-          "predictions": 0,
-          "exact": 0,
-          "fullyMasked": 60,
-          "recall": 0,
-          "precision": null,
-          "fullMaskRecall": 0.75
+          "predictions": 77,
+          "exact": 77,
+          "fullyMasked": 80,
+          "recall": 0.9625,
+          "precision": 1,
+          "fullMaskRecall": 1
         },
         "DATE": {
           "labels": 76,
@@ -52,12 +52,12 @@
         },
         "EMAIL": {
           "labels": 84,
-          "predictions": 63,
-          "exact": 63,
-          "fullyMasked": 63,
-          "recall": 0.75,
-          "precision": 1,
-          "fullMaskRecall": 0.75
+          "predictions": 84,
+          "exact": 80,
+          "fullyMasked": 80,
+          "recall": 0.9523809523809523,
+          "precision": 0.9523809523809523,
+          "fullMaskRecall": 0.9523809523809523
         },
         "ID": {
           "labels": 76,
@@ -79,11 +79,11 @@
         },
         "NUMBER": {
           "labels": 72,
-          "predictions": 526,
+          "predictions": 463,
           "exact": 72,
           "fullyMasked": 72,
           "recall": 1,
-          "precision": 0.13688212927756654,
+          "precision": 0.15550755939524838,
           "fullMaskRecall": 1
         },
         "ORG": {
@@ -99,18 +99,18 @@
           "labels": 100,
           "predictions": 0,
           "exact": 0,
-          "fullyMasked": 0,
+          "fullyMasked": 1,
           "recall": 0,
           "precision": null,
-          "fullMaskRecall": 0
+          "fullMaskRecall": 0.01
         },
         "PHONE": {
           "labels": 84,
-          "predictions": 144,
+          "predictions": 87,
           "exact": 84,
           "fullyMasked": 84,
           "recall": 1,
-          "precision": 0.5833333333333334,
+          "precision": 0.9655172413793104,
           "fullMaskRecall": 1
         },
         "PLACE": {
@@ -161,47 +161,47 @@
       },
       "cleanPrompts": 80,
       "cleanWithMasks": 0,
-      "restorePassed": 846,
-      "restoreCases": 846,
+      "restorePassed": 864,
+      "restoreCases": 864,
       "credentialPromptsBlocked": 0
     },
     "balanced": {
       "overall": {
         "labels": 1188,
-        "predictions": 1540,
-        "exact": 785,
-        "fullyMasked": 957,
-        "recall": 0.6607744107744108,
-        "precision": 0.5097402597402597,
-        "fullMaskRecall": 0.8055555555555556
+        "predictions": 1479,
+        "exact": 908,
+        "fullyMasked": 996,
+        "recall": 0.7643097643097643,
+        "precision": 0.6139283299526708,
+        "fullMaskRecall": 0.8383838383838383
       },
       "byType": {
         "ADDRESS": {
           "labels": 80,
-          "predictions": 131,
-          "exact": 59,
-          "fullyMasked": 76,
-          "recall": 0.7375,
-          "precision": 0.45038167938931295,
-          "fullMaskRecall": 0.95
+          "predictions": 126,
+          "exact": 76,
+          "fullyMasked": 80,
+          "recall": 0.95,
+          "precision": 0.6031746031746031,
+          "fullMaskRecall": 1
         },
         "AMOUNT": {
           "labels": 84,
-          "predictions": 68,
-          "exact": 67,
+          "predictions": 65,
+          "exact": 64,
           "fullyMasked": 84,
-          "recall": 0.7976190476190477,
-          "precision": 0.9852941176470589,
+          "recall": 0.7619047619047619,
+          "precision": 0.9846153846153847,
           "fullMaskRecall": 1
         },
         "CNIC": {
           "labels": 80,
-          "predictions": 0,
-          "exact": 0,
-          "fullyMasked": 62,
-          "recall": 0,
-          "precision": null,
-          "fullMaskRecall": 0.775
+          "predictions": 77,
+          "exact": 77,
+          "fullyMasked": 80,
+          "recall": 0.9625,
+          "precision": 1,
+          "fullMaskRecall": 1
         },
         "DATE": {
           "labels": 76,
@@ -214,12 +214,12 @@
         },
         "EMAIL": {
           "labels": 84,
-          "predictions": 63,
-          "exact": 63,
-          "fullyMasked": 63,
-          "recall": 0.75,
-          "precision": 1,
-          "fullMaskRecall": 0.75
+          "predictions": 84,
+          "exact": 80,
+          "fullyMasked": 80,
+          "recall": 0.9523809523809523,
+          "precision": 0.9523809523809523,
+          "fullMaskRecall": 0.9523809523809523
         },
         "ID": {
           "labels": 76,
@@ -241,11 +241,11 @@
         },
         "NUMBER": {
           "labels": 72,
-          "predictions": 410,
+          "predictions": 359,
           "exact": 65,
           "fullyMasked": 72,
           "recall": 0.9027777777777778,
-          "precision": 0.15853658536585366,
+          "precision": 0.181058495821727,
           "fullMaskRecall": 1
         },
         "ORG": {
@@ -259,20 +259,20 @@
         },
         "PERSON": {
           "labels": 100,
-          "predictions": 345,
-          "exact": 84,
+          "predictions": 302,
+          "exact": 99,
           "fullyMasked": 100,
-          "recall": 0.84,
-          "precision": 0.24347826086956523,
+          "recall": 0.99,
+          "precision": 0.32781456953642385,
           "fullMaskRecall": 1
         },
         "PHONE": {
           "labels": 84,
-          "predictions": 134,
+          "predictions": 87,
           "exact": 84,
           "fullyMasked": 84,
           "recall": 1,
-          "precision": 0.6268656716417911,
+          "precision": 0.9655172413793104,
           "fullMaskRecall": 1
         },
         "PLACE": {
@@ -286,11 +286,11 @@
         },
         "SECRET": {
           "labels": 76,
-          "predictions": 86,
+          "predictions": 76,
           "exact": 76,
           "fullyMasked": 76,
           "recall": 1,
-          "precision": 0.8837209302325582,
+          "precision": 1,
           "fullMaskRecall": 1
         },
         "TERM": {
@@ -330,40 +330,40 @@
     "strict": {
       "overall": {
         "labels": 1188,
-        "predictions": 3214,
-        "exact": 910,
-        "fullyMasked": 1069,
-        "recall": 0.765993265993266,
-        "precision": 0.28313627878033604,
-        "fullMaskRecall": 0.8998316498316499
+        "predictions": 1383,
+        "exact": 1033,
+        "fullyMasked": 1107,
+        "recall": 0.8695286195286195,
+        "precision": 0.7469269703543022,
+        "fullMaskRecall": 0.9318181818181818
       },
       "byType": {
         "ADDRESS": {
           "labels": 80,
-          "predictions": 125,
-          "exact": 59,
-          "fullyMasked": 76,
-          "recall": 0.7375,
-          "precision": 0.472,
-          "fullMaskRecall": 0.95
+          "predictions": 120,
+          "exact": 76,
+          "fullyMasked": 80,
+          "recall": 0.95,
+          "precision": 0.6333333333333333,
+          "fullMaskRecall": 1
         },
         "AMOUNT": {
           "labels": 84,
-          "predictions": 68,
-          "exact": 67,
+          "predictions": 65,
+          "exact": 64,
           "fullyMasked": 84,
-          "recall": 0.7976190476190477,
-          "precision": 0.9852941176470589,
+          "recall": 0.7619047619047619,
+          "precision": 0.9846153846153847,
           "fullMaskRecall": 1
         },
         "CNIC": {
           "labels": 80,
-          "predictions": 0,
-          "exact": 0,
-          "fullyMasked": 62,
-          "recall": 0,
-          "precision": null,
-          "fullMaskRecall": 0.775
+          "predictions": 77,
+          "exact": 77,
+          "fullyMasked": 80,
+          "recall": 0.9625,
+          "precision": 1,
+          "fullMaskRecall": 1
         },
         "DATE": {
           "labels": 76,
@@ -376,12 +376,12 @@
         },
         "EMAIL": {
           "labels": 84,
-          "predictions": 63,
-          "exact": 63,
-          "fullyMasked": 63,
-          "recall": 0.75,
-          "precision": 1,
-          "fullMaskRecall": 0.75
+          "predictions": 84,
+          "exact": 80,
+          "fullyMasked": 80,
+          "recall": 0.9523809523809523,
+          "precision": 0.9523809523809523,
+          "fullMaskRecall": 0.9523809523809523
         },
         "ID": {
           "labels": 76,
@@ -403,11 +403,11 @@
         },
         "NUMBER": {
           "labels": 72,
-          "predictions": 154,
+          "predictions": 103,
           "exact": 65,
           "fullyMasked": 72,
           "recall": 0.9027777777777778,
-          "precision": 0.42207792207792205,
+          "precision": 0.6310679611650486,
           "fullMaskRecall": 1
         },
         "ORG": {
@@ -421,38 +421,38 @@
         },
         "PERSON": {
           "labels": 100,
-          "predictions": 342,
-          "exact": 84,
+          "predictions": 299,
+          "exact": 99,
           "fullyMasked": 100,
-          "recall": 0.84,
-          "precision": 0.24561403508771928,
+          "recall": 0.99,
+          "precision": 0.3311036789297659,
           "fullMaskRecall": 1
         },
         "PHONE": {
           "labels": 84,
-          "predictions": 134,
+          "predictions": 87,
           "exact": 84,
           "fullyMasked": 84,
           "recall": 1,
-          "precision": 0.6268656716417911,
+          "precision": 0.9655172413793104,
           "fullMaskRecall": 1
         },
         "PLACE": {
           "labels": 76,
           "predictions": 57,
           "exact": 57,
-          "fullyMasked": 76,
+          "fullyMasked": 75,
           "recall": 0.75,
           "precision": 1,
-          "fullMaskRecall": 1
+          "fullMaskRecall": 0.9868421052631579
         },
         "SECRET": {
           "labels": 76,
-          "predictions": 86,
+          "predictions": 76,
           "exact": 76,
           "fullyMasked": 76,
           "recall": 1,
-          "precision": 0.8837209302325582,
+          "precision": 1,
           "fullMaskRecall": 1
         },
         "TERM": {
@@ -475,19 +475,19 @@
         },
         "NAME": {
           "labels": 0,
-          "predictions": 1770,
+          "predictions": 0,
           "exact": 0,
           "fullyMasked": 0,
           "recall": null,
-          "precision": 0,
+          "precision": null,
           "fullMaskRecall": null
         }
       },
       "cleanPrompts": 80,
-      "cleanWithMasks": 80,
-      "restorePassed": 1199,
-      "restoreCases": 1199,
-      "credentialPromptsBlocked": 86
+      "cleanWithMasks": 16,
+      "restorePassed": 1110,
+      "restoreCases": 1110,
+      "credentialPromptsBlocked": 76
     }
   }
 }

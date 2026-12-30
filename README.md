@@ -2,7 +2,7 @@
 
 # Veil
 
-**0.7.1 · [Open the website](https://veil-by-haseeb.vercel.app/) · [Download Chrome extension](https://veil-by-haseeb.vercel.app/Veil.zip) · [Apache 2.0](LICENSE)**
+**0.7.2 · [Open the website](https://veil-by-haseeb.vercel.app/) · [Download Chrome extension](https://veil-by-haseeb.vercel.app/Veil.zip) · [Apache 2.0](LICENSE)**
 
 Use **Get extension** on the website for installation steps. In the web editor, hover over a replacement to locate the original. Use **Focus mode** for long drafts and Escape to return. Ctrl or Cmd + Enter scans immediately. Use **Paste reply** to read the clipboard on demand and restore the details from this session.
 
@@ -43,9 +43,9 @@ Veil follows your device theme until you click the sun or moon in the header. Th
 
 | Level | What Veil looks for |
 | --- | --- |
-| Basic | Private terms, common credentials, emails, phones, IPv4 addresses, URLs, salaries and standalone numbers |
-| Balanced (default) | Basic plus local BERT and English rules for names, companies, addresses and residence cues |
-| Strict | Balanced plus locations, numeric dates, IDs and capitalized words. More false positives are likely. |
+| Basic | Private terms, common credentials, emails, phones, CNICs, IPv4 addresses, URLs, salaries and standalone numbers |
+| Balanced (default) | Basic plus local BERT and rules for names, companies, addresses and residence cues, including some Roman Urdu name cues |
+| Strict | Balanced plus extra place, date and ID rules |
 
 Recognized credentials are redacted. Auto and Strict block transfer until
 they are removed. Masking numbers can affect calculations. Check the preview.
@@ -84,11 +84,10 @@ The baseline includes Pakistani names, Roman Urdu, phone formats, PKR amounts,
 CNICs and prompts with no private values. It runs Basic, Balanced and Strict
 locally using the bundled model where applicable.
 
-Full-value masking recall was **55.8% in Basic, 80.6% in Balanced and 90.0% in
-Strict** on this corpus. Strict also masked text in all 80 clean prompts.
-These figures describe the synthetic set. Check every preview before sending.
-See [ACCURACY.md](ACCURACY.md) for per-type precision and recall, restoration
-results and links to the labeled prompts and individual misses.
+See [ACCURACY.md](ACCURACY.md) for before-and-after scores, including Balanced
+full-value recall, false positives, per-type precision and recall, restoration
+results, and the full list of misses. These figures describe a reused synthetic
+test set with some shared sentence patterns. Check every preview before sending.
 
 ## Suggested next features
 

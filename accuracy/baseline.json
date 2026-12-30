@@ -1,0 +1,493 @@
+{
+  "synthetic": true,
+  "templates": 300,
+  "prompts": 1200,
+  "modes": {
+    "basic": {
+      "overall": {
+        "labels": 1188,
+        "predictions": 1088,
+        "exact": 574,
+        "fullyMasked": 663,
+        "recall": 0.4831649831649832,
+        "precision": 0.5275735294117647,
+        "fullMaskRecall": 0.5580808080808081
+      },
+      "byType": {
+        "ADDRESS": {
+          "labels": 80,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 0,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0
+        },
+        "AMOUNT": {
+          "labels": 84,
+          "predictions": 74,
+          "exact": 74,
+          "fullyMasked": 84,
+          "recall": 0.8809523809523809,
+          "precision": 1,
+          "fullMaskRecall": 1
+        },
+        "CNIC": {
+          "labels": 80,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 60,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0.75
+        },
+        "DATE": {
+          "labels": 76,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 0,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0
+        },
+        "EMAIL": {
+          "labels": 84,
+          "predictions": 63,
+          "exact": 63,
+          "fullyMasked": 63,
+          "recall": 0.75,
+          "precision": 1,
+          "fullMaskRecall": 0.75
+        },
+        "ID": {
+          "labels": 76,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 19,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0.25
+        },
+        "IP": {
+          "labels": 76,
+          "predictions": 57,
+          "exact": 57,
+          "fullyMasked": 57,
+          "recall": 0.75,
+          "precision": 1,
+          "fullMaskRecall": 0.75
+        },
+        "NUMBER": {
+          "labels": 72,
+          "predictions": 526,
+          "exact": 72,
+          "fullyMasked": 72,
+          "recall": 1,
+          "precision": 0.13688212927756654,
+          "fullMaskRecall": 1
+        },
+        "ORG": {
+          "labels": 76,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 0,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0
+        },
+        "PERSON": {
+          "labels": 100,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 0,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0
+        },
+        "PHONE": {
+          "labels": 84,
+          "predictions": 144,
+          "exact": 84,
+          "fullyMasked": 84,
+          "recall": 1,
+          "precision": 0.5833333333333334,
+          "fullMaskRecall": 1
+        },
+        "PLACE": {
+          "labels": 76,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 0,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0
+        },
+        "SECRET": {
+          "labels": 76,
+          "predictions": 76,
+          "exact": 76,
+          "fullyMasked": 76,
+          "recall": 1,
+          "precision": 1,
+          "fullMaskRecall": 1
+        },
+        "TERM": {
+          "labels": 72,
+          "predictions": 72,
+          "exact": 72,
+          "fullyMasked": 72,
+          "recall": 1,
+          "precision": 1,
+          "fullMaskRecall": 1
+        },
+        "URL": {
+          "labels": 76,
+          "predictions": 76,
+          "exact": 76,
+          "fullyMasked": 76,
+          "recall": 1,
+          "precision": 1,
+          "fullMaskRecall": 1
+        },
+        "NAME": {
+          "labels": 0,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 0,
+          "recall": null,
+          "precision": null,
+          "fullMaskRecall": null
+        }
+      },
+      "cleanPrompts": 80,
+      "cleanWithMasks": 0,
+      "restorePassed": 846,
+      "restoreCases": 846,
+      "credentialPromptsBlocked": 0
+    },
+    "balanced": {
+      "overall": {
+        "labels": 1188,
+        "predictions": 1540,
+        "exact": 785,
+        "fullyMasked": 957,
+        "recall": 0.6607744107744108,
+        "precision": 0.5097402597402597,
+        "fullMaskRecall": 0.8055555555555556
+      },
+      "byType": {
+        "ADDRESS": {
+          "labels": 80,
+          "predictions": 131,
+          "exact": 59,
+          "fullyMasked": 76,
+          "recall": 0.7375,
+          "precision": 0.45038167938931295,
+          "fullMaskRecall": 0.95
+        },
+        "AMOUNT": {
+          "labels": 84,
+          "predictions": 68,
+          "exact": 67,
+          "fullyMasked": 84,
+          "recall": 0.7976190476190477,
+          "precision": 0.9852941176470589,
+          "fullMaskRecall": 1
+        },
+        "CNIC": {
+          "labels": 80,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 62,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0.775
+        },
+        "DATE": {
+          "labels": 76,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 1,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0.013157894736842105
+        },
+        "EMAIL": {
+          "labels": 84,
+          "predictions": 63,
+          "exact": 63,
+          "fullyMasked": 63,
+          "recall": 0.75,
+          "precision": 1,
+          "fullMaskRecall": 0.75
+        },
+        "ID": {
+          "labels": 76,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 19,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0.25
+        },
+        "IP": {
+          "labels": 76,
+          "predictions": 57,
+          "exact": 57,
+          "fullyMasked": 57,
+          "recall": 0.75,
+          "precision": 1,
+          "fullMaskRecall": 0.75
+        },
+        "NUMBER": {
+          "labels": 72,
+          "predictions": 410,
+          "exact": 65,
+          "fullyMasked": 72,
+          "recall": 0.9027777777777778,
+          "precision": 0.15853658536585366,
+          "fullMaskRecall": 1
+        },
+        "ORG": {
+          "labels": 76,
+          "predictions": 65,
+          "exact": 52,
+          "fullyMasked": 57,
+          "recall": 0.6842105263157895,
+          "precision": 0.8,
+          "fullMaskRecall": 0.75
+        },
+        "PERSON": {
+          "labels": 100,
+          "predictions": 345,
+          "exact": 84,
+          "fullyMasked": 100,
+          "recall": 0.84,
+          "precision": 0.24347826086956523,
+          "fullMaskRecall": 1
+        },
+        "PHONE": {
+          "labels": 84,
+          "predictions": 134,
+          "exact": 84,
+          "fullyMasked": 84,
+          "recall": 1,
+          "precision": 0.6268656716417911,
+          "fullMaskRecall": 1
+        },
+        "PLACE": {
+          "labels": 76,
+          "predictions": 40,
+          "exact": 40,
+          "fullyMasked": 58,
+          "recall": 0.5263157894736842,
+          "precision": 1,
+          "fullMaskRecall": 0.7631578947368421
+        },
+        "SECRET": {
+          "labels": 76,
+          "predictions": 86,
+          "exact": 76,
+          "fullyMasked": 76,
+          "recall": 1,
+          "precision": 0.8837209302325582,
+          "fullMaskRecall": 1
+        },
+        "TERM": {
+          "labels": 72,
+          "predictions": 65,
+          "exact": 64,
+          "fullyMasked": 72,
+          "recall": 0.8888888888888888,
+          "precision": 0.9846153846153847,
+          "fullMaskRecall": 1
+        },
+        "URL": {
+          "labels": 76,
+          "predictions": 76,
+          "exact": 74,
+          "fullyMasked": 76,
+          "recall": 0.9736842105263158,
+          "precision": 0.9736842105263158,
+          "fullMaskRecall": 1
+        },
+        "NAME": {
+          "labels": 0,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 0,
+          "recall": null,
+          "precision": null,
+          "fullMaskRecall": null
+        }
+      },
+      "cleanPrompts": 80,
+      "cleanWithMasks": 16,
+      "restorePassed": 1098,
+      "restoreCases": 1098,
+      "credentialPromptsBlocked": 0
+    },
+    "strict": {
+      "overall": {
+        "labels": 1188,
+        "predictions": 3214,
+        "exact": 910,
+        "fullyMasked": 1069,
+        "recall": 0.765993265993266,
+        "precision": 0.28313627878033604,
+        "fullMaskRecall": 0.8998316498316499
+      },
+      "byType": {
+        "ADDRESS": {
+          "labels": 80,
+          "predictions": 125,
+          "exact": 59,
+          "fullyMasked": 76,
+          "recall": 0.7375,
+          "precision": 0.472,
+          "fullMaskRecall": 0.95
+        },
+        "AMOUNT": {
+          "labels": 84,
+          "predictions": 68,
+          "exact": 67,
+          "fullyMasked": 84,
+          "recall": 0.7976190476190477,
+          "precision": 0.9852941176470589,
+          "fullMaskRecall": 1
+        },
+        "CNIC": {
+          "labels": 80,
+          "predictions": 0,
+          "exact": 0,
+          "fullyMasked": 62,
+          "recall": 0,
+          "precision": null,
+          "fullMaskRecall": 0.775
+        },
+        "DATE": {
+          "labels": 76,
+          "predictions": 56,
+          "exact": 55,
+          "fullyMasked": 57,
+          "recall": 0.7236842105263158,
+          "precision": 0.9821428571428571,
+          "fullMaskRecall": 0.75
+        },
+        "EMAIL": {
+          "labels": 84,
+          "predictions": 63,
+          "exact": 63,
+          "fullyMasked": 63,
+          "recall": 0.75,
+          "precision": 1,
+          "fullMaskRecall": 0.75
+        },
+        "ID": {
+          "labels": 76,
+          "predictions": 97,
+          "exact": 53,
+          "fullyMasked": 57,
+          "recall": 0.6973684210526315,
+          "precision": 0.5463917525773195,
+          "fullMaskRecall": 0.75
+        },
+        "IP": {
+          "labels": 76,
+          "predictions": 57,
+          "exact": 57,
+          "fullyMasked": 57,
+          "recall": 0.75,
+          "precision": 1,
+          "fullMaskRecall": 0.75
+        },
+        "NUMBER": {
+          "labels": 72,
+          "predictions": 154,
+          "exact": 65,
+          "fullyMasked": 72,
+          "recall": 0.9027777777777778,
+          "precision": 0.42207792207792205,
+          "fullMaskRecall": 1
+        },
+        "ORG": {
+          "labels": 76,
+          "predictions": 64,
+          "exact": 52,
+          "fullyMasked": 57,
+          "recall": 0.6842105263157895,
+          "precision": 0.8125,
+          "fullMaskRecall": 0.75
+        },
+        "PERSON": {
+          "labels": 100,
+          "predictions": 342,
+          "exact": 84,
+          "fullyMasked": 100,
+          "recall": 0.84,
+          "precision": 0.24561403508771928,
+          "fullMaskRecall": 1
+        },
+        "PHONE": {
+          "labels": 84,
+          "predictions": 134,
+          "exact": 84,
+          "fullyMasked": 84,
+          "recall": 1,
+          "precision": 0.6268656716417911,
+          "fullMaskRecall": 1
+        },
+        "PLACE": {
+          "labels": 76,
+          "predictions": 57,
+          "exact": 57,
+          "fullyMasked": 76,
+          "recall": 0.75,
+          "precision": 1,
+          "fullMaskRecall": 1
+        },
+        "SECRET": {
+          "labels": 76,
+          "predictions": 86,
+          "exact": 76,
+          "fullyMasked": 76,
+          "recall": 1,
+          "precision": 0.8837209302325582,
+          "fullMaskRecall": 1
+        },
+        "TERM": {
+          "labels": 72,
+          "predictions": 65,
+          "exact": 64,
+          "fullyMasked": 72,
+          "recall": 0.8888888888888888,
+          "precision": 0.9846153846153847,
+          "fullMaskRecall": 1
+        },
+        "URL": {
+          "labels": 76,
+          "predictions": 76,
+          "exact": 74,
+          "fullyMasked": 76,
+          "recall": 0.9736842105263158,
+          "precision": 0.9736842105263158,
+          "fullMaskRecall": 1
+        },
+        "NAME": {
+          "labels": 0,
+          "predictions": 1770,
+          "exact": 0,
+          "fullyMasked": 0,
+          "recall": null,
+          "precision": 0,
+          "fullMaskRecall": null
+        }
+      },
+      "cleanPrompts": 80,
+      "cleanWithMasks": 80,
+      "restorePassed": 1199,
+      "restoreCases": 1199,
+      "credentialPromptsBlocked": 86
+    }
+  }
+}
