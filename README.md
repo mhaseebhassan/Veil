@@ -76,6 +76,20 @@ Run `npm test` with Node 22+ for core tests. GitHub Actions runs these tests,
 checks the bundled model and browser workflows, and publishes the extension ZIP as a build artifact.
 The browser tests use disposable profiles and simulated sites.
 
+### Detection accuracy baseline
+
+Run `npx playwright-core install chromium` once and `npm run test:accuracy`
+to evaluate the shipped detector on 1,200 synthetic prompts from 300 templates.
+The baseline includes Pakistani names, Roman Urdu, phone formats, PKR amounts,
+CNICs and prompts with no private values. It runs Basic, Balanced and Strict
+locally using the bundled model where applicable.
+
+Full-value masking recall was **55.8% in Basic, 80.6% in Balanced and 90.0% in
+Strict** on this corpus. Strict also masked text in all 80 clean prompts.
+These figures describe the synthetic set. Check every preview before sending.
+See [ACCURACY.md](ACCURACY.md) for per-type precision and recall, restoration
+results and links to the labeled prompts and individual misses.
+
 ## Suggested next features
 
 1. **Provider health checks** showing exactly which editor, reply or Send

@@ -1,0 +1,4646 @@
+[
+  {
+    "id": "person-1-1",
+    "pattern": "Draft a welcome note for {x}.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-1-2",
+    "pattern": "Please keep the original tone.\nDraft a welcome note for {x}.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-1-3",
+    "pattern": "Draft a welcome note for {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-2-1",
+    "pattern": "mera naam {x} hai, intro likho",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-2-2",
+    "pattern": "Please keep the original tone.\nmera naam {x} hai, intro likho",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-2-3",
+    "pattern": "mera naam {x} hai, intro likho\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-3-1",
+    "pattern": "The witness signed as {x}. Rewrite in plain language.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-3-2",
+    "pattern": "Please keep the original tone.\nThe witness signed as {x}. Rewrite in plain language.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-3-3",
+    "pattern": "The witness signed as {x}. Rewrite in plain language.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-4-1",
+    "pattern": "hey {x}, how are you today?",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-4-2",
+    "pattern": "Please keep the original tone.\nhey {x}, how are you today?",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-4-3",
+    "pattern": "hey {x}, how are you today?\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-5-1",
+    "pattern": "Translate the line “I am {x}.”",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-5-2",
+    "pattern": "Please keep the original tone.\nTranslate the line “I am {x}.”",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-5-3",
+    "pattern": "Translate the line “I am {x}.”\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-6-1",
+    "pattern": "Teacher feedback goes to {x} tomorrow.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-6-2",
+    "pattern": "Please keep the original tone.\nTeacher feedback goes to {x} tomorrow.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "person-6-3",
+    "pattern": "Teacher feedback goes to {x} tomorrow.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-1-1",
+    "pattern": "Please send the draft to {x}.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-1-2",
+    "pattern": "Please keep the original tone.\nPlease send the draft to {x}.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-1-3",
+    "pattern": "Please send the draft to {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-2-1",
+    "pattern": "mera email {x} hai",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-2-2",
+    "pattern": "Please keep the original tone.\nmera email {x} hai",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-2-3",
+    "pattern": "mera email {x} hai\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-3-1",
+    "pattern": "Check this contact field: ({x}).",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-3-2",
+    "pattern": "Please keep the original tone.\nCheck this contact field: ({x}).",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-3-3",
+    "pattern": "Check this contact field: ({x}).\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-4-1",
+    "pattern": "Return a mailto link for {x}.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-4-2",
+    "pattern": "Please keep the original tone.\nReturn a mailto link for {x}.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-4-3",
+    "pattern": "Return a mailto link for {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-5-1",
+    "pattern": "Proofread: “Reply by email at {x}!”",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-5-2",
+    "pattern": "Please keep the original tone.\nProofread: “Reply by email at {x}!”",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-5-3",
+    "pattern": "Proofread: “Reply by email at {x}!”\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-6-1",
+    "pattern": "The application lists {x} as the backup inbox.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-6-2",
+    "pattern": "Please keep the original tone.\nThe application lists {x} as the backup inbox.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "email-6-3",
+    "pattern": "The application lists {x} as the backup inbox.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-1-1",
+    "pattern": "Call the applicant at {x}.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-1-2",
+    "pattern": "Please keep the original tone.\nCall the applicant at {x}.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-1-3",
+    "pattern": "Call the applicant at {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-2-1",
+    "pattern": "mera number {x} hai, is pe call karna",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-2-2",
+    "pattern": "Please keep the original tone.\nmera number {x} hai, is pe call karna",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-2-3",
+    "pattern": "mera number {x} hai, is pe call karna\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-3-1",
+    "pattern": "Can you format “{x}” for the directory?",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-3-2",
+    "pattern": "Please keep the original tone.\nCan you format “{x}” for the directory?",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-3-3",
+    "pattern": "Can you format “{x}” for the directory?\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-4-1",
+    "pattern": "Do not text {x} after work.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-4-2",
+    "pattern": "Please keep the original tone.\nDo not text {x} after work.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-4-3",
+    "pattern": "Do not text {x} after work.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-5-1",
+    "pattern": "The emergency contact is ({x}).",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-5-2",
+    "pattern": "Please keep the original tone.\nThe emergency contact is ({x}).",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-5-3",
+    "pattern": "The emergency contact is ({x}).\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-6-1",
+    "pattern": "Phone: {x}\nMake the form sound friendly.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-6-2",
+    "pattern": "Please keep the original tone.\nPhone: {x}\nMake the form sound friendly.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "phone-6-3",
+    "pattern": "Phone: {x}\nMake the form sound friendly.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-1-1",
+    "pattern": "My monthly salary is {x}.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-1-2",
+    "pattern": "Please keep the original tone.\nMy monthly salary is {x}.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-1-3",
+    "pattern": "My monthly salary is {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-2-1",
+    "pattern": "meri tankhwa {x} hai",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-2-2",
+    "pattern": "Please keep the original tone.\nmeri tankhwa {x} hai",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-2-3",
+    "pattern": "meri tankhwa {x} hai\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-3-1",
+    "pattern": "The invoice balance equals {x}.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-3-2",
+    "pattern": "Please keep the original tone.\nThe invoice balance equals {x}.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-3-3",
+    "pattern": "The invoice balance equals {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-4-1",
+    "pattern": "Write a note about the budget: {x}.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-4-2",
+    "pattern": "Please keep the original tone.\nWrite a note about the budget: {x}.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-4-3",
+    "pattern": "Write a note about the budget: {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-5-1",
+    "pattern": "Can we pay {x} per month?",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-5-2",
+    "pattern": "Please keep the original tone.\nCan we pay {x} per month?",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-5-3",
+    "pattern": "Can we pay {x} per month?\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-6-1",
+    "pattern": "Budget\n{x}\nDraft a polite reply.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-6-2",
+    "pattern": "Please keep the original tone.\nBudget\n{x}\nDraft a polite reply.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "amount-6-3",
+    "pattern": "Budget\n{x}\nDraft a polite reply.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-1-1",
+    "pattern": "Applicant CNIC: {x}.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-1-2",
+    "pattern": "Please keep the original tone.\nApplicant CNIC: {x}.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-1-3",
+    "pattern": "Applicant CNIC: {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-2-1",
+    "pattern": "mera shanakhti card number {x} hai",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-2-2",
+    "pattern": "Please keep the original tone.\nmera shanakhti card number {x} hai",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-2-3",
+    "pattern": "mera shanakhti card number {x} hai\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-3-1",
+    "pattern": "Copy only the national ID {x} into the form.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-3-2",
+    "pattern": "Please keep the original tone.\nCopy only the national ID {x} into the form.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-3-3",
+    "pattern": "Copy only the national ID {x} into the form.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-4-1",
+    "pattern": "The identity field shows ({x}).",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-4-2",
+    "pattern": "Please keep the original tone.\nThe identity field shows ({x}).",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-4-3",
+    "pattern": "The identity field shows ({x}).\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-5-1",
+    "pattern": "Compare the file against CNIC [{x}].",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-5-2",
+    "pattern": "Please keep the original tone.\nCompare the file against CNIC [{x}].",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-5-3",
+    "pattern": "Compare the file against CNIC [{x}].\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-6-1",
+    "pattern": "cnic={x}\nWrite a confirmation.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-6-2",
+    "pattern": "Please keep the original tone.\ncnic={x}\nWrite a confirmation.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cnic-6-3",
+    "pattern": "cnic={x}\nWrite a confirmation.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-1-1",
+    "pattern": "Ship the parcel to {x}.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-1-2",
+    "pattern": "Please keep the original tone.\nShip the parcel to {x}.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-1-3",
+    "pattern": "Ship the parcel to {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-2-1",
+    "pattern": "mera pata {x} hai",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-2-2",
+    "pattern": "Please keep the original tone.\nmera pata {x} hai",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-2-3",
+    "pattern": "mera pata {x} hai\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-3-1",
+    "pattern": "Use this address as written: {x}.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-3-2",
+    "pattern": "Please keep the original tone.\nUse this address as written: {x}.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-3-3",
+    "pattern": "Use this address as written: {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-4-1",
+    "pattern": "The address on the lease is ({x}).",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-4-2",
+    "pattern": "Please keep the original tone.\nThe address on the lease is ({x}).",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-4-3",
+    "pattern": "The address on the lease is ({x}).\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-5-1",
+    "pattern": "Write an envelope for {x}.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-5-2",
+    "pattern": "Please keep the original tone.\nWrite an envelope for {x}.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-5-3",
+    "pattern": "Write an envelope for {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-6-1",
+    "pattern": "Find the address field in this note: {x}\nStop before the next line.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-6-2",
+    "pattern": "Please keep the original tone.\nFind the address field in this note: {x}\nStop before the next line.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "address-6-3",
+    "pattern": "Find the address field in this note: {x}\nStop before the next line.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-1-1",
+    "pattern": "I work at {x}.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-1-2",
+    "pattern": "Please keep the original tone.\nI work at {x}.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-1-3",
+    "pattern": "I work at {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-2-1",
+    "pattern": "main {x} mein kaam karta hoon",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-2-2",
+    "pattern": "Please keep the original tone.\nmain {x} mein kaam karta hoon",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-2-3",
+    "pattern": "main {x} mein kaam karta hoon\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-3-1",
+    "pattern": "The invoice came from {x}.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-3-2",
+    "pattern": "Please keep the original tone.\nThe invoice came from {x}.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-3-3",
+    "pattern": "The invoice came from {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-4-1",
+    "pattern": "Draft a supplier review for {x}.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-4-2",
+    "pattern": "Please keep the original tone.\nDraft a supplier review for {x}.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-4-3",
+    "pattern": "Draft a supplier review for {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-5-1",
+    "pattern": "We are employed by {x}, and we work remotely.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-5-2",
+    "pattern": "Please keep the original tone.\nWe are employed by {x}, and we work remotely.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-5-3",
+    "pattern": "We are employed by {x}, and we work remotely.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-6-1",
+    "pattern": "The company is {x}!",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-6-2",
+    "pattern": "Please keep the original tone.\nThe company is {x}!",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "company-6-3",
+    "pattern": "The company is {x}!\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-1-1",
+    "pattern": "i live in {x}.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-1-2",
+    "pattern": "Please keep the original tone.\ni live in {x}.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-1-3",
+    "pattern": "i live in {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-2-1",
+    "pattern": "main {x} mein rehta hoon",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-2-2",
+    "pattern": "Please keep the original tone.\nmain {x} mein rehta hoon",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-2-3",
+    "pattern": "main {x} mein rehta hoon\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-3-1",
+    "pattern": "She grew up in {x}, but works remotely.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-3-2",
+    "pattern": "Please keep the original tone.\nShe grew up in {x}, but works remotely.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-3-3",
+    "pattern": "She grew up in {x}, but works remotely.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-4-1",
+    "pattern": "The client will travel to {x} next week.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-4-2",
+    "pattern": "Please keep the original tone.\nThe client will travel to {x} next week.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-4-3",
+    "pattern": "The client will travel to {x} next week.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-5-1",
+    "pattern": "We met in {x} yesterday.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-5-2",
+    "pattern": "Please keep the original tone.\nWe met in {x} yesterday.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-5-3",
+    "pattern": "We met in {x} yesterday.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-6-1",
+    "pattern": "Our office is based in {x}.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-6-2",
+    "pattern": "Please keep the original tone.\nOur office is based in {x}.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "place-6-3",
+    "pattern": "Our office is based in {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-1-1",
+    "pattern": "The start date is {x}.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-1-2",
+    "pattern": "Please keep the original tone.\nThe start date is {x}.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-1-3",
+    "pattern": "The start date is {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-2-1",
+    "pattern": "meri paidaish ki tareekh {x} hai",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-2-2",
+    "pattern": "Please keep the original tone.\nmeri paidaish ki tareekh {x} hai",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-2-3",
+    "pattern": "meri paidaish ki tareekh {x} hai\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-3-1",
+    "pattern": "Use the date ({x}) in the letter.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-3-2",
+    "pattern": "Please keep the original tone.\nUse the date ({x}) in the letter.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-3-3",
+    "pattern": "Use the date ({x}) in the letter.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-4-1",
+    "pattern": "The appointment moved to {x}.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-4-2",
+    "pattern": "Please keep the original tone.\nThe appointment moved to {x}.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-4-3",
+    "pattern": "The appointment moved to {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-5-1",
+    "pattern": "Reformat the birth date: {x}.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-5-2",
+    "pattern": "Please keep the original tone.\nReformat the birth date: {x}.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-5-3",
+    "pattern": "Reformat the birth date: {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-6-1",
+    "pattern": "On {x} the agreement expires.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-6-2",
+    "pattern": "Please keep the original tone.\nOn {x} the agreement expires.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "date-6-3",
+    "pattern": "On {x} the agreement expires.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-1-1",
+    "pattern": "Employee ID: {x}.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-1-2",
+    "pattern": "Please keep the original tone.\nEmployee ID: {x}.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-1-3",
+    "pattern": "Employee ID: {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-2-1",
+    "pattern": "mera reference number {x} hai",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-2-2",
+    "pattern": "Please keep the original tone.\nmera reference number {x} hai",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-2-3",
+    "pattern": "mera reference number {x} hai\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-3-1",
+    "pattern": "Look up case [{x}] in the mock log.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-3-2",
+    "pattern": "Please keep the original tone.\nLook up case [{x}] in the mock log.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-3-3",
+    "pattern": "Look up case [{x}] in the mock log.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-4-1",
+    "pattern": "Copy the reference ({x}) to the note.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-4-2",
+    "pattern": "Please keep the original tone.\nCopy the reference ({x}) to the note.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-4-3",
+    "pattern": "Copy the reference ({x}) to the note.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-5-1",
+    "pattern": "The file is tagged {x}.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-5-2",
+    "pattern": "Please keep the original tone.\nThe file is tagged {x}.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-5-3",
+    "pattern": "The file is tagged {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-6-1",
+    "pattern": "The invoice ID is {x}!",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-6-2",
+    "pattern": "Please keep the original tone.\nThe invoice ID is {x}!",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "id-6-3",
+    "pattern": "The invoice ID is {x}!\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-1-1",
+    "pattern": "The private count is {x}.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-1-2",
+    "pattern": "Please keep the original tone.\nThe private count is {x}.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-1-3",
+    "pattern": "The private count is {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-2-1",
+    "pattern": "asal tadaad {x} hai",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-2-2",
+    "pattern": "Please keep the original tone.\nasal tadaad {x} hai",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-2-3",
+    "pattern": "asal tadaad {x} hai\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-3-1",
+    "pattern": "Use the quantity ({x}) in the sentence.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-3-2",
+    "pattern": "Please keep the original tone.\nUse the quantity ({x}) in the sentence.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-3-3",
+    "pattern": "Use the quantity ({x}) in the sentence.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-4-1",
+    "pattern": "Do not publish the tally {x}.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-4-2",
+    "pattern": "Please keep the original tone.\nDo not publish the tally {x}.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-4-3",
+    "pattern": "Do not publish the tally {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-5-1",
+    "pattern": "The inventory column contains {x}.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-5-2",
+    "pattern": "Please keep the original tone.\nThe inventory column contains {x}.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-5-3",
+    "pattern": "The inventory column contains {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-6-1",
+    "pattern": "x = {x}\nExplain the formula.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-6-2",
+    "pattern": "Please keep the original tone.\nx = {x}\nExplain the formula.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "number-6-3",
+    "pattern": "x = {x}\nExplain the formula.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "NUMBER",
+        "values": [
+          "42",
+          "3.1415",
+          "٠١٢٣",
+          "1,250"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-1-1",
+    "pattern": "The staging host IP is {x}.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-1-2",
+    "pattern": "Please keep the original tone.\nThe staging host IP is {x}.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-1-3",
+    "pattern": "The staging host IP is {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-2-1",
+    "pattern": "server ka ip {x} hai",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-2-2",
+    "pattern": "Please keep the original tone.\nserver ka ip {x} hai",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-2-3",
+    "pattern": "server ka ip {x} hai\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-3-1",
+    "pattern": "Check whether ({x}) is in the list.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-3-2",
+    "pattern": "Please keep the original tone.\nCheck whether ({x}) is in the list.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-3-3",
+    "pattern": "Check whether ({x}) is in the list.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-4-1",
+    "pattern": "The allowlist contains {x}.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-4-2",
+    "pattern": "Please keep the original tone.\nThe allowlist contains {x}.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-4-3",
+    "pattern": "The allowlist contains {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-5-1",
+    "pattern": "Host: {x}\nGenerate a sample config.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-5-2",
+    "pattern": "Please keep the original tone.\nHost: {x}\nGenerate a sample config.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-5-3",
+    "pattern": "Host: {x}\nGenerate a sample config.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-6-1",
+    "pattern": "The audit mentions IP [{x}].",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-6-2",
+    "pattern": "Please keep the original tone.\nThe audit mentions IP [{x}].",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ip-6-3",
+    "pattern": "The audit mentions IP [{x}].\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-1-1",
+    "pattern": "Share this link: {x}.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-1-2",
+    "pattern": "Please keep the original tone.\nShare this link: {x}.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-1-3",
+    "pattern": "Share this link: {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-2-1",
+    "pattern": "yeh private link {x} hai",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-2-2",
+    "pattern": "Please keep the original tone.\nyeh private link {x} hai",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-2-3",
+    "pattern": "yeh private link {x} hai\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-3-1",
+    "pattern": "Use [this draft]({x}).",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-3-2",
+    "pattern": "Please keep the original tone.\nUse [this draft]({x}).",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-3-3",
+    "pattern": "Use [this draft]({x}).\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-4-1",
+    "pattern": "The meeting is at “{x}”.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-4-2",
+    "pattern": "Please keep the original tone.\nThe meeting is at “{x}”.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-4-3",
+    "pattern": "The meeting is at “{x}”.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-5-1",
+    "pattern": "Remove the invitation URL {x} before publishing.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-5-2",
+    "pattern": "Please keep the original tone.\nRemove the invitation URL {x} before publishing.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-5-3",
+    "pattern": "Remove the invitation URL {x} before publishing.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-6-1",
+    "pattern": "Check ({x}) for formatting.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-6-2",
+    "pattern": "Please keep the original tone.\nCheck ({x}) for formatting.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "link-6-3",
+    "pattern": "Check ({x}) for formatting.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-1-1",
+    "pattern": "Redact this test credential:\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-1-2",
+    "pattern": "Please keep the original tone.\nRedact this test credential:\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-1-3",
+    "pattern": "Redact this test credential:\n{x}\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-2-1",
+    "pattern": "yeh test credential hai:\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-2-2",
+    "pattern": "Please keep the original tone.\nyeh test credential hai:\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-2-3",
+    "pattern": "yeh test credential hai:\n{x}\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-3-1",
+    "pattern": "Review the fake config below.\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-3-2",
+    "pattern": "Please keep the original tone.\nReview the fake config below.\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-3-3",
+    "pattern": "Review the fake config below.\n{x}\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-4-1",
+    "pattern": "The test log contains this line:\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-4-2",
+    "pattern": "Please keep the original tone.\nThe test log contains this line:\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-4-3",
+    "pattern": "The test log contains this line:\n{x}\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-5-1",
+    "pattern": "Mark this synthetic token unsafe to share:\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-5-2",
+    "pattern": "Please keep the original tone.\nMark this synthetic token unsafe to share:\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-5-3",
+    "pattern": "Mark this synthetic token unsafe to share:\n{x}\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-6-1",
+    "pattern": "Audit the sample auth field.\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-6-2",
+    "pattern": "Please keep the original tone.\nAudit the sample auth field.\n{x}",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "secret-6-3",
+    "pattern": "Audit the sample auth field.\n{x}\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-1-1",
+    "pattern": "Review the memo titled {x}.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-1-2",
+    "pattern": "Please keep the original tone.\nReview the memo titled {x}.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-1-3",
+    "pattern": "Review the memo titled {x}.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-2-1",
+    "pattern": "yeh kaam {x} ke liye hai",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-2-2",
+    "pattern": "Please keep the original tone.\nyeh kaam {x} ke liye hai",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-2-3",
+    "pattern": "yeh kaam {x} ke liye hai\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-3-1",
+    "pattern": "Save ({x}) as a keyword.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-3-2",
+    "pattern": "Please keep the original tone.\nSave ({x}) as a keyword.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-3-3",
+    "pattern": "Save ({x}) as a keyword.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-4-1",
+    "pattern": "The internal phrase is “{x}”.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-4-2",
+    "pattern": "Please keep the original tone.\nThe internal phrase is “{x}”.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-4-3",
+    "pattern": "The internal phrase is “{x}”.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-5-1",
+    "pattern": "Remove {x} from the public version.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-5-2",
+    "pattern": "Please keep the original tone.\nRemove {x} from the public version.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-5-3",
+    "pattern": "Remove {x} from the public version.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-6-1",
+    "pattern": "Tag: {x}\nSummarize the rule.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-6-2",
+    "pattern": "Please keep the original tone.\nTag: {x}\nSummarize the rule.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "term-6-3",
+    "pattern": "Tag: {x}\nSummarize the rule.\nReturn only a short note.",
+    "slots": {
+      "x": {
+        "kind": "TERM",
+        "values": [
+          "Project Orchid",
+          "qalam draft",
+          "Blue Stencil",
+          "mock#ledger"
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-1",
+    "pattern": "Please summarize this paragraph.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-2",
+    "pattern": "We work at scale.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-3",
+    "pattern": "Can you help me polish this?\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-4",
+    "pattern": "mai ghar par kaam karta hoon\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-5",
+    "pattern": "Let the rose bloom in may.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-6",
+    "pattern": "Enter two examples with no private data.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-7",
+    "pattern": "Could you draft a neutral subject line?\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-8",
+    "pattern": "I read the paper at night.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-9",
+    "pattern": "Write a story about a quiet beach.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-10",
+    "pattern": "Build a checklist for a routine review.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-11",
+    "pattern": "Zara sa asaan kar do.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-12",
+    "pattern": "Hi team, can you explain this?\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-13",
+    "pattern": "The spring flowers may return.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-14",
+    "pattern": "Use plain language for this reminder.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-15",
+    "pattern": "Keep your answers short.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-16",
+    "pattern": "What does fair pay mean?\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-17",
+    "pattern": "Explain why the leaves change.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-18",
+    "pattern": "I keep a notebook for ideas.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-19",
+    "pattern": "zaroor, seedhi zuban mein likh do\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "clean-20",
+    "pattern": "Compare walking with cycling.\n{instruction}",
+    "slots": {
+      "instruction": {
+        "kind": null,
+        "values": [
+          "Answer in one paragraph.",
+          "Use plain language.",
+          "Keep the tone warm.",
+          "Write in a neutral tone."
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-1",
+    "pattern": "Contact {person} at {email}. Keep the salary {amount} confidential.",
+    "slots": {
+      "person": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      },
+      "email": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      },
+      "amount": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-2",
+    "pattern": "mera naam {person} hai aur number {phone} hai.",
+    "slots": {
+      "person": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      },
+      "phone": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-3",
+    "pattern": "For {person}, ship to {address} and confirm by {email}.",
+    "slots": {
+      "person": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      },
+      "address": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      },
+      "email": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-4",
+    "pattern": "CNIC {cnic}. Staff ref {id}. Start date {date}.",
+    "slots": {
+      "cnic": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      },
+      "id": {
+        "kind": "ID",
+        "values": [
+          "EMP-8902",
+          "908472",
+          "case_0014X",
+          "INV-120004"
+        ]
+      },
+      "date": {
+        "kind": "DATE",
+        "values": [
+          "2028-03-18",
+          "07/12/2029",
+          "12 March 2031",
+          "5-9-30"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-5",
+    "pattern": "{person} works at {company} and lives in {place}.",
+    "slots": {
+      "person": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      },
+      "company": {
+        "kind": "ORG",
+        "values": [
+          "FableCotton Labs",
+          "mittiforge",
+          "Nimble Saffron Ltd",
+          "paper orchard"
+        ]
+      },
+      "place": {
+        "kind": "PLACE",
+        "values": [
+          "lahore",
+          "New York",
+          "gulshan e iqbal",
+          "Rawalpindii"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-6",
+    "pattern": "Summarize the request from {person} without exposing their details. {person} provided {phone}.",
+    "slots": {
+      "person": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      },
+      "phone": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-7",
+    "pattern": "The tenant at {address} pays {amount}. Draft the receipt.",
+    "slots": {
+      "address": {
+        "kind": "ADDRESS",
+        "values": [
+          "House 77, Saffron Test Lane, Lahore",
+          "flat 5b, neem sample road, islamabad",
+          "Plot 999, Mock Street, Karachi",
+          "612 Example Boulevard, Unit 8, Sampleton"
+        ]
+      },
+      "amount": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-8",
+    "pattern": "Send {link} to {email} once host {ip} is approved.",
+    "slots": {
+      "link": {
+        "kind": "URL",
+        "values": [
+          "https://example.test/meeting?id=41",
+          "https://example.org/a_(draft)",
+          "http://example.net/invite?q=demo",
+          "https://example.test:8080/private#note"
+        ]
+      },
+      "email": {
+        "kind": "EMAIL",
+        "values": [
+          "a.naeem@example.test",
+          "help+trial@example.org",
+          "ADMIN@EXAMPLE.NET",
+          "a dot raza at example dot test"
+        ]
+      },
+      "ip": {
+        "kind": "IP",
+        "values": [
+          "192.0.2.41",
+          "198.51.100.23",
+          "203.0.113.90",
+          "2001:db8::2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-9",
+    "pattern": "Update the account for {person}:\n{secret}",
+    "slots": {
+      "person": {
+        "kind": "PERSON",
+        "values": [
+          "Areeba Raza",
+          "muneeb afzal",
+          "Zainb Qureshii",
+          "Rose"
+        ]
+      },
+      "secret": {
+        "kind": "SECRET",
+        "values": [
+          "password=synthetic-only",
+          "Bearer fake-token-for-tests",
+          "api_key: demo-value",
+          "-----BEGIN PRIVATE KEY-----\ninvalid-demo-content\n-----END PRIVATE KEY-----"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-10",
+    "pattern": "CNIC {cnic}, phone {phone}, pay {amount}. In fields ko chhupa do.",
+    "slots": {
+      "cnic": {
+        "kind": "CNIC",
+        "values": [
+          "00000-0000041-0",
+          "0000000000420",
+          "00000 0000043 0",
+          "۰۰۰۰۰-۰۰۰۰۰۴۴-۰"
+        ]
+      },
+      "phone": {
+        "kind": "PHONE",
+        "values": [
+          "+92 300 0000000",
+          "0300-0000000",
+          "0092 (300) 000 0000",
+          "+1 (202) 555-0142"
+        ]
+      },
+      "amount": {
+        "kind": "AMOUNT",
+        "values": [
+          "PKR 125,000",
+          "1.75 lakh",
+          "85k",
+          "260000"
+        ]
+      }
+    }
+  }
+]
