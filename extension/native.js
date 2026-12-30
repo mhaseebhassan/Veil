@@ -501,10 +501,8 @@ function position() {
   const width = bar.offsetWidth
   const height = bar.offsetHeight
   let bottom = anchor.bottom
-  if (anchor.top <= height + 2 * gap) {
-    const send = only(site.send)?.getBoundingClientRect()
-    if (send && send.top <= bottom + 72) bottom = Math.max(bottom, send.bottom)
-  }
+  const send = only(site.send)?.getBoundingClientRect()
+  if (send && send.top <= bottom+72) bottom = Math.max(bottom,send.bottom)
   let above = anchor.top > height + 2 * gap || anchor.top > innerHeight - bottom
   let y = above ? anchor.top - height - gap : bottom + gap
   const answerRect = reader?.host.getBoundingClientRect()

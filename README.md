@@ -2,7 +2,7 @@
 
 # Veil
 
-**0.8.0 · [Open the website](https://veil-by-haseeb.vercel.app/) · [Download Chrome extension](https://veil-by-haseeb.vercel.app/Veil.zip) · [Apache 2.0](LICENSE)**
+**0.8.1 · [Open the website](https://veil-by-haseeb.vercel.app/) · [Download Chrome extension](https://veil-by-haseeb.vercel.app/Veil.zip) · [Apache 2.0](LICENSE)**
 
 Open **Review** beside the AI composer to select the details Veil should
 mask. **Mask selected** updates the draft and **Undo masking** brings it back.
