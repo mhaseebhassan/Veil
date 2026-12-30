@@ -3,7 +3,7 @@ import {detect} from './detect.mjs'
 export const categoryLabels = {
   PERSON:'Person', ORG:'Company', PLACE:'Place', ADDRESS:'Address', NAME:'Name',
   TERM:'Private term', IP:'IP', ID:'ID', URL:'Link', EMAIL:'Email', PHONE:'Phone',
-  AMOUNT:'Amount', NUMBER:'Number', DATE:'Date',
+  AMOUNT:'Amount', NUMBER:'Number', DATE:'Date', CNIC:'CNIC',
 }
 const aliasKey = alias => alias.toUpperCase()
 const identities = new Set(['PERSON', 'ORG', 'PLACE'])

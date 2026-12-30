@@ -1,7 +1,13 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
-import {examples, scoreDetection} from './score-detection.mjs'
+import {examples as ruleExamples, scoreDetection} from './score-detection.mjs'
+
+const examples = [...ruleExamples, {
+  id:'coordinated person names',
+  text:'Ask Bilal and Sana to send Hamza the report',
+  expected:[['Bilal','PERSON'],['Sana','PERSON'],['Hamza','PERSON']],
+}]
 
 const browser = await chromium.launch({channel:'chromium', headless:true})
 try {

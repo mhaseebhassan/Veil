@@ -1,4 +1,6 @@
 [
+  {"id":"database password", "text":"DB_PASSWORD=synthetic-only", "expected":[["DB_PASSWORD=synthetic-only","SECRET"]]},
+  {"id":"local identity card", "text":"Applicant CNIC: 00000-0000041-0", "expected":[["00000-0000041-0","CNIC"]]},
   {"id":"residence", "text":"i live in lahore", "expected":[["lahore","PLACE"]]},
   {"id":"salary without currency", "text":"my salary is 100000", "expected":[["100000","AMOUNT"]]},
   {"id":"salary abbreviation", "text":"i live in new york and i earn 50k", "expected":[["new york","PLACE"],["50k","AMOUNT"]]},

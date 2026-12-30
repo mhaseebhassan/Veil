@@ -2,7 +2,7 @@
 
 Basic masks structured data and private terms. Balanced also applies local
 English person and organization recognition and brand patterns. Strict adds
-places, capitalized words, numeric dates and long IDs. Expect overmasking
+places, numeric dates and long IDs. Expect overmasking
 in Strict. It also blocks transfer of recognized secrets until removed.
 
 All levels redact known credential patterns. Auto mode refuses credential

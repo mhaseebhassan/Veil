@@ -25,7 +25,6 @@ export function entities(text, level, add) {
   for (const [kind, pattern] of [
     ['DATE', /\b\d{1,4}[-/]\d{1,2}[-/]\d{1,4}\b/g],
     ['ID', /\b(?:[A-Z]{2,}-)?\d{4,}\b/g],
-    ['NAME', /\b[A-Z][a-z]{2,}\b/g],
   ]) {
     for (const m of text.matchAll(pattern)) add(m.index, m[0], kind)
   }
