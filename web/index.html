@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="theme.css">
-<title>Veil — Private prompt editor for ChatGPT, Gemini and Claude</title>
+<title>Veil | Private prompt editor for ChatGPT, Gemini and Claude</title>
 <link rel="icon" href="veil.svg">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="review.css">
@@ -30,14 +30,18 @@
 <main id="main" class="wrap">
   <section class="hero">
     <div class="intro">
-      <h1>Keep private details<br>out of AI chats.</h1>
-      <p>Veil replaces names, emails and other details with aliases. Paste the reply back to restore the originals.</p>
+      <h1>Mask private details before you ask AI.</h1>
+      <p>Replace names, emails and other details with temporary labels. Restore the originals when you get a reply.</p>
       <div class="localNote"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg> Runs in your browser <span>·</span> No login required</div>
     </div>
     <div class="engraving">
       <div class="halo" aria-hidden="true"></div>
       <img src="veil-portrait.png" width="1880" height="840" fetchpriority="high" alt="Engraved marble portrait with a violet veil flowing across its eyes">
     </div>
+  </section>
+  <section class="prompt-example" aria-label="Example of masking a prompt">
+    <div><strong>Before masking</strong><p>Send Ada Chen the invoice for $500.</p></div>
+    <div><strong>Masked prompt</strong><p>Send <mark>[Person A]</mark> the invoice for <mark>[Amount A]</mark>.</p></div>
   </section>
   <div id="workspace" role="region" aria-label="Prompt editor">
     <div class="workbar">
@@ -93,6 +97,32 @@
       </section>
     </div>
     <div class="notes"><p id="hint"></p><p id="feedback" role="status"></p><p id="replyHint" hidden>Use a reply from this session. Closing the tab clears your aliases.</p></div>
+  </div>
+  <div class="site-guide">
+    <section aria-labelledby="steps-title">
+      <h2 id="steps-title">How it works</h2>
+      <ol class="guide-steps">
+        <li><strong>Mask</strong><p>Paste your prompt into Veil and check what the preview hides.</p></li>
+        <li><strong>Send</strong><p>Copy the masked prompt into ChatGPT, Gemini or Claude.</p></li>
+        <li><strong>Restore</strong><p>Paste the answer into Restore reply in the same Veil session.</p></li>
+      </ol>
+      <p>Prefer to work inside the chat? Install the Veil extension for Chrome. <a href="https://github.com/mhaseebhassan/Veil/blob/main/docs/install.md">See the installation steps</a>.</p>
+    </section>
+    <section aria-labelledby="audience-title">
+      <h2 id="audience-title">Who it’s for</h2>
+      <p>Anyone who needs help from AI with text that contains someone else’s details.</p>
+      <dl class="guide-audience">
+        <div><dt>HR staff</dt><dd>Draft an interview invitation without sharing the candidate’s email.</dd></div>
+        <div><dt>Lawyers</dt><dd>Summarize a clause after masking client names.</dd></div>
+        <div><dt>Accountants</dt><dd>Draft a payment reminder after masking invoice amounts.</dd></div>
+        <div><dt>Teachers</dt><dd>Reword feedback before adding student names back.</dd></div>
+        <div><dt>Freelancers</dt><dd>Revise a proposal with client details masked.</dd></div>
+      </dl>
+    </section>
+    <aside class="guide-limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">Limits</h2>
+      <p>Detection can miss private details. Check the preview before sending, and mask anything Veil missed. Restoration needs the original session and the labels the AI returns.</p>
+    </aside>
   </div>
 </main>
 <footer class="wrap">
