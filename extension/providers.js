@@ -4,7 +4,7 @@ const providers = {
     name: 'ChatGPT',
     editor: '[data-composer-markdown][contenteditable="true"],#prompt-textarea[contenteditable="true"]',
     reply: '[data-chatgpt-assistant-response],[data-message-author-role="assistant"]',
-    replyBody: '[data-response-body]',
+    replyBody: '[data-response-body],.markdown',
     user: '[data-message-author-role="user"],[data-chatgpt-user-message]',
     send: 'button[data-composer-primary-action][aria-label="Send"],button[data-testid="send-button"],button#composer-submit-button[aria-label^="Send"]',
   },
@@ -12,7 +12,7 @@ const providers = {
     name: 'Gemini',
     editor: '[data-test-id="prompt-input"][contenteditable="true"],rich-textarea [contenteditable="true"],.ql-editor[contenteditable="true"]',
     reply: '[data-test-id="model-response"],model-response',
-    replyBody: '[data-model-response-turn-id]',
+    replyBody: '[data-model-response-turn-id],message-content',
     user: 'user-query .query-text,user-query [data-test-id="query-text"]',
     send: 'button.send-button,button[aria-label="Send message"]',
   },
@@ -20,7 +20,7 @@ const providers = {
     name: 'Claude',
     editor: '[contenteditable="true"].ProseMirror,[contenteditable="true"][data-testid="chat-input"]',
     reply: '[data-testid="assistant-message"],.font-claude-response',
-    replyBody: '[data-reply-words]',
+    replyBody: '[data-reply-words],.font-claude-response',
     user: '[data-testid="user-message"]',
     send: 'button[aria-label="Send message"],button[data-testid="send-button"]',
   },
@@ -40,10 +40,12 @@ const latestReply = () => {
   const matches = visible(site.reply)
   const replies = matches.filter(node => !matches.includes(node.parentElement?.closest(site.reply)))
   const latest = replies.at(-1)
-  const bodies = latest ? visible(site.replyBody, latest) : []
-  const text = bodies.length ? bodies.map(node => node.innerText).filter(Boolean).join('\n\n') :
+  const bodies = latest ? [...latest.querySelectorAll(site.replyBody)].filter(node =>
+    node.hasAttribute('data-veil-masked-reply') || node.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})) : []
+  const topBodies = bodies.filter(node=>!bodies.includes(node.parentElement?.closest(site.replyBody)))
+  const text = topBodies.length ? topBodies.map(node => node.innerText).filter(Boolean).join('\n\n') :
     latest?.innerText || ''
-  return {text, count:replies.length, latest}
+  return {text, count:replies.length, latest, body:topBodies.length===1?topBodies[0]:null}
 }
 const snapshot = () => {
   const {text,count} = latestReply()

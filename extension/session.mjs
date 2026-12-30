@@ -10,6 +10,17 @@ const identities = new Set(['PERSON', 'ORG', 'PLACE'])
 const bracketed = /\[[^\[\]\r\n]+\]/g
 const generated = new RegExp('^\\[(?:Chat )?(?:' + Object.values(categoryLabels).join('|') + ') [A-Z]{1,3}\\]$')
 
+export function applySelection(text, output, marks, selectedOffsets) {
+  let result = ''
+  let cursor = 0
+  for (const mark of marks) {
+    if (!selectedOffsets.has(mark.start)) continue
+    result += text.slice(cursor,mark.sourceStart) + output.slice(mark.start,mark.end)
+    cursor = mark.sourceEnd
+  }
+  return result + text.slice(cursor)
+}
+
 function letters(index) {
   let tag = ''
   do {
@@ -140,13 +151,18 @@ export function createSession(prefix = '') {
         }
         edits.set(entry.value, {kind, alias, visible})
       },
-      remember() {
+      remember(selectedOffsets) {
+        const selected = selectedOffsets && new Set(marks
+          .filter(mark => selectedOffsets.has(mark.start))
+          .map(mark => editable.get(mark.start)?.value))
         for (const [value, entry] of pending) {
+          if (selected && !selected.has(value)) continue
           aliases.set(value, entry)
           originals.set(aliasKey(entry.alias), value)
           if (identities.has(entry.kind)) learnedTerms.add(value)
         }
-        for (const [token] of output.matchAll(bracketed)) {
+        const shared = selected ? applySelection(text, output, marks, selectedOffsets) : output
+        for (const [token] of shared.matchAll(bracketed)) {
           const key = aliasKey(token)
           if (!originals.has(key) && token.length <= 42) literals.add(key)
         }

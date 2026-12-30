@@ -14,7 +14,8 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
   if (sender.id!==chrome.runtime.id || message.to!=='inline') return
   const panel=sender.url===chrome.runtime.getURL('panel.html')
   const provider=sender.frameId===0 && /^https:\/\/(chatgpt\.com|gemini\.google\.com|claude\.ai)\//.test(sender.url||'')
-  if (message.action==='mask' ? !provider : !panel) return
+  const draftAction=['mask','inspect','applyReview'].includes(message.action)
+  if (draftAction ? !provider : !panel) return
   inline(message).then(async result=>{
     if(message.action==='clear'){
       const tabs=await chrome.tabs.query({})
@@ -30,7 +31,7 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
 chrome.runtime.onMessage.addListener((msg,sender,respond)=>{
   if(msg.to!=='reader'||sender.id!==chrome.runtime.id||!sender.tab||!sender.frameId||
      sender.url!==chrome.runtime.getURL('reply.html')+'#'+msg.id)return
-  const request = {id:msg.id,action:msg.height===undefined?'readerText':'readerSize',height:msg.height}
+  const request = {id:msg.id,action:msg.height===undefined?'readerText':'readerSize',height:msg.height,showMasked:msg.showMasked===true}
   chrome.tabs.sendMessage(sender.tab.id,request,{frameId:0}).then(async data=>{
     if(!data?.key || request.action!=='readerText')return respond(null)
     const result=await inline({action:'restore',key:data.key,text:data.text})

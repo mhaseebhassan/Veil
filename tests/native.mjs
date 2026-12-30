@@ -40,6 +40,21 @@ try{
   })
   const field=chat.locator('#prompt-textarea')
   const control=chat.locator('[data-veil-control]')
+  const devtools = await context.newCDPSession(chat)
+  async function shadowClick(selector) {
+    const {root} = await devtools.send('DOM.getDocument',{depth:-1,pierce:true})
+    const find = node => node.attributes?.includes('data-veil-control') ? node :
+      (node.children ?? []).map(find).find(Boolean)
+    const shadow = find(root)?.shadowRoots?.[0]
+    if (!shadow) throw Error('Veil toolbar is unavailable')
+    const {nodeId} = await devtools.send('DOM.querySelector',{nodeId:shadow.nodeId,selector})
+    if (!nodeId) return false
+    const {model} = await devtools.send('DOM.getBoxModel',{nodeId}).catch(()=>({}))
+    if (!model) return false
+    const [x1,y1,,,x2,y2] = model.border
+    await chat.mouse.click((x1+x2)/2,(y1+y2)/2)
+    return true
+  }
   await control.waitFor()
   const press=async offset=>{
     const box=await control.boundingBox()
@@ -101,6 +116,23 @@ try{
         window.sent.push(document.querySelector('[contenteditable]').innerText)
       }
     })
+    if (host === 'chatgpt.com') {
+      const draft='Contact demo@example.org about $500.'
+      await editor.fill(draft)
+      await shadowClick('.review')
+      let found = false
+      for (let attempt = 0; attempt < 40 && !found; attempt++) {
+        found = await shadowClick('.findings li:nth-child(2) input')
+        if (!found) await new Promise(resolve=>setTimeout(resolve,100))
+      }
+      assert.ok(found,'Review should list both details')
+      assert.equal(await shadowClick('.findings .apply'),true)
+      await chat.waitForFunction(()=>document.querySelector('[contenteditable]').innerText.includes('[Chat Email A]'))
+      assert.match(await editor.innerText(),/\$500/)
+      assert.equal(await shadowClick('.findings .undo'),true)
+      await chat.waitForFunction(value=>document.querySelector('[contenteditable]').innerText===value,draft)
+      await shadowClick('.review')
+    }
     await editor.fill(text)
     await press(32)
     await chat.waitForFunction(() => document.querySelector('[contenteditable]').innerText.includes('[Chat Person A]'))
@@ -121,9 +153,14 @@ try{
     await chat.locator('#answer').evaluate(n=>n.textContent='Hello [Chat Person A]')
     const frame=await chat.waitForEvent('framenavigated',{predicate:f=>f.url().includes('/reply.html#')})
     await frame.waitForFunction(()=>document.querySelector('#answer')?.textContent==='Hello zara akhtar')
+    await chat.locator('#answer').waitFor({state:'hidden'})
+    await frame.getByRole('button',{name:'Show masked',exact:true}).click()
+    await chat.locator('#answer').waitFor({state:'visible'})
+    await frame.getByRole('button',{name:'Show restored',exact:true}).click()
+    await chat.locator('#answer').waitFor({state:'hidden'})
     await chat.locator('#answer').evaluate(n=>n.textContent+='!')
     await frame.waitForFunction(()=>document.querySelector('#answer').textContent.endsWith('!'))
-    assert.equal(await chat.locator('#answer').innerText(),'Hello [Chat Person A]!')
+    assert.equal(await chat.locator('#answer').textContent(),'Hello [Chat Person A]!')
     assert.doesNotMatch(await chat.locator('body').innerText(),/zara/)
     if (host === 'chatgpt.com') {
       await panel.evaluate(()=>document.querySelector('#read').click())

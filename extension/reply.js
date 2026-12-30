@@ -1,7 +1,9 @@
 const id=location.hash.slice(1)
 const answer=document.querySelector('#answer')
-const copy=document.querySelector('button')
-const request=height=>chrome.runtime.sendMessage({to:'reader',id,height}).catch(()=>null)
+const copy=document.querySelector('#copy')
+const masked=document.querySelector('#masked')
+let showMasked=false
+const request=height=>chrome.runtime.sendMessage({to:'reader',id,height,showMasked}).catch(()=>null)
 let version=0
 async function update(){
   const current=++version
@@ -10,6 +12,13 @@ async function update(){
   document.body.hidden=!text
   answer.textContent=text||''
   copy.textContent='Copy'
+  resize()
+}
+masked.onclick=()=>{
+  showMasked=!showMasked
+  masked.textContent=showMasked?'Show restored':'Show masked'
+  masked.setAttribute('aria-pressed',String(showMasked))
+  answer.hidden=copy.hidden=showMasked
   resize()
 }
 function resize(){

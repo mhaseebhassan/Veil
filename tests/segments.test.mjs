@@ -1,6 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createSession} from '../extension/session.mjs'
+import {applySelection, createSession} from '../extension/session.mjs'
+
+test('selective masking shares and remembers only the checked replacements', () => {
+  const session = createSession('Chat ')
+  const source = 'Send $500 to demo@example.org.'
+  const draft = session.preview(source)
+  const selected = new Set([draft.marks[1].start])
+  const masked = applySelection(source,draft.output,draft.marks,selected)
+  assert.equal(masked,'Send $500 to [Chat Email A].')
+  draft.remember(selected)
+  assert.equal(session.restore(masked),source)
+  assert.equal(session.restore('[Chat Amount A]'),'[Chat Amount A]')
+})
 
 test('preview highlights exactly the replacements, including repeated aliases', () => {
   const draft = createSession().preview('Ada + Ada\npassword=example', 'Ada')
