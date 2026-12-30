@@ -107,11 +107,20 @@ style.textContent = `
   .findings .apply:disabled { opacity:.45 }
   p { width:0; min-width:100%; margin:0; padding:5px 8px; font-size:12px; color:var(--muted) }
   p:empty,.mini p { display:none }
-  @media (max-width:310px) {
+  @media (max-width:390px) {
     button { padding-inline:5px; gap:4px }
     .level { padding-inline:7px 9px; gap:8px }
     .collapse { min-width:25px }
     .review span { display:none }
+  }
+  @media (min-width:285px) and (max-width:330px) {
+    .controls { display:grid; grid-template-columns:54px 27px 82px 58px 25px }
+    .controls > * { width:100%; min-width:0; white-space:nowrap }
+    .controls .auto::before { width:19px }
+    .controls .auto[aria-checked=true]::before {
+      background:radial-gradient(circle at 13px 50%,var(--paper) 4.5px,transparent 5px) var(--accent);
+    }
+    .mini .controls { display:flex }
   }
   @media (forced-colors:active) {
     .auto::before { content:"Off"; width:auto; height:auto; background:none }

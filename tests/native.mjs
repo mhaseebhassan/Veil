@@ -66,7 +66,8 @@ try{
   await chat.setViewportSize({width:300,height:640})
   await chat.waitForFunction(() => document.querySelector('[data-veil-control]').getBoundingClientRect().right <= innerWidth)
   const full = await control.boundingBox()
-  assert.ok(full.x >= 0 && full.x+full.width <= 300 && full.height <= 48)
+  assert.ok(full.x >= 0 && full.x+full.width <= 300 && full.height <= 48,
+    'Veil should fit in one row at 300 px. Bounds: ' + JSON.stringify(full))
   await press(-16)
   assert.ok((await control.boundingBox()).width < 48)
   await press(16)
