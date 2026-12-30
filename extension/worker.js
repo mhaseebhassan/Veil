@@ -15,7 +15,27 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
   const panel=sender.url===chrome.runtime.getURL('panel.html')
   const provider=sender.frameId===0 && /^https:\/\/(chatgpt\.com|gemini\.google\.com|claude\.ai)\//.test(sender.url||'')
   if (message.action==='mask' ? !provider : !panel) return
-  inline(message).then(respond,()=>respond({error:true}))
+  inline(message).then(async result=>{
+    if(message.action==='clear'){
+      const tabs=await chrome.tabs.query({})
+      await Promise.allSettled(tabs.map(tab=>chrome.tabs.sendMessage(tab.id,{action:'discardReaders'},{frameId:0})))
+    }
+    respond(result)
+  }).catch(()=>respond({error:true}))
+  return true
+})
+
+// A reader may request only the current reply registered by its own top frame.
+// Never forward a restored value through a provider tab's content script.
+chrome.runtime.onMessage.addListener((msg,sender,respond)=>{
+  if(msg.to!=='reader'||sender.id!==chrome.runtime.id||!sender.tab||!sender.frameId||
+     sender.url!==chrome.runtime.getURL('reply.html')+'#'+msg.id)return
+  const request = {id:msg.id,action:msg.height===undefined?'readerText':'readerSize',height:msg.height}
+  chrome.tabs.sendMessage(sender.tab.id,request,{frameId:0}).then(async data=>{
+    if(!data?.key || request.action!=='readerText')return respond(null)
+    const result=await inline({action:'restore',key:data.key,text:data.text})
+    respond(result?.text && result.text!==data.text ? result.text : null)
+  }).catch(()=>respond(null))
   return true
 })
 

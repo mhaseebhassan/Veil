@@ -23,6 +23,7 @@
   addEventListener('DOMContentLoaded',()=>{
     const button=document.getElementById('theme')
     apply()
+    if(!button)return
     button.onclick=()=>{
       mode=document.documentElement.dataset.theme==='dark'?'light':'dark'
       apply()

@@ -171,6 +171,54 @@ let reviewed
 let lastPath = location.pathname
 let key = crypto.randomUUID()
 const keys = new Map([[lastPath,key]])
+const inlineChats = new Map()
+let reader
+
+function removeReader() {
+  reader?.host.remove()
+  reader = undefined
+}
+
+// Only the masked snapshot passes through this script. The extension frame
+// requests originals directly from the worker, outside the provider's origin.
+function followReply() {
+  if (document.hidden) return
+  const chat = nativeKey()
+  if (!(inlineChats.get(chat) > Date.now())) return removeReader()
+  const {latest,text} = latestReply()
+  if (!latest || !/\[Chat [^\[\]\r\n]+\]/i.test(text)) return removeReader()
+  if (reader?.latest !== latest || reader.chat !== chat || !reader.host.isConnected) {
+    removeReader()
+    const host = document.createElement('div')
+    const frame = document.createElement('iframe')
+    const id = crypto.randomUUID()
+    frame.title = 'Veil restored reply'
+    frame.allow = 'clipboard-write'
+    frame.style.cssText = 'display:block;width:100%;height:0;border:0;color-scheme:normal'
+    frame.src = chrome.runtime.getURL('reply.html') + '#' + id
+    host.attachShadow({mode:'closed'}).append(frame)
+    reader = {host,frame,id,latest,chat,text}
+    latest.after(host)
+  } else if (reader.text !== text) {
+    reader.text = text
+    reader.frame.contentWindow?.postMessage('refresh',new URL(chrome.runtime.getURL('/')).origin)
+  }
+}
+chrome.runtime.onMessage.addListener((message,sender,respond)=>{
+  if (sender.id !== chrome.runtime.id) return
+  if (message.action === 'discardReaders') {
+    inlineChats.clear()
+    removeReader()
+    return
+  }
+  if (!reader || message.id !== reader.id || nativeKey() !== reader.chat) return
+  if (message.action === 'readerText') respond({text:reader.text,key:reader.chat})
+  if (message.action === 'readerSize') {
+    reader.frame.style.height = Math.max(0,Math.min(340,message.height)) + 'px'
+    respond(true)
+  }
+})
+setInterval(followReply, 500)
 
 function invalidateDraft() {
   revision++
@@ -245,6 +293,7 @@ function nativeKey() {
       lastPreview.until > Date.now() && document.body.innerText.includes(lastPreview.text)
     if (moved) keys.delete(lastPath)
     lastPath = location.pathname
+    removeReader()
     key = keys.get(lastPath) ?? (moved ? key : crypto.randomUUID())
     keys.set(lastPath,key)
     invalidateDraft()
@@ -335,6 +384,10 @@ async function protect(submitNow) {
     }
     if (!current() || clean(editor.innerText) !== clean(output.text)) throw Error()
     lastPreview = {text:clean(output.text), path:location.pathname, until:Date.now()+120000}
+    if (output.count || /\[Chat /i.test(output.text)) {
+      for (const [chat,until] of inlineChats) if (until <= Date.now()) inlineChats.delete(chat)
+      inlineChats.set(sessionKey,Date.now()+1800000)
+    }
     reviewed = {text:editor.innerText, editor, count:output.count, until:lastPreview.until}
     if (!submitNow) {
       notice(output.count ? output.count + ' masked. Review the draft before sending.' :
@@ -351,7 +404,7 @@ async function protect(submitNow) {
       if (/stop|cancel|voice|dictat/i.test(send.getAttribute('aria-label') || '')) throw Error()
       reviewed = undefined
       send.click()
-      notice('Send clicked. Use Read latest in Veil to restore the reply.', 6000)
+      notice('Sent. Veil restores matching labels below the reply.', 5000)
       return
     }
     notice('Send unavailable. Check the draft on the site.')

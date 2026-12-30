@@ -33,14 +33,18 @@ function only(selector) {
   return nodes.length === 1 ? nodes[0] : null
 }
 const clean = text => text.replace(/\r/g, '').trim()
-const snapshot = () => {
+const latestReply = () => {
   const matches = visible(site.reply)
   const replies = matches.filter(node => !matches.includes(node.parentElement?.closest(site.reply)))
   const latest = replies.at(-1)
   const bodies = latest ? visible(site.replyBody, latest) : []
   const text = bodies.length ? bodies.map(node => node.innerText).filter(Boolean).join('\n\n') :
     latest?.innerText || ''
-  return {text, count:replies.length}
+  return {text, count:replies.length, latest}
+}
+const snapshot = () => {
+  const {text,count} = latestReply()
+  return {text,count}
 }
 
 let lastPreview

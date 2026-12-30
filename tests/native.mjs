@@ -19,6 +19,7 @@ try{
   ])
   await chat.route('**/*',route => {
     const url = new URL(route.request().url())
+    if (url.protocol === 'chrome-extension:') return route.continue()
     if (url.href === 'https://chatgpt.com/') {
       return route.fulfill({contentType:'text/html',body:
         '<article data-message-author-role="assistant" style="height:300px"></article><div contenteditable="true" id="prompt-textarea" style="height:50px"></div><button data-testid="send-button">Send</button>'})
@@ -107,6 +108,13 @@ try{
     await editor.press('Enter')
     await chat.waitForFunction(() => window.sent.length === 1)
     assert.deepEqual(await chat.evaluate(()=>window.sent),[masked],host + ' must send the reviewed draft once.')
+    await chat.locator('#answer').evaluate(n=>n.textContent='Hello [Chat Person A]')
+    const frame=await chat.waitForEvent('framenavigated',{predicate:f=>f.url().includes('/reply.html#')})
+    await frame.waitForFunction(()=>document.querySelector('#answer')?.textContent==='Hello zara akhtar')
+    await chat.locator('#answer').evaluate(n=>n.textContent+='!')
+    await frame.waitForFunction(()=>document.querySelector('#answer').textContent.endsWith('!'))
+    assert.equal(await chat.locator('#answer').innerText(),'Hello [Chat Person A]!')
+    assert.doesNotMatch(await chat.locator('body').innerText(),/zara/)
     await editor.fill(masked + '. my name is mina khan')
     await press(32)
     await chat.waitForFunction(() => document.querySelector('[contenteditable]').innerText.includes('[Chat Person B]'))

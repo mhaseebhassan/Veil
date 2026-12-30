@@ -21,7 +21,10 @@ button. Select the V to expand it again.
 drafts use the extension-owned panel from the start. Never paste credentials.
 Veil can leave a masked draft if submission fails. Verify delivery before retrying.
 
-Use Read latest in the side panel to restore the in-page aliases. The local
+When the latest reply contains a known alias, Veil shows a **Restored reply**
+card beneath it, with a Copy button. The card runs in an extension frame so
+the chat page continues to contain only the masked reply. If the frame is
+unavailable, choose **Read latest reply** in the Veil side panel. The local
 offscreen document runs the worker and keeps up to 20 in-memory inline
 sessions for 30 minutes after masking. Reloads or changed URLs can lose
 the mapping. Clear all in the panel also requests deletion of inline sessions
